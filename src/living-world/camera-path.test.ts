@@ -80,6 +80,17 @@ test("eye height is constant, 1.5 by default and configurable", () => {
   assert.ok(buildCameraPath({ ...base, eyeHeight: 1.2 }).every((c) => c.extrinsics.position[1] === 1.2));
 });
 
+test("eye height is measured from the local ground, which needn't be Atlas's y = 0 floor", () => {
+  const cameras = buildCameraPath({
+    waypoints: [[0, 0], [0, -30]],
+    speed: 2,
+    seconds: 8,
+    groundY: 10.5,
+    intrinsics: INTRINSICS,
+  });
+  assert.ok(cameras.every((c) => c.extrinsics.position[1] === 12));
+});
+
 test("the path opens on the first waypoint, with Atlas's camera shape, intrinsics and rub coordinates", () => {
   const cameras = buildCameraPath({ waypoints: [[1, 2], [1, -30]], speed: 2, seconds: 8, intrinsics: INTRINSICS });
   const first = cameras[0];

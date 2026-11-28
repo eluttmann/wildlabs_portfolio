@@ -120,7 +120,13 @@ export interface PathOptions {
   seconds: number;
   intrinsics: Intrinsics;
   fps?: number;
+  /** Above the local ground. */
   eyeHeight?: number;
+  /**
+   * Where the ground under the route is. Atlas levels the world with the floor at y = 0, but in an open landscape
+   * that plane can sit well below the grass at the camera's feet; the ride script measures it from the depth.
+   */
+  groundY?: number;
   lookAhead?: number;
   /** Held for the whole ride; usually the posed camera's tilt. */
   pitch?: number;
@@ -128,7 +134,7 @@ export interface PathOptions {
 
 export function buildCameraPath(options: PathOptions): AtlasCamera[] {
   const { speed, seconds, intrinsics, fps = FPS, eyeHeight = DEFAULT_EYE_HEIGHT } = options;
-  const { lookAhead = DEFAULT_LOOK_AHEAD, pitch = 0 } = options;
+  const { lookAhead = DEFAULT_LOOK_AHEAD, pitch = 0, groundY = 0 } = options;
   if (!(speed > 0)) throw new RangeError("speed must be above zero");
   if (options.waypoints.length < 2) throw new RangeError("a path needs at least two waypoints");
   const count = frameCount(seconds, fps);
@@ -165,7 +171,7 @@ export function buildCameraPath(options: PathOptions): AtlasCamera[] {
     const [tx, tz] = at(s + lookAhead);
     const yaw = Math.atan2(-(tx - x), -(tz - z));
     cameras.push({
-      extrinsics: { position: [x, eyeHeight, z], quaternion: quaternionFromYawPitch(yaw, pitch), coordinateSystem: "rub" },
+      extrinsics: { position: [x, groundY + eyeHeight, z], quaternion: quaternionFromYawPitch(yaw, pitch), coordinateSystem: "rub" },
       intrinsics: { ...intrinsics },
     });
   }
