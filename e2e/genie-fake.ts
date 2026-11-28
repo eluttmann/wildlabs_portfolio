@@ -10,6 +10,8 @@ export interface FakeOptions {
   /** Emit a server error event this long after the first prompt. */
   errorAfterPrompt?: { message: string };
   grantedSeconds?: number;
+  /** Connect fine but never deliver a frame. */
+  noVideo?: boolean;
 }
 
 export async function mockSession(page: Page, opts: FakeOptions & { sessionStatus?: number } = {}) {
@@ -59,8 +61,10 @@ export function installFakeGenie(opts: FakeOptions) {
     };
     paint();
     const timer = setInterval(paint, 1000 / 24);
-    video.srcObject = canvas.captureStream(24);
-    void video.play().catch(() => undefined);
+    if (!opts.noVideo) {
+      video.srcObject = canvas.captureStream(24);
+      void video.play().catch(() => undefined);
+    }
 
     let push: ((event: Record<string, unknown> | null) => void) | null = null;
     const queue: (Record<string, unknown> | null)[] = [];

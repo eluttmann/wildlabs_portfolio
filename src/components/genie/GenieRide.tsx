@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createKeyboardMapper, type KeyEvent } from "@/living-world/keyboard";
-import { completeBody, startRide, type Ride, type RideEnd } from "@/living-world/ride-client";
+import { completeBody, FIRST_FRAME_TIMEOUT_MS, startRide, type Ride, type RideEnd } from "@/living-world/ride-client";
 import { keysForTilt, keyTransitions, type GenieKey, type Tilt } from "@/living-world/tilt";
 import { connectGenie, type LiveConnection } from "./connect";
 
@@ -70,7 +70,6 @@ export function GenieRide() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [control, setControl] = useState<Control>("keys");
   const [secondsLeft, setSecondsLeft] = useState(0);
-  const [firstFrame, setFirstFrame] = useState(false);
   const [draft, setDraft] = useState("");
   const [outcome, setOutcome] = useState<Outcome | null>(null);
 
@@ -92,15 +91,6 @@ export function GenieRide() {
     if (next.outcome !== undefined) setOutcome(next.outcome);
   }, []);
 
-  const rest = useCallback(
-    (why: Outcome) => {
-      if (evalRef.current.phase === "ended") return;
-      rideRef.current?.end("error");
-      update({ phase: "resting", outcome: why });
-    },
-    [update],
-  );
-
   const onEnd = useCallback(
     (end: RideEnd) => {
       update({ streamedSeconds: end.streamedSeconds });
@@ -120,11 +110,29 @@ export function GenieRide() {
     [update],
   );
 
+  const rest = useCallback(
+    (why: Outcome) => {
+      if (evalRef.current.phase === "ended" || evalRef.current.phase === "resting") return;
+      if (rideRef.current) rideRef.current.end("error");
+      else {
+        // The ride never reached its first frame: stop the session and release the server's reservation.
+        void connectionRef.current?.complete().catch(() => undefined);
+        if (interactionRef.current) onEnd({ reason: "error", streamedSeconds: 0 });
+      }
+      connectionRef.current = null;
+      interactionRef.current = null;
+      update({ phase: "resting", outcome: why });
+    },
+    [onEnd, update],
+  );
+
   const start = useCallback(async () => {
     if (phase === "starting" || phase === "live") return;
     const clickedAt = performance.now();
     update({ phase: "starting", outcome: null, firstFrameMs: null, streamedSeconds: null, recordedSeconds: null });
-    setFirstFrame(false);
+    rideRef.current = null;
+    connectionRef.current = null;
+    interactionRef.current = null;
 
     // Ask for motion first, inside the tap: iOS only shows the prompt from a user gesture.
     const coarse = window.matchMedia("(pointer: coarse)").matches;
@@ -161,39 +169,34 @@ export function GenieRide() {
           : {}),
       });
     } catch {
-      // Billing may have started: report what little streamed, then rest.
-      rideRef.current = startRide({
-        session: { send: () => undefined, complete: async () => undefined },
-        grantedSeconds: reply.grantedSeconds,
-        now: () => performance.now(),
-        schedule: () => () => undefined,
-        onEnd,
-      });
       return rest("error");
     }
 
+    // The ride's clock starts at the first frame (Genie bills frames streamed; setup takes 5 to 9 s). No frame in
+    // time means the ride rests.
+    const noFrame = window.setTimeout(() => {
+      if (!rideRef.current) rest("error");
+    }, FIRST_FRAME_TIMEOUT_MS);
     const markFirstFrame = () => {
-      if (evalRef.current.firstFrameMs !== null) return;
-      update({ firstFrameMs: Math.round(performance.now() - clickedAt) });
-      setFirstFrame(true);
+      if (rideRef.current || evalRef.current.phase !== "starting" || connectionRef.current !== connection) return;
+      window.clearTimeout(noFrame);
+      const ride = startRide({
+        session: connection,
+        grantedSeconds: reply.grantedSeconds,
+        now: () => performance.now(),
+        schedule: (fn, ms) => {
+          const t = window.setTimeout(fn, ms);
+          return () => window.clearTimeout(t);
+        },
+        onEnd,
+      });
+      rideRef.current = ride;
+      setSecondsLeft(ride.secondsLeft());
+      update({ phase: "live", firstFrameMs: Math.round(performance.now() - clickedAt) });
     };
     // requestVideoFrameCallback fires on the first decoded frame; `playing` covers browsers without it.
     video.addEventListener("playing", markFirstFrame, { once: true });
     video.requestVideoFrameCallback?.(markFirstFrame);
-
-    const ride = startRide({
-      session: connection,
-      grantedSeconds: reply.grantedSeconds,
-      now: () => performance.now(),
-      schedule: (fn, ms) => {
-        const t = window.setTimeout(fn, ms);
-        return () => window.clearTimeout(t);
-      },
-      onEnd,
-    });
-    rideRef.current = ride;
-    setSecondsLeft(ride.secondsLeft());
-    update({ phase: "live" });
 
     void (async () => {
       try {
@@ -202,7 +205,9 @@ export function GenieRide() {
           if (event.event_type === "interaction.completed" || event.event_type === "interaction.canceled") break;
         }
         // The stream ended on its own: end the clock if it hasn't already.
-        if (rideRef.current === ride && ride.secondsLeft() > 0) ride.end("time");
+        if (connectionRef.current !== connection) return;
+        if (rideRef.current) rideRef.current.end("time");
+        else rest("error");
       } catch {
         rest("error");
       }
@@ -218,7 +223,12 @@ export function GenieRide() {
 
   // End the ride if the tab goes away; the beacon reports the streamed seconds.
   useEffect(() => {
-    const onPageHide = () => rideRef.current?.end("pagehide");
+    const onPageHide = () => {
+      if (rideRef.current) return void rideRef.current.end("pagehide");
+      // Closed during setup: stop the session and release the reservation.
+      void connectionRef.current?.complete().catch(() => undefined);
+      if (interactionRef.current) navigator.sendBeacon?.("/api/genie/complete", completeBody(interactionRef.current, 0));
+    };
     window.addEventListener("pagehide", onPageHide);
     return () => window.removeEventListener("pagehide", onPageHide);
   }, []);
@@ -297,7 +307,7 @@ export function GenieRide() {
     setDraft("");
   };
 
-  const showStill = phase === "idle" || phase === "resting" || phase === "ended" || !firstFrame;
+  const showStill = phase !== "live";
 
   return (
     <main

@@ -10,6 +10,7 @@
 import { decideRide, EVAL_CAPS, VISITOR_CAPS } from "./cost.ts";
 import { EVAL_WORLD_PROMPT } from "./eval-ride.ts";
 import { closeRide, openRide, spendSoFar, type LedgerFile, type LedgerStore } from "./ledger.ts";
+import { FIRST_FRAME_TIMEOUT_MS } from "./ride-client.ts";
 import { checkSeed } from "./seed.ts";
 
 export interface GenieServer {
@@ -113,9 +114,10 @@ export async function handleSession(request: Request, deps: SessionDeps): Promis
   if (!decision.ok) return resting(429);
   const grantedSeconds = decision.seconds;
 
-  const genie = deps.genie();
+  let genie: GenieServer | undefined;
   let interactionId: string | undefined;
   try {
+    genie = deps.genie();
     interactionId = await genie.createInteraction();
     const expireTime = new Date(deps.now().getTime() + (grantedSeconds + TOKEN_SLACK_SECONDS) * 1000);
     const token = await genie.mintToken(interactionId, expireTime);
@@ -125,19 +127,26 @@ export async function handleSession(request: Request, deps: SessionDeps): Promis
       result: null,
     }));
     deps.rides.pots.set(id, pot);
-    deps.schedule(() => void watchdog(id, pot, deps), grantedSeconds * 1000 + WATCHDOG_GRACE_MS);
+    // The client's clock starts at the first frame, at most FIRST_FRAME_TIMEOUT_MS after setup; the watchdog allows
+    // for that, then the granted seconds, then 5 s of grace.
+    deps.schedule(
+      () => void watchdog(id, pot, deps),
+      FIRST_FRAME_TIMEOUT_MS + grantedSeconds * 1000 + WATCHDOG_GRACE_MS,
+    );
     const response: SessionResponse = { token, interactionId: id, grantedSeconds, worldPrompt };
     if (referenceImage) response.referenceImage = referenceImage;
     return Response.json(response);
   } catch {
     await store.update((file) => ({ file: release(file, reservation), result: null }));
-    if (interactionId) await genie.endInteraction(interactionId).catch(() => undefined);
+    if (genie && interactionId) await genie.endInteraction(interactionId).catch(() => undefined);
     return resting(503);
   }
 }
 
 async function watchdog(id: string, pot: Pot, deps: SessionDeps): Promise<void> {
-  await deps.genie().endInteraction(id).catch(() => undefined);
+  await Promise.resolve()
+    .then(() => deps.genie().endInteraction(id))
+    .catch(() => undefined);
   // If the client never reported, bill the whole grant: the stream may have run to the end.
   await deps.stores[pot]
     .update((file) => {

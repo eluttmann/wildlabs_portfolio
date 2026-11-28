@@ -12,6 +12,9 @@ export interface RideSession {
   complete(): Promise<unknown>;
 }
 
+/** A ride whose first frame hasn't arrived this long after world_setup rests instead. Genie's setup takes 5 to 9 s. */
+export const FIRST_FRAME_TIMEOUT_MS = 15_000;
+
 export type EndReason = "time" | "pagehide" | "error" | "visitor";
 
 export interface RideEnd {

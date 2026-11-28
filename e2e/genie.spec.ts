@@ -117,6 +117,19 @@ test.describe("A-6 failures rest calmly", () => {
   });
 });
 
+test.describe("A-6 no first frame", () => {
+  test("setup never produces a frame: the ride rests after the first-frame timeout and releases its reservation", async ({ page }) => {
+    const { completes } = await mockSession(page, { noVideo: true });
+    await page.goto("/spikes/genie");
+    await page.getByRole("button", { name: "Take the handlebars" }).click();
+    await expect(page.locator("main")).toHaveAttribute("data-phase", "starting");
+    await expect(page.getByRole("status")).toHaveText(RESTING, { timeout: 25_000 });
+    expect(await page.evaluate(() => (window as unknown as { __completed: number }).__completed)).toBe(1);
+    await expect.poll(() => completes).toEqual([{ interactionId: "interactions/fake", streamedSeconds: 0 }]);
+    expect(await page.locator("body").innerText()).not.toMatch(RAW);
+  });
+});
+
 test.describe("desktop", () => {
   test("A-4 in the page: W held with OS repeat sends one key_down and one key_up; typing a prompt doesn't steer", async ({ page }) => {
     await mockSession(page);

@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { EVAL_CAPS, genieCostUsd, VISITOR_CAPS } from "./cost.ts";
 import { EVAL_WORLD_PROMPT } from "./eval-ride.ts";
+import { FIRST_FRAME_TIMEOUT_MS } from "./ride-client.ts";
 import { emptyLedger, openRide, type LedgerFile, type LedgerStore } from "./ledger.ts";
 import {
   createRideRegistry,
@@ -95,7 +96,7 @@ test("A-1: Start mints a single-session token and the response never contains th
   assert.deepEqual(Object.keys(body).sort(), ["grantedSeconds", "interactionId", "token", "worldPrompt"]);
   // The token stops working shortly after the ride should have ended.
   const expires = new Date(calls[1].split(":").slice(2).join(":"));
-  assert.ok(expires.getTime() > NOW.getTime() + VISITOR_CAPS.rideSeconds * 1000);
+  assert.ok(expires.getTime() > NOW.getTime() + FIRST_FRAME_TIMEOUT_MS + VISITOR_CAPS.rideSeconds * 1000 + WATCHDOG_GRACE_MS);
   assert.ok(expires.getTime() <= NOW.getTime() + (VISITOR_CAPS.rideSeconds + 60) * 1000);
   assert.deepEqual(Object.keys(visitor.file.open), ["interactions/abc"]);
 });
@@ -184,7 +185,8 @@ test("A-3: the client's complete bills streamed seconds once; the watchdog ends 
   const { d, calls, timers, visitor } = deps();
   await handleSession(post("/api/genie/session", {}), d);
   assert.equal(timers.pending.length, 1);
-  assert.equal(timers.pending[0].ms, VISITOR_CAPS.rideSeconds * 1000 + WATCHDOG_GRACE_MS);
+  // Granted seconds + 5 s, counted from the latest moment the ride's clock can start (its first frame).
+  assert.equal(timers.pending[0].ms, FIRST_FRAME_TIMEOUT_MS + VISITOR_CAPS.rideSeconds * 1000 + WATCHDOG_GRACE_MS);
 
   const done = await handleComplete(post("/api/genie/complete", { interactionId: "interactions/abc", streamedSeconds: 12 }), d);
   assert.deepEqual(await done.json(), { recordedSeconds: 12 });
@@ -217,4 +219,16 @@ test("negative: complete with a bad body is a 400, not a crash", async () => {
   const { d } = deps();
   const res = await handleComplete(new Request("http://localhost/api/genie/complete", { method: "POST", body: "nope" }), d);
   assert.equal(res.status, 400);
+});
+
+test("negative: Genie not configured (no key) rests calmly and frees the reservation", async () => {
+  const { d, visitor } = deps({
+    genie: () => {
+      throw new Error("Genie is not configured");
+    },
+  });
+  const res = await handleSession(post("/api/genie/session", {}), d);
+  assert.equal(res.status, 503);
+  assert.deepEqual(await res.json(), { status: "resting" });
+  assert.deepEqual(visitor.file.open, {});
 });
