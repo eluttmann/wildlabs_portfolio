@@ -1,6 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { decideRide, EVAL_CAPS, genieCostUsd, GENIE_USD_PER_SECOND, recordRide, VISITOR_CAPS } from "./cost.ts";
+import {
+  ATLAS_EVAL_CAP_USD,
+  atlasCreditsToUsd,
+  decideAtlasRender,
+  decideRide,
+  EVAL_CAPS,
+  genieCostUsd,
+  GENIE_USD_PER_SECOND,
+  recordRide,
+  VISITOR_CAPS,
+} from "./cost.ts";
 
 test("a second of Genie costs about 10 cents", () => {
   assert.ok(Math.abs(GENIE_USD_PER_SECOND - 0.1008) < 1e-9);
@@ -44,4 +54,20 @@ test("the eval budget allows about five scripted rides per round for two rounds"
   }
   assert.ok(rides >= 4 && rides <= 5, `got ${rides} rides`);
   assert.ok(ledger.monthUsd <= EVAL_CAPS.monthUsd);
+});
+
+test("Atlas credits convert at 1,000 to the dollar", () => {
+  assert.equal(atlasCreditsToUsd(5_000), 5);
+  assert.equal(ATLAS_EVAL_CAP_USD, 5);
+});
+
+test("an Atlas render goes ahead only if its estimate fits inside what's left of the $5 eval pot", () => {
+  assert.deepEqual(decideAtlasRender(0, 2), { ok: true, leftUsd: 3 });
+  assert.deepEqual(decideAtlasRender(3, 2), { ok: true, leftUsd: 0 });
+});
+
+test("negative: an Atlas render that would take the pot past $5, or has no estimate, is refused", () => {
+  assert.deepEqual(decideAtlasRender(4, 1.5), { ok: false, reason: "cap" });
+  assert.deepEqual(decideAtlasRender(0, Number.NaN), { ok: false, reason: "estimate" });
+  assert.deepEqual(decideAtlasRender(0, -1), { ok: false, reason: "estimate" });
 });
