@@ -16,14 +16,14 @@
     { "id": "A-7", "stage": 2, "track": "genie", "status": "pending", "criterion": "Live: first frame within 10 seconds of Start (median of the round's rides)", "check": "evals/living-world/scores.jsonl" },
     { "id": "A-8", "stage": 2, "track": "genie", "status": "pending", "criterion": "Live: scripted ride scores at least 7.5, with fidelity at least 6 on every frame", "check": "evals/living-world/scores.jsonl" },
 
-    { "id": "B-1", "stage": 1, "track": "atlas", "status": "pending", "criterion": "images2PosedRGBD on the seed returns a camera and depth, saved for the path tool", "check": "operation.json in the run folder" },
-    { "id": "B-2", "stage": 1, "track": "atlas", "status": "pending", "criterion": "The path tool samples waypoints at constant speed and eye height into one Atlas camera per frame, in Atlas's coordinate system", "check": "unit test" },
+    { "id": "B-1", "stage": 1, "track": "atlas", "status": "passing", "criterion": "images2PosedRGBD on the seed returns a camera and depth, saved for the path tool", "check": "operation.json in the run folder", "evidence": "atlas-ride.mts posed both seeds once: ~/build/wildlabs-assets/living-world/runs/atlas/s1-hero/pose/operation.json (op da0de3f8917f4f1a8946244325f8a2d3) and s1-meadow/pose/operation.json (op d3e1b333467a4a81988746bf55fcaefa), each with camera, depth EXR and confidence; path-summary.json and top-down.png read the depth" },
+    { "id": "B-2", "stage": 1, "track": "atlas", "status": "passing", "criterion": "The path tool samples waypoints at constant speed and eye height into one Atlas camera per frame, in Atlas's coordinate system", "check": "unit test", "evidence": "src/living-world/camera-path.test.ts, 14 tests in pnpm test: rub quaternions match the Atlas convention, steps equal speed / fps on straight and curved routes, constant eye height above local ground, look-ahead heading, 5 eval frames at 10–90%; dry run wrote s1-hero/path-request.json with 216 cameras" },
     { "id": "B-3", "stage": 2, "track": "atlas", "status": "pending", "criterion": "An 8 to 10 second clip renders along the path, total Atlas spend at most $5", "check": "run log plus balance before and after" },
     { "id": "B-4", "stage": 2, "track": "atlas", "status": "pending", "criterion": "The clip scores at least 7.5 over the 5 fixed frames, with fidelity at least 6 on every frame", "check": "evals/living-world/scores.jsonl" },
 
     { "id": "C-1", "stage": 3, "track": "handoff", "status": "pending", "criterion": "A Genie ride seeded with the Atlas clip's last frame scores at least 6.5 on coherence against that frame", "check": "evals/living-world/scores.jsonl" },
 
-    { "id": "G-1", "stage": 1, "track": "shared", "status": "pending", "criterion": "pnpm verify exits 0", "check": "pnpm verify" },
+    { "id": "G-1", "stage": 1, "track": "shared", "status": "passing", "criterion": "pnpm verify exits 0", "check": "pnpm verify", "evidence": "feat/living-world-atlas: 39 tests pass, typecheck, lint and build exit 0 (Nov 27)" },
     { "id": "G-2", "stage": 1, "track": "shared", "status": "pending", "criterion": "Spike pages 404 on production; no keys in git, logs or the client bundle", "check": "spikes layout plus grep" }
   ]
 }

@@ -10,3 +10,7 @@ Don't retry these without new information. Add one line each: what, why it faile
   stable 3D home; aliveness comes from Genie. Evidence: research report.
 - **Odyssey through its API.** Odyssey-3 is in the API but gated, with no self-serve key. The consumer site is
   excellent for a look test only.
+- **Reading Atlas depth EXRs through ffmpeg as `grayf32le`.** Every value clamps to 1. Decode `grayf16le` and convert
+  the half floats yourself (`readDepth` in `scripts/living-world/atlas-ride.mts`). Evidence: s1-hero, Nov 27.
+- **Atlas's y = 0 floor as the meadow's ground.** For the hero seed it sits 13.2 units below the camera while the
+  grass is 2.5 below, so eye height from y = 0 buries the ride. Measure ground from the depth. Evidence: s1-hero.

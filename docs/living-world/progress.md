@@ -2,6 +2,16 @@
 
 Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines).
 
+## Nov 27, 2026 · Stage 1 Track B (Atlas path tool)
+- Done: `src/living-world/camera-path.ts` (14 tests): waypoints → one rub camera per frame at 24 fps, constant speed,
+  eye height above the local ground, 4-unit look-ahead, 5 eval frames at 10–90%; a $5 Atlas pot guard in `cost.ts`.
+  `scripts/living-world/atlas-ride.mts` reprojects the panorama seed to a 90° pinhole view, poses it, writes the
+  request and a top-down plot; `--render`/`--draft` are built but unrun. B-1, B-2, G-1 pass.
+- Found: Atlas's y = 0 floor sits 13.2 units below the hero camera, but the grass is 2.5 below it, so the path
+  measures ground from the depth. Default 1.5 opens about 1 unit below the photo; `--height posed` opens on it.
+  Hero beats Eric's meadow photo as a seed: same view, no people. No published atlasGenerate rate yet.
+- Next: Stage 2 sets `--usd-estimate` from the platform rate card, renders a `--draft`, then the 9-second clip.
+
 ## Nov 27, 2026 · Stage 0 calibration
 - Done: 20 openly licensed reference photos and 6 videos listed in
   `~/build/wildlabs-assets/references/yosemite/web-references.json`; 6 photos plus Eric's 4 downsized for the grader;
