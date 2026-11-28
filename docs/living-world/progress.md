@@ -2,6 +2,18 @@
 
 Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines).
 
+## Nov 28, 2026 · Stage 1, Track A (Genie page)
+- Done: `/spikes/genie` (keys, tilt or on-screen arrows, live prompts, countdown, calm fallback on the meadow still);
+  `POST /api/genie/session` and `/complete` (404 on production, ledger in `~/build/wildlabs-assets/living-world/`,
+  single-use token, watchdog); `scripts/living-world/genie-eval.mts` (dry run OK: 5 frames, EVAL_RIDE played in
+  order, exit 2 when the eval budget is spent). A-1..A-6, G-1, G-2 pass: 56 unit tests, 8 Playwright tests.
+- Changed: the ride clock starts at the first frame, not at setup (Genie takes 5 to 9 s and bills frames), so the
+  18-second scripted ride fits its 20-second grant; the watchdog allows 15 s for the first frame, then grant + 5 s.
+- Watch: Next 16.4.2 stops `next dev`/`next build` once to push its security upgrade when it sees an agent; test
+  servers set `WILDLABS_TEST_SERVER=1` to turn that off (next.config.ts). The 16.4.5 upgrade is still pending.
+- Not yet run live: no Genie call was made (Stage 1 has no spend). Next: one live eval ride to confirm the SDK calls
+  and first-frame time, then the Stage 2 search. Before launch: a shared ledger store and a scheduled watchdog.
+
 ## Nov 27, 2026 · Stage 0 calibration
 - Done: 20 openly licensed reference photos and 6 videos listed in
   `~/build/wildlabs-assets/references/yosemite/web-references.json`; 6 photos plus Eric's 4 downsized for the grader;
