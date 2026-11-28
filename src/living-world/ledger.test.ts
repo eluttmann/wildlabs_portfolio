@@ -22,7 +22,7 @@ test("months and days are keyed in Pacific time, to match Google's reset", () =>
 
 test("a new day resets the day's seconds; a new month resets both", () => {
   const nov27 = new Date("2026-11-27T20:00:00Z");
-  let file = closeRide(openRide(emptyLedger(nov27), "r1", 30, nov27), "r1", 30, nov27).file;
+  const file = closeRide(openRide(emptyLedger(nov27), "r1", 30, nov27), "r1", 30, nov27).file;
   assert.equal(file.daySeconds, 30);
 
   const nov28 = rollOver(file, new Date("2026-11-28T20:00:00Z"));
