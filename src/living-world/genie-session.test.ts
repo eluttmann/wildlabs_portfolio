@@ -3,11 +3,20 @@ import assert from "node:assert/strict";
 import { EVAL_CAPS, genieCostUsd, VISITOR_CAPS } from "./cost.ts";
 import { EVAL_WORLD_PROMPT } from "./eval-ride.ts";
 import { FIRST_FRAME_TIMEOUT_MS } from "./ride-client.ts";
-import { BILLING_GRACE_SECONDS, emptyLedger, openRide, type LedgerFile, type LedgerStore } from "./ledger.ts";
+import {
+  emptyLedger,
+  openRide,
+  RIDE_OVERHEAD_SECONDS,
+  settleExpired,
+  spendSoFar,
+  type LedgerFile,
+  type LedgerStore,
+} from "./ledger.ts";
 import {
   createRideRegistry,
   handleComplete,
   handleSession,
+  resumeWatchdogs,
   WATCHDOG_GRACE_MS,
   type GenieServer,
   type SessionDeps,
@@ -29,11 +38,12 @@ function memoryStore(initial: LedgerFile = emptyLedger(NOW)): LedgerStore & { fi
   return store;
 }
 
-function fakeGenie(fail?: "create" | "token") {
+function fakeGenie(fail?: "create" | "token", onCreate?: () => void) {
   const calls: string[] = [];
   const genie: GenieServer = {
     async createInteraction() {
       calls.push("create");
+      onCreate?.();
       if (fail === "create") throw new Error(`INTERNAL genie-4 failed for key ${API_KEY}`);
       return "interactions/abc";
     },
@@ -95,10 +105,9 @@ test("A-1: Start mints a single-session token and the response never contains th
   assert.equal(body.grantedSeconds, VISITOR_CAPS.rideSeconds);
   assert.equal(body.worldPrompt, EVAL_WORLD_PROMPT);
   assert.deepEqual(Object.keys(body).sort(), ["grantedSeconds", "interactionId", "token", "worldPrompt"]);
-  // The token stops working shortly after the ride should have ended.
+  // The token stops working at the ride's one deadline: the watchdog's time, which is also the most the ledger bills.
   const expires = new Date(calls[1].split(":").slice(2).join(":"));
-  assert.ok(expires.getTime() > NOW.getTime() + FIRST_FRAME_TIMEOUT_MS + VISITOR_CAPS.rideSeconds * 1000 + WATCHDOG_GRACE_MS);
-  assert.ok(expires.getTime() <= NOW.getTime() + (VISITOR_CAPS.rideSeconds + 60) * 1000);
+  assert.equal(expires.getTime(), NOW.getTime() + FIRST_FRAME_TIMEOUT_MS + VISITOR_CAPS.rideSeconds * 1000 + WATCHDOG_GRACE_MS);
   assert.deepEqual(Object.keys(visitor.file.open), ["interactions/abc"]);
 });
 
@@ -164,13 +173,17 @@ test("negative: the eval budget spent refuses the eval without calling Genie", a
   assert.deepEqual(calls, []);
 });
 
-test("negative: a ride whose grace would take the month past its cap is refused", async () => {
-  // 24 s left: enough for the 20-second grant, not for the 25 s it can bill.
+test("negative: a ride whose deadline would take the month past its cap is refused", async () => {
+  // 39 s left: enough for the 20-second grant, not for the 40 s it can bill by its deadline.
   const { d, calls } = deps();
-  d.stores.eval = memoryStore({ ...emptyLedger(NOW), monthUsd: EVAL_CAPS.monthUsd - genieCostUsd(24) });
+  d.stores.eval = memoryStore({ ...emptyLedger(NOW), monthUsd: EVAL_CAPS.monthUsd - genieCostUsd(39) });
   const res = await handleSession(post("/api/genie/session", { eval: true }), d);
   assert.equal(res.status, 429);
   assert.deepEqual(calls, []);
+
+  const room = deps();
+  room.d.stores.eval = memoryStore({ ...emptyLedger(NOW), monthUsd: EVAL_CAPS.monthUsd - genieCostUsd(41) });
+  assert.equal((await handleSession(post("/api/genie/session", { eval: true }), room.d)).status, 200);
 });
 
 test("an eval may bring its own prompt and seed; a visitor may not", async () => {
@@ -195,7 +208,7 @@ test("A-3: complete bills the server's clock once and ends the interaction; the 
   const { d, calls, timers, visitor, clock } = deps();
   await handleSession(post("/api/genie/session", {}), d);
   assert.equal(timers.pending.length, 1);
-  // Granted seconds + 5 s, counted from the latest moment the ride's clock can start (its first frame).
+  // The ride's one deadline from the grant: first-frame allowance, granted seconds, then 5 s of grace.
   assert.equal(timers.pending[0].ms, FIRST_FRAME_TIMEOUT_MS + VISITOR_CAPS.rideSeconds * 1000 + WATCHDOG_GRACE_MS);
 
   clock.advance(12);
@@ -237,14 +250,69 @@ test("negative: a client can only end a ride early, never bill more or less than
   assert.equal(visitor.file.daySeconds, 5);
 });
 
-test("A-3: if the tab closes and nothing reports, the watchdog ends the interaction and bills granted plus grace", async () => {
+test("A-3: if the tab closes and nothing reports, the watchdog ends the interaction and bills up to its own time", async () => {
   const { d, calls, timers, visitor, clock } = deps();
   await handleSession(post("/api/genie/session", {}), d);
   clock.advance(timers.pending[0].ms / 1000);
   await timers.runAll();
   assert.ok(calls.includes("end:interactions/abc"));
-  assert.equal(visitor.file.daySeconds, VISITOR_CAPS.rideSeconds + BILLING_GRACE_SECONDS);
+  assert.equal(visitor.file.daySeconds, VISITOR_CAPS.rideSeconds + RIDE_OVERHEAD_SECONDS);
   assert.deepEqual(visitor.file.open, {});
+});
+
+test("a ride no client completes is billed up to the watchdog's time and isn't settled before the watchdog fires", async () => {
+  const { d, calls, timers, evals, clock } = deps();
+  await handleSession(post("/api/genie/session", { eval: true }), d);
+  const watchdogSeconds = timers.pending[0].ms / 1000;
+  // One second before the watchdog: the ride may still be streaming, so a ledger read keeps it open at its cap.
+  clock.advance(watchdogSeconds - 1);
+  const read = settleExpired(evals.file, clock.now);
+  assert.ok("interactions/abc" in read.open, "not settled while the watchdog is still pending");
+  assert.equal(spendSoFar(read).daySeconds, watchdogSeconds);
+  assert.ok(!calls.includes("end:interactions/abc"));
+  // The watchdog fires: the bill is the full time from the grant to now, which is its deadline.
+  clock.advance(1);
+  await timers.pending.shift()?.fn();
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(evals.file.rides[0].id, "interactions/abc");
+  assert.equal(evals.file.rides[0].streamedSeconds, watchdogSeconds);
+  assert.equal(watchdogSeconds, EVAL_CAPS.rideSeconds + RIDE_OVERHEAD_SECONDS);
+});
+
+test("billing starts at the grant: slow Google calls are billed, and the watchdog and token keep the grant's deadline", async () => {
+  const clockRef: { advance?: (s: number) => void } = {};
+  const { genie, calls } = fakeGenie(undefined, () => clockRef.advance?.(3));
+  const { d, timers, visitor, clock } = deps({ genie: () => genie });
+  clockRef.advance = clock.advance;
+  await handleSession(post("/api/genie/session", {}), d);
+  assert.equal(visitor.file.open["interactions/abc"].startedAt, NOW.toISOString());
+  const deadlineMs = NOW.getTime() + (VISITOR_CAPS.rideSeconds + RIDE_OVERHEAD_SECONDS) * 1000;
+  assert.equal(timers.pending[0].ms, deadlineMs - clock.now.getTime());
+  assert.equal(new Date(calls[1].split(":").slice(2).join(":")).getTime(), deadlineMs);
+  clock.advance(10);
+  const res = await handleComplete(post("/api/genie/complete", { interactionId: "interactions/abc" }), d);
+  assert.deepEqual(await res.json(), { recordedSeconds: 13 });
+});
+
+test("a crashed server's ride is cancelled when it settles; a pending reservation has nothing to cancel", async () => {
+  const { d, calls, visitor } = deps();
+  const old = new Date(NOW.getTime() - 3600 * 1000);
+  visitor.file = openRide(openRide(emptyLedger(NOW), "interactions/orphan", 30, old), "pending:lost", 30, old);
+  await handleSession(post("/api/genie/session", {}), d);
+  assert.ok(calls.includes("end:interactions/orphan"));
+  assert.ok(!calls.some((c) => c.startsWith("end:pending:")));
+});
+
+test("on startup, open rides left by a previous process get their watchdog back, at their own deadline", async () => {
+  const { d, calls, timers, visitor, clock } = deps();
+  const granted = new Date(NOW.getTime() - 10_000);
+  visitor.file = openRide(openRide(emptyLedger(NOW), "interactions/inflight", 30, granted), "pending:p", 30, granted);
+  await resumeWatchdogs(d);
+  assert.deepEqual(timers.pending.map((t) => t.ms), [(30 + RIDE_OVERHEAD_SECONDS) * 1000 - 10_000]);
+  clock.advance(timers.pending[0].ms / 1000);
+  await timers.runAll();
+  assert.ok(calls.includes("end:interactions/inflight"));
+  assert.equal(visitor.file.rides[0].streamedSeconds, 30 + RIDE_OVERHEAD_SECONDS);
 });
 
 test("a stale reservation from a crashed server settles on the next Start instead of locking the pot", async () => {
@@ -257,7 +325,7 @@ test("a stale reservation from a crashed server settles on the next Start instea
   assert.ok(calls.includes("create"));
   assert.deepEqual(Object.keys(visitor.file.open), ["interactions/abc"]);
   // Billed to the month it ran in, not to today's seconds.
-  assert.ok(Math.abs(visitor.file.monthUsd - genieCostUsd(VISITOR_CAPS.rideSeconds + BILLING_GRACE_SECONDS)) < 1e-9);
+  assert.ok(Math.abs(visitor.file.monthUsd - genieCostUsd(VISITOR_CAPS.rideSeconds + RIDE_OVERHEAD_SECONDS)) < 1e-9);
   assert.equal(visitor.file.rides[0].id, "pending:lost");
 });
 

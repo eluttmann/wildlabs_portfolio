@@ -3,11 +3,12 @@
  * handlers in `src/app/api/genie/*` bind the real Google client, the ledger files and timers.
  *
  * Start: check the ledger with `decideRide`, reserve the granted seconds, create the interaction, mint a single-use
- * token that expires soon after the ride, and schedule a watchdog. End: the client's complete (or pagehide beacon)
- * can only end a ride early: the server ends the interaction and bills its own clock from the grant, never a
- * client-reported duration. The watchdog ends the interaction whatever the client did and bills the server's clock,
- * capped at granted + 5 s. A reservation left open by a crashed server settles at that cap on the next ledger read.
- * The API key and Google's errors never leave this module.
+ * token and schedule a watchdog. Every ride has one deadline from its grant (`rideDeadlineMs`: first-frame allowance,
+ * granted seconds, grace): the token expires at it, the watchdog cancels the interaction at it, and the ledger bills
+ * an open ride up to it. End: the client's complete (or pagehide beacon) can only end a ride early: the server ends
+ * the interaction and bills its own clock from the grant, never a client-reported duration. A ride left open by a
+ * crashed server settles at its deadline on the next ledger read and its interaction is cancelled then; a restarted
+ * server also puts the watchdogs back (`resumeWatchdogs`). The API key and Google's errors never leave this module.
  */
 import { decideRide, EVAL_CAPS, VISITOR_CAPS } from "./cost.ts";
 import { EVAL_WORLD_PROMPT } from "./eval-ride.ts";
@@ -15,13 +16,14 @@ import {
   BILLING_GRACE_SECONDS,
   capsWithGrace,
   closeRide,
+  expiredRideIds,
   openRide,
+  rideDeadlineMs,
   settleExpired,
   spendSoFar,
   type LedgerFile,
   type LedgerStore,
 } from "./ledger.ts";
-import { FIRST_FRAME_TIMEOUT_MS } from "./ride-client.ts";
 import { checkSeed } from "./seed.ts";
 
 export interface GenieServer {
@@ -59,10 +61,8 @@ export interface SessionDeps {
   defaultSeed: () => Promise<Seed | undefined>;
 }
 
-/** The watchdog ends the interaction this long after the granted seconds (and billing is capped at the same grace). */
+/** The grace in the ride's deadline after the first-frame allowance and the granted seconds. */
 export const WATCHDOG_GRACE_MS = BILLING_GRACE_SECONDS * 1000;
-/** The token outlives the ride by this much: time to connect and for setup (5 to 9 s) before the clock starts. */
-const TOKEN_SLACK_SECONDS = 45;
 
 export interface SessionResponse {
   token: string;
@@ -115,36 +115,36 @@ export async function handleSession(request: Request, deps: SessionDeps): Promis
   }
   referenceImage ??= await deps.defaultSeed().catch(() => undefined);
 
-  // Reserve the ride before calling Google, so two Starts can't both take the last one.
+  // Reserve the ride before calling Google, so two Starts can't both take the last one. Billing starts at this grant.
   const reservation = `pending:${crypto.randomUUID()}`;
   const store = deps.stores[pot];
-  const decision = await store.update((stale) => {
-    const file = settleExpired(stale, deps.now());
+  const grantedAt = deps.now();
+  const { decision, settled } = await store.update((stale) => {
+    const settled = expiredRideIds(stale, grantedAt);
+    const file = settleExpired(stale, grantedAt);
     const d = decideRide(spendSoFar(file), caps);
-    return { file: d.ok ? openRide(file, reservation, d.seconds, deps.now()) : file, result: d };
+    return { file: d.ok ? openRide(file, reservation, d.seconds, grantedAt) : file, result: { decision: d, settled } };
   });
+  endSettled(settled, deps);
   if (!decision.ok) return resting(429);
   const grantedSeconds = decision.seconds;
+  const deadlineMs = rideDeadlineMs({ grantedSeconds, startedAt: grantedAt.toISOString() });
 
   let genie: GenieServer | undefined;
   let interactionId: string | undefined;
   try {
     genie = deps.genie();
     interactionId = await genie.createInteraction();
-    const expireTime = new Date(deps.now().getTime() + (grantedSeconds + TOKEN_SLACK_SECONDS) * 1000);
-    const token = await genie.mintToken(interactionId, expireTime);
+    // The token dies at the deadline, so a client can't keep a ride going past what the ledger bills.
+    const token = await genie.mintToken(interactionId, new Date(deadlineMs));
     const id = interactionId;
+    // The interaction takes over the reservation's grant time: the calls to Google are billed too.
     await store.update((file) => ({
-      file: openRide(release(file, reservation), id, grantedSeconds, deps.now()),
+      file: openRide(release(file, reservation), id, grantedSeconds, grantedAt),
       result: null,
     }));
     deps.rides.pots.set(id, pot);
-    // The client's clock starts at the first frame, at most FIRST_FRAME_TIMEOUT_MS after setup; the watchdog allows
-    // for that, then the granted seconds, then 5 s of grace.
-    deps.schedule(
-      () => void watchdog(id, pot, deps),
-      FIRST_FRAME_TIMEOUT_MS + grantedSeconds * 1000 + WATCHDOG_GRACE_MS,
-    );
+    deps.schedule(() => void watchdog(id, pot, deps), Math.max(0, deadlineMs - deps.now().getTime()));
     const response: SessionResponse = { token, interactionId: id, grantedSeconds, worldPrompt };
     if (referenceImage) response.referenceImage = referenceImage;
     return Response.json(response);
@@ -155,11 +155,39 @@ export async function handleSession(request: Request, deps: SessionDeps): Promis
   }
 }
 
+/** Cancel the interactions of rides the ledger settled (their watchdog died with a server). Reservations have none. */
+export function endSettled(ids: string[], deps: Pick<SessionDeps, "genie">): void {
+  for (const id of ids) {
+    if (id.startsWith("pending:")) continue;
+    void Promise.resolve()
+      .then(() => deps.genie().endInteraction(id))
+      .catch(() => undefined);
+  }
+}
+
+/**
+ * After a restart: give every open ride left by the previous process its watchdog back, at its own deadline (at once
+ * if that has passed). Reservations are skipped: they have no interaction and settle at their deadline.
+ */
+export async function resumeWatchdogs(deps: SessionDeps): Promise<void> {
+  for (const pot of ["visitor", "eval"] as const) {
+    const file = await deps.stores[pot].read().catch(() => null);
+    if (!file) continue;
+    for (const [id, ride] of Object.entries(file.open)) {
+      if (id.startsWith("pending:") || deps.rides.pots.has(id)) continue;
+      deps.rides.pots.set(id, pot);
+      const deadlineMs = rideDeadlineMs(ride);
+      const delay = Number.isFinite(deadlineMs) ? Math.max(0, deadlineMs - deps.now().getTime()) : 0;
+      deps.schedule(() => void watchdog(id, pot, deps), delay);
+    }
+  }
+}
+
 async function watchdog(id: string, pot: Pot, deps: SessionDeps): Promise<void> {
   await Promise.resolve()
     .then(() => deps.genie().endInteraction(id))
     .catch(() => undefined);
-  // If the client never reported, bill the server's clock (capped at granted + grace): the stream may have run on.
+  // If the client never reported, bill the server's clock up to the deadline: the stream may have run on.
   await deps.stores[pot]
     .update((file) => ({ file: closeRide(file, id, deps.now()).file, result: null }))
     .catch(() => undefined);

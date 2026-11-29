@@ -8,7 +8,8 @@
 // ~/build/wildlabs-assets/living-world/runs/genie/<run-id>/frame-1..5.png, then writes meta.json. Spends from the
 // eval ledger (EVAL_CAPS, $10 in total) and exits 2 without starting when that budget is spent. --dry-run mocks
 // Genie in the page (no Google call, no spend) to check the harness end to end. `usd` in meta.json is what the
-// server billed by its own clock (at most granted + 5 s), not the page's streamed seconds.
+// server billed by its own clock (at most the ride's deadline: 15 s first-frame allowance + granted + 5 s), not the
+// page's streamed seconds.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
@@ -18,7 +19,14 @@ import { installFakeGenie } from "../../e2e/genie-fake.ts";
 import { decideRide, EVAL_CAPS, genieCostUsd } from "../../src/living-world/cost.ts";
 import { EVAL_CAPTURES_MS, EVAL_RIDE, EVAL_WORLD_PROMPT } from "../../src/living-world/eval-ride.ts";
 import { evalTimeline } from "../../src/living-world/eval-timeline.ts";
-import { BILLING_GRACE_SECONDS, capsWithGrace, createFileLedgerStore, EVAL_LEDGER_PATH, spendSoFar } from "../../src/living-world/ledger.ts";
+import {
+  billedSecondsFor,
+  capsWithGrace,
+  createFileLedgerStore,
+  EVAL_LEDGER_PATH,
+  RIDE_OVERHEAD_SECONDS,
+  spendSoFar,
+} from "../../src/living-world/ledger.ts";
 import { checkSeed } from "../../src/living-world/seed.ts";
 import { startDevServer } from "./dev-server.mts";
 
@@ -104,6 +112,7 @@ const browser = await chromium.launch({
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
 
 type DriverState = { phase: string; outcome: string | null; firstFrameMs: number | null; streamedSeconds: number | null; recordedSeconds: number | null };
+let interactionId: string | null = null;
 const state = (page: Page) =>
   page.evaluate(() => (window as unknown as { __genieDriver?: { state(): DriverState } }).__genieDriver?.state() ?? null);
 
@@ -132,6 +141,16 @@ try {
     await page.addInitScript(installFakeGenie, {});
   }
 
+  // Keep the interaction id (only the id, never the token) to look the bill up in the ledger if /complete can't.
+  page.on("response", (res) => {
+    if (!res.url().endsWith("/api/genie/session") || !res.ok()) return;
+    void res
+      .json()
+      .then((body: { interactionId?: unknown }) => {
+        if (typeof body.interactionId === "string") interactionId = body.interactionId;
+      })
+      .catch(() => undefined);
+  });
   await page.goto(`${BASE}/spikes/genie?eval=1`);
   await page.getByRole("button", { name: "Take the handlebars" }).click();
 
@@ -189,7 +208,7 @@ try {
     await sleep(200);
     end = await state(page);
   }
-  meta.streamedSeconds = end?.recordedSeconds ?? end?.streamedSeconds ?? null;
+  meta.streamedSeconds = end?.recordedSeconds ?? null;
   if (dryRun) meta.sent = await page.evaluate(() => (window as unknown as { __sent: unknown[] }).__sent);
 } catch (error) {
   const message = error instanceof Error ? error.message : String(error);
@@ -202,8 +221,12 @@ try {
   server.stop();
 }
 
-// No server reply: assume the watchdog's bill, granted + grace, once a frame arrived.
-const unreported = meta.firstFrameMs !== null ? (meta.grantedSeconds ?? 0) + BILLING_GRACE_SECONDS : 0;
+// No bill from /complete (the watchdog or a settle closed the ride first): read what the eval ledger billed for this
+// interaction. Failing that, assume the ride's cap; never the page's own count, which can be less than was billed.
+if (!dryRun && meta.streamedSeconds === null && interactionId) {
+  meta.streamedSeconds = billedSecondsFor(await evalLedger.read(), interactionId);
+}
+const unreported = interactionId ? (meta.grantedSeconds ?? 0) + RIDE_OVERHEAD_SECONDS : 0;
 meta.usd = dryRun ? 0 : genieCostUsd(meta.streamedSeconds ?? unreported);
 await writeFile(path.join(RUN_DIR, "meta.json"), `${JSON.stringify(meta, null, 2)}\n`);
 console.log(

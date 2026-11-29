@@ -2,6 +2,17 @@
 
 Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines).
 
+## Nov 29, 2026 · Stage 2 prep fix round 1, Track A (Genie), no spend
+- Fixed: one deadline per ride, from its grant: 15 s first-frame allowance + granted + 5 s grace (`RIDE_OVERHEAD_SECONDS`
+  = 20 s). The watchdog cancels at it, the token expires at it, the ledger bills an open ride up to it, and a
+  reservation only settles after it, so a client that skips /complete can't stream frames the ledger doesn't record,
+  and no second ride is granted on top of a live one. The month cap holds back the 20 s, so visitor rides still can't
+  pass $90 and evals can't pass $10.
+- Billing now starts at the grant (the reservation's time carries over to the interaction), so slow Google calls are
+  billed. Rides the ledger settles are cancelled at Google; a restarted server puts the watchdogs back for open rides.
+  The eval script reads the ledger's bill when /complete returns none, never the page's own count.
+- Effect on the pots: an eval ride still bills about 25 to 30 s; the $10 pot allows 3 full eval rides.
+
 ## Nov 29, 2026 · Stage 2 prep, Track A (Genie), no spend
 - Done: `scripts/living-world/with-env.mjs` loads the main checkout's `.env.local` and runs a command with it (never
   prints values, rejects a missing command, exits with the child's code); eval and secrets scripts now use it.
