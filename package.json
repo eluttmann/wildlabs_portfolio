@@ -23,6 +23,7 @@
     "@sparkjsdev/spark": "^2.3.1",
     "ai": "^7.0.143",
     "next": "16.4.2",
+    "posthog-js": "^1.455.4",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "three": "^0.186.1",
