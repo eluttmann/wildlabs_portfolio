@@ -33,7 +33,24 @@ One change per candidate, so a score change has one cause.
 
 ## Budget
 
-Genie: `EVAL_CAPS`, $10 in total. Atlas: $5 in total, balance checked before and after each render.
+Genie: `EVAL_CAPS`, $10 in total. Atlas: $5 in total, every operation (pose, draft, final,
+failed) logged before and after in `runs/atlas/spend.json` and refused if the logged total plus its worst case passes
+$5 (`src/living-world/atlas-spend.ts`). One Atlas run at a time: `spend.json.lock` guards the check and the append.
+
+**Worst-case floor.** No Atlas rate card is published, so a render's worst case (`--usd-estimate`) is a guess, and a
+guess of 0 would log a render as free. The guard refuses any worst case that is 0 or below
+`atlasFloorUsd(frames)`: the larger of one pose's assumed cost ($0.125) and $0.01 a rendered frame. Where these
+come from (docs.atlas.worldlabs.ai/billing.md, Nov 29):
+- $0.01 a frame is the cheapest per-image rate the billing page lists (an image upscale, 10 credits). The floor
+  assumes rendering a new view costs at least as much as upscaling one image. So a 22-camera draft needs at least
+  $0.22, and a 216-camera 9-second final needs at least $2.16.
+- $0.125 is the dearest single-request rate it lists (a Studio image edit, 125 credits). It is the assumed pose cost
+  (`ATLAS_POSE_ASSUMED_USD`). It is an assumption, not an upper bound. Reconcile the poses and raise it, with
+  headroom, if a pose costs more.
+
+The floor is a lower bound on the guess, not a rate. Use the platform rate card when there is one. Reconcile every
+estimate against Settings → Usage with `scripts/living-world/atlas-spend.mts reconcile`. If a reconciled per-frame
+cost comes out above $0.01, raise `ATLAS_MIN_USD_PER_FRAME` to match.
 
 ## Log line
 

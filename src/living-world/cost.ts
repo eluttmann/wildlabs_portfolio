@@ -67,3 +67,34 @@ export function recordRide(ledger: Ledger, streamedSeconds: number): Ledger {
     daySeconds: ledger.daySeconds + Math.max(0, streamedSeconds),
   };
 }
+
+/**
+ * Atlas eval spend. Atlas bills in credits, 1,000 to the dollar (docs.atlas.worldlabs.ai/billing.md). There's no
+ * published per-task rate for atlasGenerate yet, so a render's cost is estimated before it runs and the reported or
+ * observed spend is logged after; the Atlas eval pot is $5 in total (spec.md, Budgets).
+ */
+export const ATLAS_CREDITS_PER_USD = 1_000;
+export const ATLAS_EVAL_CAP_USD = 5;
+
+export function atlasCreditsToUsd(credits: number): number {
+  return credits / ATLAS_CREDITS_PER_USD;
+}
+
+export type AtlasRenderDecision = { ok: true; leftUsd: number } | { ok: false; reason: "cap" | "estimate" | "floor" };
+
+/**
+ * Whether a render estimated at `estimateUsd` fits in what's left of the pot after `spentUsd`. The estimate must be
+ * above zero and at least `floorUsd` (atlas-spend.ts sets the floor), so a guessed-low worst case can't let a render
+ * be logged as free.
+ */
+export function decideAtlasRender(
+  spentUsd: number,
+  estimateUsd: number,
+  capUsd = ATLAS_EVAL_CAP_USD,
+  floorUsd = 0,
+): AtlasRenderDecision {
+  if (!Number.isFinite(estimateUsd) || !(estimateUsd > 0)) return { ok: false, reason: "estimate" };
+  if (estimateUsd < floorUsd) return { ok: false, reason: "floor" };
+  const leftUsd = Math.round((capUsd - spentUsd - estimateUsd) * 1e6) / 1e6;
+  return leftUsd >= 0 ? { ok: true, leftUsd } : { ok: false, reason: "cap" };
+}
