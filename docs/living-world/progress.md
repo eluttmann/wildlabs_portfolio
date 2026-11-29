@@ -2,6 +2,16 @@
 
 Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines).
 
+## Nov 29, 2026 · Stage 2 prep, Track B (Atlas spend log)
+- Done: `src/living-world/atlas-spend.ts` (12 tests): each Atlas operation appends records to `runs/atlas/spend.json`
+  before submission (at its worst case), once submitted (operation id) and after (reported credits, or the estimate
+  kept and marked). Failed and pose operations count. The $5 guard refuses when the logged total plus the next worst
+  case passes $5; renders go to their own `draft-N/` or `final-N/` folders. Both Stage 1 poses backfilled: $0.25 logged.
+- Found: Atlas has no balance the CLI or API can read. billing.md puts balances in Settings → Developer Platform and
+  spend on the Usage page (minutes late); operations report no cost; no atlasGenerate or pose rate is published.
+  So there is no balance before and after: reconcile with `atlas-spend.mts reconcile <entry> <usd> "<note>"`.
+- Next: read the pose and atlasGenerate rates off the platform rate card, reconcile the two poses, then `--draft`.
+
 ## Nov 27, 2026 · Stage 1 Track B (Atlas path tool)
 - Done: `src/living-world/camera-path.ts` (14 tests): waypoints → one rub camera per frame at 24 fps, constant speed,
   eye height above the local ground, 4-unit look-ahead, 5 eval frames at 10–90%; a $5 Atlas pot guard in `cost.ts`.

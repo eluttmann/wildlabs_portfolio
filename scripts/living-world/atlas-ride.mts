@@ -10,15 +10,19 @@
 // 2. Path (B-2): waypoints are [right, forward] from the posed camera on the floor, in scene units. The path tool
 //    (src/living-world/camera-path.ts) turns them into one camera per frame at 24 fps; this writes path-request.json
 //    and top-down.png (depth points and route seen from above). Without --render that's all: nothing is spent.
-// 3. Render (--render): one atlasGenerate request for the whole path, frames downloaded, ride.mp4 assembled, the 5
-//    fixed eval frames copied to frame-1..5.png and meta.json written. Refused if the estimate would take the Atlas
-//    eval pot past $5 (cost.ts). --draft renders a sparse preview (every 12th camera plus the eval cameras) to check
-//    framing; never splice a draft into a final clip.
+// 3. Render (--render): one atlasGenerate request for the whole path into its own attempt folder (<run>/final-N/ or
+//    <run>/draft-N/): frames downloaded, ride.mp4 assembled, the 5 fixed eval frames copied to frame-1..5.png and
+//    meta.json written. --draft renders a sparse preview (every 12th camera plus the eval cameras) to check framing;
+//    never splice a draft into a final clip.
+//
+// Spend: every Atlas operation (pose included) goes through runTracked (atlas-ops.mts), which appends records to
+// runs/atlas/spend.json before and after it runs and refuses it if the logged total plus its worst case passes $5.
+// A pose's worst case is ATLAS_POSE_WORST_CASE_USD; a render's is --usd-estimate, read off the platform rate card.
+// `node scripts/living-world/atlas-spend.mts` shows the total and reconciles estimates against the Usage page.
 //
 // Run folders: ~/build/wildlabs-assets/living-world/runs/atlas/<run-id>/ (never in git).
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import {
@@ -37,11 +41,11 @@ import {
   type Vec3,
   yawPitchOf,
 } from "../../src/living-world/camera-path.ts";
-import { ATLAS_EVAL_CAP_USD, atlasCreditsToUsd, decideAtlasRender } from "../../src/living-world/cost.ts";
+import { ATLAS_POSE_WORST_CASE_USD, attemptFolder, decideAtlasOperation, spentUsd } from "../../src/living-world/atlas-spend.ts";
+import { ATLAS_EVAL_CAP_USD } from "../../src/living-world/cost.ts";
+import { ASSETS, AtlasFailed, AtlasRefused, type Json, readSpendLog, RUNS, runTracked, SPEND_FILE } from "./atlas-ops.mts";
 
 const REPO = path.resolve(import.meta.dirname, "../..");
-const ASSETS = path.join(homedir(), "build/wildlabs-assets");
-const RUNS = path.join(ASSETS, "living-world/runs/atlas");
 const GRID: [number, number] = [1280, 720];
 
 /** Seeds we know, with how to turn their panorama into one pinhole view facing up the meadow toward El Capitan. */
@@ -114,11 +118,18 @@ if (!existsSync(poseOpFile)) {
   const assetId = pickId(upload);
   const request = { frames: [{ imageAsset: { assetId } }], targetResolution: GRID };
   writeJson(path.join(runDir, "pose-request.json"), request);
-  const op = cliJson(["tasks", "run", "images2PosedRGBD", "--request", path.join(runDir, "pose-request.json"), "--wait", "--json"]);
-  writeJson(path.join(runDir, "pose-submit.json"), op);
-  if (op.error) fail(`images2PosedRGBD failed: ${JSON.stringify(op.error).slice(0, 300)}`);
-  cli(["operations", "download", pickId(op), "--out", poseDir]);
-  log(`posed ${seedName}: operation ${pickId(op)}`);
+  const { operationId, record } = tracked({
+    entry: `${runId}/pose`,
+    runId,
+    task: "images2PosedRGBD",
+    kind: "pose",
+    requestFile: path.join(runDir, "pose-request.json"),
+    worstCaseUsd: ATLAS_POSE_WORST_CASE_USD,
+    timeoutSeconds: 600,
+    submitFile: path.join(runDir, "pose-submit.json"),
+  });
+  cli(["operations", "download", operationId, "--out", poseDir]);
+  log(`posed ${seedName}: operation ${operationId}, $${record.usd.toFixed(3)} (${record.source})`);
 } else {
   log(`reusing pose in ${path.relative(ASSETS, poseDir)}`);
 }
@@ -199,56 +210,66 @@ if (!values.render) {
 }
 
 // ── 3. Render ──────────────────────────────────────────────────────────────────────────────────────────────────────
-const estimate = Number(values["usd-estimate"]);
-const spent = atlasSpentUsd();
-const decision = decideAtlasRender(spent, estimate);
-if (!decision.ok) {
-  fail(decision.reason === "cap"
-    ? `refused: $${spent.toFixed(2)} spent plus a $${estimate.toFixed(2)} estimate passes the $${ATLAS_EVAL_CAP_USD} Atlas pot`
-    : "refused: --render needs --usd-estimate <usd> (no published atlasGenerate rate; check the platform rate card)");
-}
+// Each render is its own attempt folder (draft-1, draft-2, final-1…) holding its request, operation, frames, clip and
+// meta.json, so a draft never overwrites a final. Its worst case is --usd-estimate, read off the platform rate card.
+const kind = values.draft ? "draft" : "final";
+const attempt = attemptFolder(readdirSync(runDir), kind);
+const attemptDir = path.join(runDir, attempt);
+const worstCaseUsd = Number(values["usd-estimate"]);
 const requestFile = path.join(runDir, values.draft ? "path-request-draft.json" : "path-request.json");
 const started = Date.now();
-const pathOp = cliJson(["tasks", "run", "atlasGenerate", "--request", requestFile, "--wait", "--timeout", "1800", "--json"]);
-writeJson(path.join(runDir, "path-submit.json"), pathOp);
-if (pathOp.error) fail(`atlasGenerate failed: ${JSON.stringify(pathOp.error).slice(0, 300)}`);
-const framesDir = path.join(runDir, values.draft ? "frames-draft" : "frames");
-cli(["operations", "download", pickId(pathOp), "--out", framesDir]);
+// runTracked checks again before submitting; checking here too keeps a refused render from leaving an empty folder.
+const precheck = decideAtlasOperation(readSpendLog(), worstCaseUsd);
+if (!precheck.ok) {
+  fail(precheck.reason === "cap"
+    ? `refused: $${precheck.spentUsd.toFixed(3)} logged plus a $${worstCaseUsd.toFixed(3)} worst case passes the $${ATLAS_EVAL_CAP_USD} Atlas pot`
+    : "refused: --render needs --usd-estimate <usd>, the worst case read off the platform rate card");
+}
+mkdirSync(attemptDir, { recursive: true });
+copyFileSync(requestFile, path.join(attemptDir, "request.json"));
+const { op: pathOp, operationId: pathOpId, record } = tracked({
+  entry: `${runId}/${attempt}`,
+  runId,
+  task: "atlasGenerate",
+  kind,
+  requestFile: path.join(attemptDir, "request.json"),
+  worstCaseUsd,
+  timeoutSeconds: 1800,
+  submitFile: path.join(attemptDir, "operation-submit.json"),
+});
+const framesDir = path.join(attemptDir, "frames");
+cli(["operations", "download", pathOpId, "--out", framesDir]);
 const frameFiles = readdirSync(framesDir).filter((f) => /^frames_\d+_image\.(jpe?g|png|webp)$/.test(f)).sort();
-if (frameFiles.length !== targets.length) fail(`expected ${targets.length} frames, got ${frameFiles.length}`);
+if (frameFiles.length !== targets.length) fail(`expected ${targets.length} frames, got ${frameFiles.length} (spend is logged)`);
 
 const ext = path.extname(frameFiles[0]);
-const mp4 = path.join(runDir, values.draft ? "ride-draft.mp4" : "ride.mp4");
+const mp4 = path.join(attemptDir, values.draft ? "ride-draft.mp4" : "ride.mp4");
 const fps = values.draft ? 2 : FPS;
 run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-framerate", String(fps), "-pattern_type", "glob", "-i",
   path.join(framesDir, `frames_*_image${ext}`), "-c:v", "libx264", "-pix_fmt", "yuv420p", mp4]);
 evalIndices.forEach((index, i) => {
   const src = path.join(framesDir, frameFiles[renderIndices.indexOf(index)]);
-  run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", src, path.join(runDir, `frame-${i + 1}.png`)]);
+  run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", src, path.join(attemptDir, `frame-${i + 1}.png`)]);
 });
-const reportedCredits = findCredits(pathOp) ?? findCredits(readJson(path.join(framesDir, "operation.json")));
 const meta = {
   ...summary,
   ts: new Date().toISOString(),
-  operations: { pose: pickId(readJson(path.join(runDir, "pose-submit.json"), {})) ?? null, path: pickId(pathOp) },
+  attempt,
+  kind,
+  operations: { pose: pickId(readJson(path.join(runDir, "pose-submit.json"), {}), true), path: pathOpId },
   frameCount: frameFiles.length,
   seconds: values.draft ? null : cameras.length / FPS,
   wallSeconds: Math.round((Date.now() - started) / 1000),
   promptUsed: (pathOp.response as { promptUsed?: string } | undefined)?.promptUsed ?? null,
-  cost: reportedCredits === null
-    ? { source: "estimate", usd: estimate, credits: Math.round(estimate * 1000) }
-    : { source: "reported", usd: atlasCreditsToUsd(reportedCredits), credits: reportedCredits },
+  cost: { source: record.source, usd: record.usd, credits: record.credits, worstCaseUsd, spendLog: SPEND_FILE },
   evalFrames: evalIndices.map((index, i) => ({ frame: index, file: `frame-${i + 1}.png` })),
   video: path.basename(mp4),
 };
-writeJson(path.join(runDir, "meta.json"), meta);
-copyFileSync(requestFile, path.join(runDir, "rendered-request.json"));
+writeJson(path.join(attemptDir, "meta.json"), meta);
 log(`rendered ${frameFiles.length} frames in ${meta.wallSeconds}s → ${path.relative(ASSETS, mp4)}; ` +
-  `$${meta.cost.usd.toFixed(2)} (${meta.cost.source}); Atlas pot left $${(ATLAS_EVAL_CAP_USD - spent - meta.cost.usd).toFixed(2)}`);
+  `$${record.usd.toFixed(3)} (${record.source}); Atlas pot left $${(ATLAS_EVAL_CAP_USD - spentUsd(readSpendLog())).toFixed(3)}`);
 
 // ── helpers ────────────────────────────────────────────────────────────────────────────────────────────────────────
-type Json = Record<string, unknown> & { error?: unknown; response?: Record<string, unknown> };
-
 function log(message: string): void {
   console.log(`[atlas-ride] ${message}`);
 }
@@ -275,10 +296,23 @@ function cliJson(args: string[]): Json {
   return JSON.parse(out.slice(start)) as Json;
 }
 
-function pickId(json: Json): string {
+function pickId(json: Json, optional: true): string | null;
+function pickId(json: Json): string;
+function pickId(json: Json, optional = false): string | null {
   const id = json.id ?? (json.asset as Json | undefined)?.id ?? json.assetId ?? json.operationId;
-  if (typeof id !== "string") fail(`no id in ${Object.keys(json).join(", ")}`);
-  return id.split("/").at(-1)!;
+  if (typeof id === "string") return id.split("/").at(-1)!;
+  if (optional) return null;
+  fail(`no id in ${Object.keys(json).join(", ")}`);
+}
+
+/** runTracked, printing a refusal or failure and stopping (the spend log already holds the record). */
+function tracked(input: Parameters<typeof runTracked>[0]) {
+  try {
+    return runTracked(input);
+  } catch (error) {
+    if (error instanceof AtlasRefused || error instanceof AtlasFailed) fail(error.message);
+    throw error;
+  }
 }
 
 function readJson(file: string, fallback?: Json): Json {
@@ -413,28 +447,4 @@ function drawTopDown(out: string): void {
   evalIndices.forEach((i) => dot([cameras[i].extrinsics.position[0], cameras[i].extrinsics.position[2]], [30, 80, 220], 4));
   dot([px, pz], [20, 160, 60], 6);
   spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", `${size}x${size}`, "-i", "-", out], { input: img });
-}
-
-/** Sum of Atlas spend already logged in run folders, so the $5 pot holds across runs. */
-function atlasSpentUsd(): number {
-  if (!existsSync(RUNS)) return 0;
-  return readdirSync(RUNS).reduce((sum, id) => {
-    const file = path.join(RUNS, id, "meta.json");
-    if (!existsSync(file)) return sum;
-    const usd = (readJson(file).cost as { usd?: number } | undefined)?.usd;
-    return sum + (typeof usd === "number" ? usd : 0);
-  }, 0);
-}
-
-/** Credits if the operation reports them anywhere (cost, usage, billing…); null when it doesn't. */
-function findCredits(json: unknown): number | null {
-  if (!json || typeof json !== "object") return null;
-  for (const [key, value] of Object.entries(json)) {
-    if (/credit/i.test(key) && typeof value === "number") return value;
-    if (typeof value === "object" && key !== "frames") {
-      const found = findCredits(value);
-      if (found !== null) return found;
-    }
-  }
-  return null;
 }

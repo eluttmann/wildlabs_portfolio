@@ -33,7 +33,10 @@ One change per candidate, so a score change has one cause.
 
 ## Budget
 
-Genie: `EVAL_CAPS`, $10 in total. Atlas: $5 in total, balance checked before and after each render.
+Genie: `EVAL_CAPS`, $10 in total. Atlas: $5 in total, every operation (pose, draft, final,
+failed) logged before and after in `runs/atlas/spend.json` and refused if the logged total plus its worst case passes
+$5 (`src/living-world/atlas-spend.ts`). Atlas exposes no balance to the CLI or API, so estimates are reconciled
+against the platform's Usage page with `scripts/living-world/atlas-spend.mts reconcile`.
 
 ## Log line
 

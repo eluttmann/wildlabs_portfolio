@@ -51,7 +51,7 @@ Eric signs off between stages; Stage 2 is the first that spends money.
 | Pot | Cap | Where it's enforced |
 |---|---|---|
 | Genie evals (Stages 2 and 3) | $10 in total, 20-second scripted rides | `EVAL_CAPS` in `src/living-world/cost.ts` |
-| Atlas evals | $5 in total | Run log in `scores.jsonl`; check the balance before and after |
+| Atlas evals | $5 in total | Spend log `runs/atlas/spend.json` and `decideAtlasOperation` in `src/living-world/atlas-spend.ts`; reconciled against the Atlas Usage page (no balance API) |
 | Visitor rides (after launch) | $90 a month, one 30-second ride a day, 30 seconds per ride | `VISITOR_CAPS`, plus Google's $100 project cap |
 
 ## Stop rules
