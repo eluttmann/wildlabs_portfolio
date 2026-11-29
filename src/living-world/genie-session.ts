@@ -3,13 +3,24 @@
  * handlers in `src/app/api/genie/*` bind the real Google client, the ledger files and timers.
  *
  * Start: check the ledger with `decideRide`, reserve the granted seconds, create the interaction, mint a single-use
- * token that expires soon after the ride, and schedule a watchdog. End: the client reports its streamed seconds
- * (complete() or a pagehide beacon); the watchdog ends the interaction at granted + 5 s whatever the client did, and
- * bills the full grant if the client never reported. The API key and Google's errors never leave this module.
+ * token that expires soon after the ride, and schedule a watchdog. End: the client's complete (or pagehide beacon)
+ * can only end a ride early: the server ends the interaction and bills its own clock from the grant, never a
+ * client-reported duration. The watchdog ends the interaction whatever the client did and bills the server's clock,
+ * capped at granted + 5 s. A reservation left open by a crashed server settles at that cap on the next ledger read.
+ * The API key and Google's errors never leave this module.
  */
 import { decideRide, EVAL_CAPS, VISITOR_CAPS } from "./cost.ts";
 import { EVAL_WORLD_PROMPT } from "./eval-ride.ts";
-import { closeRide, openRide, spendSoFar, type LedgerFile, type LedgerStore } from "./ledger.ts";
+import {
+  BILLING_GRACE_SECONDS,
+  capsWithGrace,
+  closeRide,
+  openRide,
+  settleExpired,
+  spendSoFar,
+  type LedgerFile,
+  type LedgerStore,
+} from "./ledger.ts";
 import { FIRST_FRAME_TIMEOUT_MS } from "./ride-client.ts";
 import { checkSeed } from "./seed.ts";
 
@@ -48,8 +59,8 @@ export interface SessionDeps {
   defaultSeed: () => Promise<Seed | undefined>;
 }
 
-/** The watchdog ends the interaction this long after the granted seconds. */
-export const WATCHDOG_GRACE_MS = 5_000;
+/** The watchdog ends the interaction this long after the granted seconds (and billing is capped at the same grace). */
+export const WATCHDOG_GRACE_MS = BILLING_GRACE_SECONDS * 1000;
 /** The token outlives the ride by this much: time to connect and for setup (5 to 9 s) before the clock starts. */
 const TOKEN_SLACK_SECONDS = 45;
 
@@ -91,7 +102,7 @@ export async function handleSession(request: Request, deps: SessionDeps): Promis
 
   // EVAL_CAPS only for the local eval script against `next dev`; anything else spends from the visitor pot.
   const pot: Pot = body.eval === true && deps.env.NODE_ENV === "development" && isLocal(request) ? "eval" : "visitor";
-  const caps = pot === "eval" ? EVAL_CAPS : VISITOR_CAPS;
+  const caps = capsWithGrace(pot === "eval" ? EVAL_CAPS : VISITOR_CAPS);
 
   let worldPrompt = EVAL_WORLD_PROMPT;
   let referenceImage: Seed | undefined;
@@ -107,7 +118,8 @@ export async function handleSession(request: Request, deps: SessionDeps): Promis
   // Reserve the ride before calling Google, so two Starts can't both take the last one.
   const reservation = `pending:${crypto.randomUUID()}`;
   const store = deps.stores[pot];
-  const decision = await store.update((file) => {
+  const decision = await store.update((stale) => {
+    const file = settleExpired(stale, deps.now());
     const d = decideRide(spendSoFar(file), caps);
     return { file: d.ok ? openRide(file, reservation, d.seconds, deps.now()) : file, result: d };
   });
@@ -147,32 +159,36 @@ async function watchdog(id: string, pot: Pot, deps: SessionDeps): Promise<void> 
   await Promise.resolve()
     .then(() => deps.genie().endInteraction(id))
     .catch(() => undefined);
-  // If the client never reported, bill the whole grant: the stream may have run to the end.
+  // If the client never reported, bill the server's clock (capped at granted + grace): the stream may have run on.
   await deps.stores[pot]
-    .update((file) => {
-      const ride = file.open[id];
-      return ride ? { file: closeRide(file, id, ride.grantedSeconds, deps.now()).file, result: null } : { file, result: null };
-    })
+    .update((file) => ({ file: closeRide(file, id, deps.now()).file, result: null }))
     .catch(() => undefined);
   deps.rides.pots.delete(id);
 }
 
+/**
+ * The client ends its ride (complete() or a pagehide beacon). Its `streamedSeconds` is informational only: the ride is
+ * billed by the server's clock, and the server ends the interaction too, so a client that says "done" and keeps
+ * streaming can't run up Google's bill past what the ledger records.
+ */
 export async function handleComplete(request: Request, deps: SessionDeps): Promise<Response> {
   if (deps.env.VERCEL_ENV === "production") return notFound();
   const body = await readJson(request);
   const id = body?.interactionId;
-  const seconds = body?.streamedSeconds;
-  if (typeof id !== "string" || typeof seconds !== "number") {
-    return Response.json({ status: "bad_request" }, { status: 400 });
-  }
+  if (typeof id !== "string" || !id) return Response.json({ status: "bad_request" }, { status: 400 });
   const known = deps.rides.pots.get(id);
   const pots: Pot[] = known ? [known] : ["visitor", "eval"];
   for (const pot of pots) {
     const recordedSeconds = await deps.stores[pot].update((file) => {
-      const closed = closeRide(file, id, seconds, deps.now());
+      const closed = closeRide(file, id, deps.now());
       return { file: closed.file, result: closed.recordedSeconds };
     });
-    if (recordedSeconds !== null) return Response.json({ recordedSeconds });
+    if (recordedSeconds !== null) {
+      await Promise.resolve()
+        .then(() => deps.genie().endInteraction(id))
+        .catch(() => undefined);
+      return Response.json({ recordedSeconds });
+    }
   }
   return Response.json({ recordedSeconds: null });
 }

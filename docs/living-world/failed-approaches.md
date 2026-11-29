@@ -10,3 +10,5 @@ Don't retry these without new information. Add one line each: what, why it faile
   stable 3D home; aliveness comes from Genie. Evidence: research report.
 - **Odyssey through its API.** Odyssey-3 is in the API but gated, with no self-serve key. The consumer site is
   excellent for a look test only.
+- **`node --env-file` to start `next dev`.** Next rejects it; use `scripts/living-world/with-env.mjs` instead.
+  Evidence: Stage 2 prep, Nov 29 progress entry.

@@ -20,6 +20,7 @@ pnpm dev                     # http://localhost:3000
 | `pnpm typecheck` | TypeScript, no output |
 | `pnpm lint` | ESLint |
 | `pnpm check` | Typecheck, lint and production build (the same checks CI runs on every PR) |
+| `node scripts/living-world/with-env.mjs <command…>` | Runs a command with the keys from the main checkout's `.env.local` (e.g. `… pnpm exec next dev -p 3101`); never prints them. Use it instead of `--env-file`, which `next dev` rejects |
 
 ## Deploys
 

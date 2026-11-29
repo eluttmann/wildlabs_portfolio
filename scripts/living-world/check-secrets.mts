@@ -1,6 +1,6 @@
 // G-2 check: no server key in the client bundle, in git, or in run logs. Prints file counts and paths, never values.
 //
-//   pnpm build && node --env-file=/Users/eric/build/wildlabs_portfolio/.env.local scripts/living-world/check-secrets.mts
+//   pnpm build && node scripts/living-world/with-env.mjs node scripts/living-world/check-secrets.mts
 //
 // Looks for the values of the server-only keys (not their names: the SDK's own docs strings mention GEMINI_API_KEY)
 // in .next/static (everything the browser can download), every file git tracks, and
@@ -16,7 +16,7 @@ const secrets = KEYS.map((name) => ({ name, value: process.env[name] })).filter(
   (s): s is { name: string; value: string } => typeof s.value === "string" && s.value.length >= 12,
 );
 if (!secrets.some((s) => s.name === "GEMINI_API_KEY")) {
-  console.error("check-secrets: GEMINI_API_KEY not loaded; run with node --env-file");
+  console.error("check-secrets: GEMINI_API_KEY not loaded; run through node scripts/living-world/with-env.mjs");
   process.exit(1);
 }
 

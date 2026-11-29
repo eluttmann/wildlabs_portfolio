@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { EVAL_CAPS, genieCostUsd, VISITOR_CAPS } from "./cost.ts";
 import { EVAL_WORLD_PROMPT } from "./eval-ride.ts";
 import { FIRST_FRAME_TIMEOUT_MS } from "./ride-client.ts";
-import { emptyLedger, openRide, type LedgerFile, type LedgerStore } from "./ledger.ts";
+import { BILLING_GRACE_SECONDS, emptyLedger, openRide, type LedgerFile, type LedgerStore } from "./ledger.ts";
 import {
   createRideRegistry,
   handleComplete,
@@ -64,6 +64,7 @@ function fakeTimers() {
 function deps(overrides: Partial<SessionDeps> = {}) {
   const { genie, calls } = fakeGenie();
   const timers = fakeTimers();
+  const clock = { now: NOW, advance(seconds: number) { clock.now = new Date(clock.now.getTime() + seconds * 1000); } };
   const visitor = memoryStore();
   const evals = memoryStore();
   const d: SessionDeps = {
@@ -71,12 +72,12 @@ function deps(overrides: Partial<SessionDeps> = {}) {
     genie: () => genie,
     stores: { visitor, eval: evals },
     rides: createRideRegistry(),
-    now: () => NOW,
+    now: () => clock.now,
     schedule: timers.schedule,
     defaultSeed: async () => undefined,
     ...overrides,
   };
-  return { d, calls, timers, visitor, evals };
+  return { d, calls, timers, visitor, evals, clock };
 }
 
 const post = (path: string, body: unknown, host = "localhost:3000") =>
@@ -163,6 +164,15 @@ test("negative: the eval budget spent refuses the eval without calling Genie", a
   assert.deepEqual(calls, []);
 });
 
+test("negative: a ride whose grace would take the month past its cap is refused", async () => {
+  // 24 s left: enough for the 20-second grant, not for the 25 s it can bill.
+  const { d, calls } = deps();
+  d.stores.eval = memoryStore({ ...emptyLedger(NOW), monthUsd: EVAL_CAPS.monthUsd - genieCostUsd(24) });
+  const res = await handleSession(post("/api/genie/session", { eval: true }), d);
+  assert.equal(res.status, 429);
+  assert.deepEqual(calls, []);
+});
+
 test("an eval may bring its own prompt and seed; a visitor may not", async () => {
   const seed = "/9j/AAAA"; // not a real JPEG
   const bad = deps();
@@ -181,37 +191,80 @@ test("an eval may bring its own prompt and seed; a visitor may not", async () =>
   assert.equal((await custom.json()).worldPrompt, "Meadow at dawn");
 });
 
-test("A-3: the client's complete bills streamed seconds once; the watchdog ends the interaction", async () => {
-  const { d, calls, timers, visitor } = deps();
+test("A-3: complete bills the server's clock once and ends the interaction; the watchdog ends it again", async () => {
+  const { d, calls, timers, visitor, clock } = deps();
   await handleSession(post("/api/genie/session", {}), d);
   assert.equal(timers.pending.length, 1);
   // Granted seconds + 5 s, counted from the latest moment the ride's clock can start (its first frame).
   assert.equal(timers.pending[0].ms, FIRST_FRAME_TIMEOUT_MS + VISITOR_CAPS.rideSeconds * 1000 + WATCHDOG_GRACE_MS);
 
+  clock.advance(12);
   const done = await handleComplete(post("/api/genie/complete", { interactionId: "interactions/abc", streamedSeconds: 12 }), d);
   assert.deepEqual(await done.json(), { recordedSeconds: 12 });
+  assert.ok(calls.includes("end:interactions/abc"), "a client's complete stops Google's billing too");
+  clock.advance(18);
   const again = await handleComplete(post("/api/genie/complete", { interactionId: "interactions/abc", streamedSeconds: 30 }), d);
   assert.deepEqual(await again.json(), { recordedSeconds: null });
   assert.equal(visitor.file.daySeconds, 12);
 
   await timers.runAll();
-  assert.ok(calls.includes("end:interactions/abc"));
   assert.equal(visitor.file.daySeconds, 12);
 });
 
-test("A-3: if the tab closes and nothing reports, the watchdog ends the interaction and bills the granted seconds", async () => {
-  const { d, calls, timers, visitor } = deps();
+test("billing is the server's clock: a client reporting 0 seconds is still billed by server time", async () => {
+  const { d, visitor, clock } = deps();
   await handleSession(post("/api/genie/session", {}), d);
+  clock.advance(18);
+  const res = await handleComplete(post("/api/genie/complete", { interactionId: "interactions/abc", streamedSeconds: 0 }), d);
+  assert.deepEqual(await res.json(), { recordedSeconds: 18 });
+  assert.equal(visitor.file.daySeconds, 18);
+  assert.ok(Math.abs(visitor.file.monthUsd - genieCostUsd(18)) < 1e-9);
+});
+
+test("negative: a client can only end a ride early, never bill more or less than the server's clock", async () => {
+  const { d, visitor, clock } = deps();
+  await handleSession(post("/api/genie/session", {}), d);
+  clock.advance(5);
+  const over = await handleComplete(post("/api/genie/complete", { interactionId: "interactions/abc", streamedSeconds: 999 }), d);
+  assert.deepEqual(await over.json(), { recordedSeconds: 5 });
+
+  // A complete with no duration at all is still a valid early end.
+  const other = deps();
+  await handleSession(post("/api/genie/session", {}), other.d);
+  other.clock.advance(7);
+  const bare = await handleComplete(post("/api/genie/complete", { interactionId: "interactions/abc" }), other.d);
+  assert.deepEqual(await bare.json(), { recordedSeconds: 7 });
+  assert.equal(visitor.file.daySeconds, 5);
+});
+
+test("A-3: if the tab closes and nothing reports, the watchdog ends the interaction and bills granted plus grace", async () => {
+  const { d, calls, timers, visitor, clock } = deps();
+  await handleSession(post("/api/genie/session", {}), d);
+  clock.advance(timers.pending[0].ms / 1000);
   await timers.runAll();
   assert.ok(calls.includes("end:interactions/abc"));
-  assert.equal(visitor.file.daySeconds, VISITOR_CAPS.rideSeconds);
+  assert.equal(visitor.file.daySeconds, VISITOR_CAPS.rideSeconds + BILLING_GRACE_SECONDS);
   assert.deepEqual(visitor.file.open, {});
+});
+
+test("a stale reservation from a crashed server settles on the next Start instead of locking the pot", async () => {
+  const { d, calls, visitor } = deps();
+  // Opened yesterday (Pacific), never completed, and the watchdog died with the process.
+  const yesterday = new Date(NOW.getTime() - 24 * 3600 * 1000);
+  visitor.file = openRide(emptyLedger(NOW), "pending:lost", VISITOR_CAPS.rideSeconds, yesterday);
+  const res = await handleSession(post("/api/genie/session", {}), d);
+  assert.equal(res.status, 200);
+  assert.ok(calls.includes("create"));
+  assert.deepEqual(Object.keys(visitor.file.open), ["interactions/abc"]);
+  // Billed to the month it ran in, not to today's seconds.
+  assert.ok(Math.abs(visitor.file.monthUsd - genieCostUsd(VISITOR_CAPS.rideSeconds + BILLING_GRACE_SECONDS)) < 1e-9);
+  assert.equal(visitor.file.rides[0].id, "pending:lost");
 });
 
 test("complete finds an open ride in the ledger even after a restart lost the registry", async () => {
   const { d, visitor } = deps();
-  visitor.file = openRide(emptyLedger(NOW), "interactions/old", 30, NOW);
-  const res = await handleComplete(post("/api/genie/complete", { interactionId: "interactions/old", streamedSeconds: 8 }), d);
+  visitor.file = openRide(emptyLedger(NOW), "interactions/old", 30, new Date(NOW.getTime() - 8_000));
+  const res = await handleComplete(post("/api/genie/complete", { interactionId: "interactions/old", streamedSeconds: 30 }), d);
   assert.deepEqual(await res.json(), { recordedSeconds: 8 });
 });
 

@@ -2,6 +2,17 @@
 
 Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines).
 
+## Nov 29, 2026 · Stage 2 prep, Track A (Genie), no spend
+- Done: `scripts/living-world/with-env.mjs` loads the main checkout's `.env.local` and runs a command with it (never
+  prints values, rejects a missing command, exits with the child's code); eval and secrets scripts now use it.
+- Billing is the server's clock: from the grant to complete or the watchdog, capped at granted + 5 s. The client's
+  seconds are ignored; its complete only ends a ride early, and the server ends the interaction too. Open rides count
+  at granted + 5 s, and one past that settles at the cap on the next read (billed to the day it ran in), so a crashed
+  server can't lock a pot. The month cap keeps 5 s in hand so the grace can't overshoot it. 67 unit tests,
+  `pnpm verify` and 8 Playwright tests pass.
+- Note: this ledger is our own conservative estimate beside Google's billing, which stays authoritative. A full eval
+  ride now bills about 25 s (setup counts), so the $10 pot allows 3 full eval rides (about $7.56). Next: a live ride.
+
 ## Nov 28, 2026 · Stage 1, Track A (Genie page)
 - Done: `/spikes/genie` (keys, tilt or on-screen arrows, live prompts, countdown, calm fallback on the meadow still);
   `POST /api/genie/session` and `/complete` (404 on production, ledger in `~/build/wildlabs-assets/living-world/`,

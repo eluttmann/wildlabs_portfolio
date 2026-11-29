@@ -1,13 +1,14 @@
 // Genie eval ride: one scripted 20-second ride through /spikes/genie, frames saved for the grader.
 //
-//   node --env-file=/Users/eric/build/wildlabs_portfolio/.env.local scripts/living-world/genie-eval.mts \
+//   node scripts/living-world/with-env.mjs node scripts/living-world/genie-eval.mts \
 //     [--seed <16:9 JPEG under 48 KB>] [--prompt <world prompt>] [--run-id <id>] [--dry-run] [--port 3218]
 //
 // Starts `next dev` on its own port (stopped at the end), opens /spikes/genie?eval=1 in headless Chromium, presses
 // Start, and from the first frame plays EVAL_RIDE exactly, screenshotting the video at EVAL_CAPTURES_MS into
 // ~/build/wildlabs-assets/living-world/runs/genie/<run-id>/frame-1..5.png, then writes meta.json. Spends from the
 // eval ledger (EVAL_CAPS, $10 in total) and exits 2 without starting when that budget is spent. --dry-run mocks
-// Genie in the page (no Google call, no spend) to check the harness end to end.
+// Genie in the page (no Google call, no spend) to check the harness end to end. `usd` in meta.json is what the
+// server billed by its own clock (at most granted + 5 s), not the page's streamed seconds.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
@@ -17,7 +18,7 @@ import { installFakeGenie } from "../../e2e/genie-fake.ts";
 import { decideRide, EVAL_CAPS, genieCostUsd } from "../../src/living-world/cost.ts";
 import { EVAL_CAPTURES_MS, EVAL_RIDE, EVAL_WORLD_PROMPT } from "../../src/living-world/eval-ride.ts";
 import { evalTimeline } from "../../src/living-world/eval-timeline.ts";
-import { createFileLedgerStore, EVAL_LEDGER_PATH, spendSoFar } from "../../src/living-world/ledger.ts";
+import { BILLING_GRACE_SECONDS, capsWithGrace, createFileLedgerStore, EVAL_LEDGER_PATH, spendSoFar } from "../../src/living-world/ledger.ts";
 import { checkSeed } from "../../src/living-world/seed.ts";
 import { startDevServer } from "./dev-server.mts";
 
@@ -76,7 +77,7 @@ function fail(message: string, code: number): never {
 
 // 1. Budget and seed, before anything starts.
 const evalLedger = createFileLedgerStore(process.env.GENIE_EVAL_LEDGER_PATH || EVAL_LEDGER_PATH);
-const decision = decideRide(spendSoFar(await evalLedger.read()), EVAL_CAPS);
+const decision = decideRide(spendSoFar(await evalLedger.read()), capsWithGrace(EVAL_CAPS));
 if (!decision.ok) fail(`eval budget spent (${decision.reason}); not starting`, 2);
 meta.grantedSeconds = decision.seconds;
 
@@ -87,7 +88,7 @@ if (values.seed) {
   if (!check.ok) fail(`seed rejected: ${check.reason} (needs a 16:9 JPEG under 48 KB)`, 1);
   seedBase64 = bytes.toString("base64");
 }
-if (!dryRun && !process.env.GEMINI_API_KEY) fail("no Genie credentials; run with node --env-file", 1);
+if (!dryRun && !process.env.GEMINI_API_KEY) fail("no Genie credentials; run through node scripts/living-world/with-env.mjs", 1);
 
 await mkdir(RUN_DIR, { recursive: true });
 
@@ -201,7 +202,9 @@ try {
   server.stop();
 }
 
-meta.usd = dryRun ? 0 : genieCostUsd(meta.streamedSeconds ?? (meta.firstFrameMs !== null ? (meta.grantedSeconds ?? 0) : 0));
+// No server reply: assume the watchdog's bill, granted + grace, once a frame arrived.
+const unreported = meta.firstFrameMs !== null ? (meta.grantedSeconds ?? 0) + BILLING_GRACE_SECONDS : 0;
+meta.usd = dryRun ? 0 : genieCostUsd(meta.streamedSeconds ?? unreported);
 await writeFile(path.join(RUN_DIR, "meta.json"), `${JSON.stringify(meta, null, 2)}\n`);
 console.log(
   `genie-eval ${meta.runId}: ${meta.error ? `stopped (${meta.error})` : "ok"}, first frame ${meta.firstFrameMs ?? "none"} ms, ` +
