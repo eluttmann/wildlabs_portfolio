@@ -189,7 +189,7 @@ Three options, prototyped, then pick one:
 - [x] Vercel preview per branch and production deploys from `main` (set up early, Oct 20)
 - [ ] Production on `ericluttmann.com`, with `wildeylabs.com` redirected or mirrored
 - [ ] API spend caps and alerts at $100 per month total (AI Gateway $15 done; Odyssey, Google and Gemini caps to set)
-- [ ] Analytics (Vercel Web Analytics) and an error budget
+- [ ] Analytics (PostHog on the personal account; wired, needs the project key in Vercel) and an error budget
 - [ ] Launch checklist and announcement assets
 
 ## 5. Budget ($100 per month)
@@ -296,4 +296,5 @@ Run each track in its own Claude Code session, in its own git worktree and branc
 | Oct 21 | Rendering work runs as its own session from `docs/briefs/rendering.md` (absorbs Track A) | Focused context for World Labs and Nano Banana |
 | Oct 25 | PRs open ready for review once `pnpm check` passes; drafts only for unfinished work or open decisions | Drafts added a click to small, finished PRs; Eric reviews before merging either way |
 | Oct 26 | The home page defaults to 2D; a glossy segmented toggle switches to 3D at `/?view=3d`, and `/gallery` redirects home | The 3D world isn't built out yet; one URL keeps both views shareable |
+| Nov 29 | PostHog for product analytics, on the personal (gmail) PostHog account, proxied under `/ingest`; off when no key is set | Funnels, session replay and custom events beyond page counts; kept separate from the Pillar org |
 
