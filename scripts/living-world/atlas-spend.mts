@@ -9,7 +9,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
-  ATLAS_POSE_WORST_CASE_USD,
+  ATLAS_POSE_ASSUMED_USD,
   latestByEntry,
   reconcileRecord,
   settleRecord,
@@ -33,8 +33,8 @@ if (command === "backfill-pose") {
     if (!existsSync(file)) stop(`no ${path.relative(RUNS, file)}`);
     const op = JSON.parse(readFileSync(file, "utf8")) as Json;
     const created = typeof op.createdAtSecs === "number" ? new Date(op.createdAtSecs * 1000).toISOString() : new Date().toISOString();
-    const note = "backfilled Nov 29 from pose-submit.json; the operation reports no cost, so the pose worst case stands";
-    const before = startRecord({ entry, runId, task: "images2PosedRGBD", kind: "pose", worstCaseUsd: ATLAS_POSE_WORST_CASE_USD, ts: created, note });
+    const note = "backfilled Nov 29 from pose-submit.json; the operation reports no cost, so the assumed pose cost stands";
+    const before = startRecord({ entry, runId, task: "images2PosedRGBD", kind: "pose", worstCaseUsd: ATLAS_POSE_ASSUMED_USD, ts: created, note });
     appendSpend(before);
     appendSpend(settleRecord(before, {
       status: op.error ? "failed" : "succeeded",

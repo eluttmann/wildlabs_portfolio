@@ -17,7 +17,8 @@
 //
 // Spend: every Atlas operation (pose included) goes through runTracked (atlas-ops.mts), which appends records to
 // runs/atlas/spend.json before and after it runs and refuses it if the logged total plus its worst case passes $5.
-// A pose's worst case is ATLAS_POSE_WORST_CASE_USD; a render's is --usd-estimate, read off the platform rate card.
+// A pose counts at ATLAS_POSE_ASSUMED_USD; a render's worst case is --usd-estimate, read off the platform rate card and
+// at least atlasFloorUsd(targets) ($0.01 a frame, so $0.22 for a draft and $2.16 for a 9-second final).
 // `node scripts/living-world/atlas-spend.mts` shows the total and reconciles estimates against the Usage page.
 //
 // Run folders: ~/build/wildlabs-assets/living-world/runs/atlas/<run-id>/ (never in git).
@@ -41,9 +42,9 @@ import {
   type Vec3,
   yawPitchOf,
 } from "../../src/living-world/camera-path.ts";
-import { ATLAS_POSE_WORST_CASE_USD, attemptFolder, decideAtlasOperation, spentUsd } from "../../src/living-world/atlas-spend.ts";
+import { ATLAS_POSE_ASSUMED_USD, atlasFloorUsd, attemptFolder, decideAtlasOperation, spentUsd } from "../../src/living-world/atlas-spend.ts";
 import { ATLAS_EVAL_CAP_USD } from "../../src/living-world/cost.ts";
-import { ASSETS, AtlasFailed, AtlasRefused, type Json, readSpendLog, RUNS, runTracked, SPEND_FILE } from "./atlas-ops.mts";
+import { ASSETS, AtlasFailed, AtlasRefused, type Json, readSpendLog, refusal, RUNS, runTracked, SPEND_FILE } from "./atlas-ops.mts";
 
 const REPO = path.resolve(import.meta.dirname, "../..");
 const GRID: [number, number] = [1280, 720];
@@ -124,7 +125,8 @@ if (!existsSync(poseOpFile)) {
     task: "images2PosedRGBD",
     kind: "pose",
     requestFile: path.join(runDir, "pose-request.json"),
-    worstCaseUsd: ATLAS_POSE_WORST_CASE_USD,
+    worstCaseUsd: ATLAS_POSE_ASSUMED_USD,
+    frames: 1,
     timeoutSeconds: 600,
     submitFile: path.join(runDir, "pose-submit.json"),
   });
@@ -219,12 +221,9 @@ const worstCaseUsd = Number(values["usd-estimate"]);
 const requestFile = path.join(runDir, values.draft ? "path-request-draft.json" : "path-request.json");
 const started = Date.now();
 // runTracked checks again before submitting; checking here too keeps a refused render from leaving an empty folder.
-const precheck = decideAtlasOperation(readSpendLog(), worstCaseUsd);
-if (!precheck.ok) {
-  fail(precheck.reason === "cap"
-    ? `refused: $${precheck.spentUsd.toFixed(3)} logged plus a $${worstCaseUsd.toFixed(3)} worst case passes the $${ATLAS_EVAL_CAP_USD} Atlas pot`
-    : "refused: --render needs --usd-estimate <usd>, the worst case read off the platform rate card");
-}
+const floorUsd = atlasFloorUsd(targets.length);
+const precheck = decideAtlasOperation(readSpendLog(), worstCaseUsd, floorUsd);
+if (!precheck.ok) fail(refusal(precheck.reason, precheck.spentUsd, worstCaseUsd, floorUsd));
 mkdirSync(attemptDir, { recursive: true });
 copyFileSync(requestFile, path.join(attemptDir, "request.json"));
 const { op: pathOp, operationId: pathOpId, record } = tracked({
@@ -234,6 +233,7 @@ const { op: pathOp, operationId: pathOpId, record } = tracked({
   kind,
   requestFile: path.join(attemptDir, "request.json"),
   worstCaseUsd,
+  frames: targets.length,
   timeoutSeconds: 1800,
   submitFile: path.join(attemptDir, "operation-submit.json"),
 });

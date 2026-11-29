@@ -80,11 +80,21 @@ export function atlasCreditsToUsd(credits: number): number {
   return credits / ATLAS_CREDITS_PER_USD;
 }
 
-export type AtlasRenderDecision = { ok: true; leftUsd: number } | { ok: false; reason: "cap" | "estimate" };
+export type AtlasRenderDecision = { ok: true; leftUsd: number } | { ok: false; reason: "cap" | "estimate" | "floor" };
 
-/** Whether a render estimated at `estimateUsd` fits in what's left of the pot after `spentUsd`. */
-export function decideAtlasRender(spentUsd: number, estimateUsd: number, capUsd = ATLAS_EVAL_CAP_USD): AtlasRenderDecision {
-  if (!Number.isFinite(estimateUsd) || estimateUsd < 0) return { ok: false, reason: "estimate" };
+/**
+ * Whether a render estimated at `estimateUsd` fits in what's left of the pot after `spentUsd`. The estimate must be
+ * above zero and at least `floorUsd` (atlas-spend.ts sets the floor), so a guessed-low worst case can't let a render
+ * be logged as free.
+ */
+export function decideAtlasRender(
+  spentUsd: number,
+  estimateUsd: number,
+  capUsd = ATLAS_EVAL_CAP_USD,
+  floorUsd = 0,
+): AtlasRenderDecision {
+  if (!Number.isFinite(estimateUsd) || !(estimateUsd > 0)) return { ok: false, reason: "estimate" };
+  if (estimateUsd < floorUsd) return { ok: false, reason: "floor" };
   const leftUsd = Math.round((capUsd - spentUsd - estimateUsd) * 1e6) / 1e6;
   return leftUsd >= 0 ? { ok: true, leftUsd } : { ok: false, reason: "cap" };
 }

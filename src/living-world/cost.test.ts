@@ -71,3 +71,12 @@ test("negative: an Atlas render that would take the pot past $5, or has no estim
   assert.deepEqual(decideAtlasRender(0, Number.NaN), { ok: false, reason: "estimate" });
   assert.deepEqual(decideAtlasRender(0, -1), { ok: false, reason: "estimate" });
 });
+
+test("negative: an Atlas estimate of zero is refused, so a render can't be logged as free", () => {
+  assert.deepEqual(decideAtlasRender(0, 0), { ok: false, reason: "estimate" });
+});
+
+test("negative: an Atlas estimate below the floor is refused; one at the floor goes ahead", () => {
+  assert.deepEqual(decideAtlasRender(0, 0.1, ATLAS_EVAL_CAP_USD, 0.23), { ok: false, reason: "floor" });
+  assert.deepEqual(decideAtlasRender(0, 0.23, ATLAS_EVAL_CAP_USD, 0.23), { ok: true, leftUsd: 4.77 });
+});

@@ -2,6 +2,24 @@
 
 Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines).
 
+## Nov 29, 2026 · Stage 2 prep, Track B (spend guard fixes)
+- Done: the guard refuses a worst case of 0 or below a floor, which is the larger of $0.125 and $0.01 a frame (a draft
+  $0.22, a final $2.16). program.md, Budget, says where these figures come from. A lock file stops two runs from
+  both passing the guard. A missing spend.json fails closed when run folders show spend. Credits are read only from
+  explicit cost fields, never from a balance. The $0.125 pose figure is now labelled an assumption.
+- Found: the Marble World API balance (`GET /marble/v1/credits`, free) reads 6,880 credits. That is the same as after
+  the last Marble generation on Oct 30 (docs/renders/LOG.md), even though both Atlas poses ran since then. Atlas
+  operations are typed `wlt.marble.v2` with surface `DEVELOPER_API`. So either Atlas draws on a separate balance
+  (billing.md puts it under Settings → Developer Platform) or the poses cost nothing. Not settled. `runTracked` now
+  logs `marbleCreditsBefore`/`After` on every operation when `WORLD_LABS_API_KEY` is loaded, so the first draft settles
+  it. If the balance drops by the draft's cost, use it for reconciliation in place of the Usage page.
+- Not done: reconciling the two s1 poses against the Usage page needs a browser sign-in, which an unattended run
+  can't do. Both still count at the $0.125 assumption.
+- Flag for Eric: `next build` stopped with a SecurityFatalError saying Next 16.4.2 has a known vulnerability, twice so far. The
+  re-run passed both times. Upgrading the framework needs your sign-off, so it is out of scope for this branch.
+- Next: Eric reads the pose and atlasGenerate rates in Settings → Usage, reconciles s1-hero/pose and s1-meadow/pose,
+  then runs a `--draft` with `--usd-estimate` from the rate card (at least $0.22).
+
 ## Nov 29, 2026 · Stage 2 prep, Track B (Atlas spend log)
 - Done: `src/living-world/atlas-spend.ts` (12 tests): each Atlas operation appends records to `runs/atlas/spend.json`
   before submission (at its worst case), once submitted (operation id) and after (reported credits, or the estimate

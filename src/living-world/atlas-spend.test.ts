@@ -1,15 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  ATLAS_POSE_WORST_CASE_USD,
+  ATLAS_MIN_USD_PER_FRAME,
+  ATLAS_POSE_ASSUMED_USD,
+  atlasFloorUsd,
   type AtlasSpendLog,
   appendRecord,
   attemptFolder,
   decideAtlasOperation,
   emptySpendLog,
+  findCredits,
   latestByEntry,
   reconcileRecord,
   settleRecord,
+  spendEvidence,
   spentUsd,
   startRecord,
   submittedRecord,
@@ -63,17 +67,17 @@ test("with no credits reported, the settled record keeps the worst-case estimate
 
 test("the total includes pose operations and operations that failed after submission", () => {
   let log = emptySpendLog();
-  const pose = started("s2-hero/pose", "pose", ATLAS_POSE_WORST_CASE_USD);
+  const pose = started("s2-hero/pose", "pose", ATLAS_POSE_ASSUMED_USD);
   log = appendRecord(log, pose);
   log = appendRecord(log, settleRecord(pose, { status: "succeeded", operationId: "p", credits: null, ts: T1 }));
   const failed = started("s2-hero/draft-1", "draft", 1);
   log = appendRecord(log, failed);
   log = appendRecord(log, settleRecord(failed, { status: "failed", operationId: "f", credits: null, ts: T1, note: "timed out" }));
-  assert.equal(spentUsd(log), ATLAS_POSE_WORST_CASE_USD + 1);
+  assert.equal(spentUsd(log), ATLAS_POSE_ASSUMED_USD + 1);
 });
 
 test("a reconciled figure from the Usage page overrides an estimate", () => {
-  const before = started("e", "pose", ATLAS_POSE_WORST_CASE_USD);
+  const before = started("e", "pose", ATLAS_POSE_ASSUMED_USD);
   const after = settleRecord(before, { status: "succeeded", operationId: "p", credits: null, ts: T1 });
   let log = appendRecord(appendRecord(emptySpendLog(), before), after);
   log = appendRecord(log, reconcileRecord(after, { usd: 0.02, ts: T1, note: "Usage page, Nov 29" }));
@@ -93,7 +97,7 @@ test("negative: a second start for an entry already in the log is rejected, so a
 
 test("the guard allows an operation whose worst case fits inside what's left of $5 after the logged total", () => {
   const log = appendRecord(emptySpendLog(), started("a", "final", 3));
-  assert.deepEqual(decideAtlasOperation(log, 2), { ok: true, leftUsd: 0, spentUsd: 3 });
+  assert.deepEqual(decideAtlasOperation(log, 2, 0.125), { ok: true, leftUsd: 0, spentUsd: 3 });
 });
 
 test("negative: the guard refuses when the logged total plus the next worst case passes $5", () => {
@@ -102,8 +106,8 @@ test("negative: the guard refuses when the logged total plus the next worst case
   log = appendRecord(log, pose);
   log = appendRecord(log, settleRecord(pose, { status: "failed", operationId: "x", credits: null, ts: T1 }));
   log = appendRecord(log, started("a", "final", 4));
-  assert.deepEqual(decideAtlasOperation(log, 1), { ok: false, reason: "cap", spentUsd: 4.1 });
-  assert.deepEqual(decideAtlasOperation(emptySpendLog(), Number.NaN), { ok: false, reason: "estimate", spentUsd: 0 });
+  assert.deepEqual(decideAtlasOperation(log, 1, 0.125), { ok: false, reason: "cap", spentUsd: 4.1 });
+  assert.deepEqual(decideAtlasOperation(emptySpendLog(), Number.NaN, 0.125), { ok: false, reason: "estimate", spentUsd: 0 });
 });
 
 test("negative: a log from another version or with a bad record is refused rather than read as zero", () => {
@@ -116,4 +120,46 @@ test("each render attempt gets its own folder, so a draft never overwrites a fin
   assert.equal(attemptFolder([], "draft"), "draft-1");
   assert.equal(attemptFolder(["draft-1", "final-1", "pose", "draft-3"], "draft"), "draft-4");
   assert.equal(attemptFolder(["draft-1", "draft-2"], "final"), "final-1");
+});
+
+test("the floor is one pose's assumed cost, or the frame count times the per-frame floor if that is more", () => {
+  assert.equal(atlasFloorUsd(1), ATLAS_POSE_ASSUMED_USD);
+  assert.equal(atlasFloorUsd(23), 0.23);
+  assert.equal(atlasFloorUsd(216), 2.16);
+  assert.equal(ATLAS_MIN_USD_PER_FRAME, 0.01);
+});
+
+test("negative: the floor refuses a frame count that isn't a whole number above zero", () => {
+  for (const frames of [0, -1, 1.5, Number.NaN]) assert.throws(() => atlasFloorUsd(frames), /frames/);
+});
+
+test("negative: the guard refuses a worst case of zero or below the floor, logged spend or not", () => {
+  assert.deepEqual(decideAtlasOperation(emptySpendLog(), 0, atlasFloorUsd(216)), { ok: false, reason: "estimate", spentUsd: 0 });
+  assert.deepEqual(decideAtlasOperation(emptySpendLog(), 1, atlasFloorUsd(216)), { ok: false, reason: "floor", spentUsd: 0 });
+  assert.equal(decideAtlasOperation(emptySpendLog(), 2.16, atlasFloorUsd(216)).ok, true);
+});
+
+test("negative: a record with a worst case of zero can't enter the log", () => {
+  assert.throws(() => appendRecord(emptySpendLog(), started("z", "draft", 0)), /worstCaseUsd/);
+});
+
+test("credits are read only from explicit cost fields, never from a balance", () => {
+  assert.equal(findCredits({ cost: { total_credits: 340 } }), 340);
+  assert.equal(findCredits({ metadata: { cost: { total_credits: 12 } } }), 12);
+  assert.equal(findCredits({ usage: { credits: 7 } }), 7);
+  assert.equal(findCredits({ remainingCredits: 6_880, metadata: { remaining_credits: 6_880 } }), null);
+  assert.equal(findCredits({ cost: { total_credits: -1 } }), null);
+  assert.equal(findCredits(null), null);
+});
+
+test("negative: with no spend log, a run folder with a pose or render attempt is evidence of spend", () => {
+  assert.deepEqual(
+    spendEvidence([
+      { run: "s1-hero", entries: ["pose", "pose-submit.json", "seed.jpg"] },
+      { run: "s2-hero", entries: ["draft-1", "path-request.json"] },
+      { run: "_scratch", entries: ["notes.txt"] },
+    ]),
+    ["s1-hero/pose-submit.json", "s2-hero/draft-1"],
+  );
+  assert.deepEqual(spendEvidence([{ run: "s3", entries: ["path-request.json"] }]), []);
 });
