@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "items": [
     { "id": "S0-1", "stage": 0, "track": "shared", "status": "passing", "criterion": "Cost guard never grants a ride that would take the month past its cap, refuses at $90 for visitors and at $10 for evals", "check": "src/living-world/cost.test.ts" },
     { "id": "S0-2", "stage": 0, "track": "shared", "status": "passing", "criterion": "Tilt maps to Genie keys with a dead zone and hysteresis, and each key change is sent once", "check": "src/living-world/tilt.test.ts" },
@@ -13,15 +13,15 @@
     { "id": "A-4", "stage": 1, "track": "genie", "status": "passing", "criterion": "Desktop: W/A/S/D and arrows send key_down once per press and key_up on release, ignoring OS key repeat", "check": "unit test of the keyboard mapper", "evidence": "src/living-world/keyboard.test.ts; e2e/genie.spec.ts desktop A-4 (OS repeat sends one key_down)" },
     { "id": "A-5", "stage": 1, "track": "genie", "status": "passing", "criterion": "Phone: Start asks for motion permission; if granted tilt steers, if denied on-screen arrows appear", "check": "Playwright at 390×844 with the permission mocked both ways", "evidence": "e2e/genie.spec.ts A-5 at 390x844: granted asks once and tilt sends key events; denied shows arrows that send key_down/key_up" },
     { "id": "A-6", "stage": 1, "track": "genie", "status": "passing", "criterion": "Negative: a Genie error or a blocked prompt never shows a raw error or model name", "check": "Playwright with the session mocked to fail", "evidence": "e2e/genie.spec.ts A-6: session refused, connect throws, blocked prompt mid-ride, no first frame; body text never matches genie/error/internal/blocked" },
-    { "id": "A-7", "stage": 2, "track": "genie", "status": "pending", "criterion": "Live: first frame within 10 seconds of Start (median of the round's rides)", "check": "evals/living-world/scores.jsonl" },
-    { "id": "A-8", "stage": 2, "track": "genie", "status": "pending", "criterion": "Live: scripted ride scores at least 7.5, with fidelity at least 6 on every frame", "check": "evals/living-world/scores.jsonl" },
+    { "id": "A-7", "stage": 2, "track": "genie", "status": "passing", "criterion": "Live: first frame within 10 seconds of Start (median of the round's rides)", "check": "evals/living-world/scores.jsonl", "evidence": "3 live rides: 7.1 s, 7.2 s, 6.7 s; median 7.1 s (scores.jsonl rounds 1 to 3, meta.json in each run folder)" },
+    { "id": "A-8", "stage": 2, "track": "genie", "status": "failing", "criterion": "Live: scripted ride scores at least 7.5, with fidelity at least 6 on every frame", "check": "evals/living-world/scores.jsonl", "evidence": "best 7.08 (s2-c1-baseline, fidelity at least 6 on every frame); c2 6.53 and c3 6.80 reverted; eval pot spent ($7.56 of $10) before the seed candidate could run" },
 
     { "id": "B-1", "stage": 1, "track": "atlas", "status": "pending", "criterion": "images2PosedRGBD on the seed returns a camera and depth, saved for the path tool", "check": "operation.json in the run folder" },
     { "id": "B-2", "stage": 1, "track": "atlas", "status": "pending", "criterion": "The path tool samples waypoints at constant speed and eye height into one Atlas camera per frame, in Atlas's coordinate system", "check": "unit test" },
     { "id": "B-3", "stage": 2, "track": "atlas", "status": "pending", "criterion": "An 8 to 10 second clip renders along the path, total Atlas spend at most $5", "check": "run log plus balance before and after" },
     { "id": "B-4", "stage": 2, "track": "atlas", "status": "pending", "criterion": "The clip scores at least 7.5 over the 5 fixed frames, with fidelity at least 6 on every frame", "check": "evals/living-world/scores.jsonl" },
 
-    { "id": "C-1", "stage": 3, "track": "handoff", "status": "pending", "criterion": "A Genie ride seeded with the Atlas clip's last frame scores at least 6.5 on coherence against that frame", "check": "evals/living-world/scores.jsonl" },
+    { "id": "C-1", "stage": 3, "track": "handoff", "status": "pending", "criterion": "A Genie ride seeded with the Atlas clip's last frame scores at least 6.5 on coherence against that frame", "check": "evals/living-world/scores.jsonl", "note": "not run: seed ready at runs/genie/s3-atlas-handoff/seed.jpg; the eval budget refused the ride" },
 
     { "id": "G-1", "stage": 1, "track": "shared", "status": "passing", "criterion": "pnpm verify exits 0", "check": "pnpm verify", "evidence": "pnpm verify exits 0 (56 unit tests, typecheck, lint, build); pnpm e2e 8 passed" },
     { "id": "G-2", "stage": 1, "track": "shared", "status": "passing", "criterion": "Spike pages 404 on production; no keys in git, logs or the client bundle", "check": "spikes layout plus grep", "evidence": "production build (VERCEL_ENV=production) returns 404 for /spikes/genie, /api/genie/session and /api/genie/complete; check-secrets.mts finds no key values" }

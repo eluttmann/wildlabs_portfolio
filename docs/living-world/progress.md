@@ -2,6 +2,30 @@
 
 Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines).
 
+## Nov 29, 2026 · Stage 2 search and Stage 3 handoff, Track A (Genie), $7.56 spent
+- Done: grader re-calibrated (calibration-2: anchor order holds, noise margin 0.4, spread 0.2). Three live eval
+  rides, graded by a fresh grader: baseline 7.08 (kept, fidelity at least 6 on every frame), world prompt naming the
+  real geography 6.53 (reverted), concrete sunset mid-ride prompt 6.80 (reverted). First frame 6.7 to 7.2 s, so A-7
+  passes; A-8 fails (7.08 is short of 7.5). The `--ride-prompt` flag on `genie-eval.mts` is committed.
+- Broke: nothing in the code. Genie keeps El Capitan for the first frames, then invents a generic right-hand wall
+  after the turn (fidelity 5 to 6); mid-ride light prompts barely register (control 4 to 5); motion is camera only
+  (aliveness 5 to 6). The $10 eval pot ran out after 3 rides, so candidates 4 and 5 (a real-photo seed) and the
+  Stage 3 handoff ride (seeded from the Atlas clip's last frame) were refused by the budget check with $0 spent.
+- Next: Eric decides whether to raise `EVAL_CAPS.monthUsd` (about $13 buys one more ride, $18 three) or wait for the
+  December reset. Then run `s2-c4-seed-photo` and `s3-atlas-handoff`; both seeds are ready in their run folders.
+
+### Spend reconciliation (Track A)
+Our ledger is a conservative estimate kept beside the providers' own billing, which stays authoritative. It bills
+each ride by our server's clock from grant to close, so it should read at or a little above Google's figure.
+
+| | Our log | Check on the provider |
+|---|---|---|
+| Genie (Google) | 3 rides, 75.0 s, $7.56 (`~/build/wildlabs-assets/living-world/genie-eval-ledger.json`) | Google AI Studio spend page, project "world portfolio" |
+| Atlas (World Labs) | $0 from this track (Stage 3 reused the Atlas track's existing clip) | World Labs credits page; Atlas spend is in `runs/atlas/spend.json` |
+
+Provider figures lag (Google's by about ten minutes, sometimes longer), so compare a day later. If Google shows
+more than $7.56 for Nov 29, our clock is under-billing and the caps need more headroom.
+
 ## Nov 29, 2026 · Stage 2 prep fix round 1, Track A (Genie), no spend
 - Fixed: one deadline per ride, from its grant: 15 s first-frame allowance + granted + 5 s grace (`RIDE_OVERHEAD_SECONDS`
   = 20 s). The watchdog cancels at it, the token expires at it, the ledger bills an open ride up to it, and a

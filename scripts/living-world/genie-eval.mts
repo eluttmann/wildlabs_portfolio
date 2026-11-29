@@ -1,7 +1,7 @@
 // Genie eval ride: one scripted 20-second ride through /spikes/genie, frames saved for the grader.
 //
 //   node scripts/living-world/with-env.mjs node scripts/living-world/genie-eval.mts \
-//     [--seed <16:9 JPEG under 48 KB>] [--prompt <world prompt>] [--run-id <id>] [--dry-run] [--port 3218]
+//     [--seed <16:9 JPEG under 48 KB>] [--prompt <world prompt>] [--ride-prompt <mid-ride prompt>] [--run-id <id>] [--dry-run] [--port 3218]
 //
 // Starts `next dev` on its own port (stopped at the end), opens /spikes/genie?eval=1 in headless Chromium, presses
 // Start, and from the first frame plays EVAL_RIDE exactly, screenshotting the video at EVAL_CAPTURES_MS into
@@ -34,6 +34,8 @@ const { values } = parseArgs({
   options: {
     seed: { type: "string" },
     prompt: { type: "string", default: EVAL_WORLD_PROMPT },
+    // Replaces the text of EVAL_RIDE's mid-ride prompt step only; timing and every other step stay fixed.
+    "ride-prompt": { type: "string" },
     "run-id": { type: "string", default: new Date().toISOString().replace(/[:.]/g, "-") },
     "dry-run": { type: "boolean", default: false },
     port: { type: "string", default: "3218" },
@@ -51,6 +53,7 @@ interface Meta {
   startedAt: string;
   seed: string | null;
   prompt: string;
+  ridePrompt: string | null;
   grantedSeconds: number | null;
   firstFrameMs: number | null;
   streamedSeconds: number | null;
@@ -69,6 +72,7 @@ const meta: Meta = {
   startedAt: new Date().toISOString(),
   seed: values.seed ? path.resolve(values.seed) : null,
   prompt: values.prompt,
+  ridePrompt: values["ride-prompt"] ?? null,
   grantedSeconds: null,
   firstFrameMs: null,
   streamedSeconds: null,
@@ -170,7 +174,9 @@ try {
 
   // 4. The scripted ride, on one clock from the first frame.
   const video = page.getByTestId("ride-video");
-  for (const item of evalTimeline(EVAL_RIDE, EVAL_CAPTURES_MS)) {
+  const ridePrompt = values["ride-prompt"];
+  const ride = ridePrompt ? EVAL_RIDE.map((step) => (step.kind === "prompt" ? { ...step, text: ridePrompt } : step)) : EVAL_RIDE;
+  for (const item of evalTimeline(ride, EVAL_CAPTURES_MS)) {
     await sleep(t0 + item.atMs - Date.now());
     const now = await state(page);
     if (now?.phase === "resting") throw new Error(now.outcome ?? "resting");
