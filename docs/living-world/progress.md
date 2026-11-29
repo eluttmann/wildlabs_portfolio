@@ -2,6 +2,33 @@
 
 Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines).
 
+## Nov 29, 2026 · Stage 2, Track B (Atlas drafts, round 1 to 3)
+- Done: three 22-camera drafts on the hero seed, each changing one thing, pose reused from s1-hero (no new pose
+  charge). Scores (`score.ts`, noise margin 0.4 from calibration-2): s2-c1 baseline 7.25 keep; s2-c2 `--height 1.7`
+  7.00 revert; s2-c3 straight waypoints `[[0,0],[0,14],[0,28]]` 7.76 keep, fidelity 8 on every frame. B-4 passes on
+  the draft. Frames: `~/build/wildlabs-assets/living-world/runs/atlas/s2-c{1,2,3}/draft-1/`.
+- Broke: the graders disagree on s2-c3. The run's in-session grader gave it 7.25 (fidelity 7 throughout), above the
+  noise margin from the 7.76 recorded here. Both agree the foreground grass smears (quality 6 to 7), the light is
+  flat midday haze, not late light, and Cathedral Rocks barely read. The Marble balance did not move (6,880 before
+  and after s2-c1), so Atlas does not draw on it.
+- Not done: B-3 needs the 216-camera 9-second final (at least $2.16 worst case) and reconciliation. Spend below.
+- Next: Eric reconciles the five Atlas operations on the Usage page, then a final render of s2-c3, re-scored by a
+  fresh grader. If it holds, try a start offset right (`[[2,0],[2,14],[-2,28]]`) or `--look-ahead 8` for the crop.
+
+### Spend reconciliation
+We keep our own ledger beside each provider's, because neither provider reports a cost per operation to us.
+Our figures are worst-case estimates; the provider's page is the bill. Provider figures lag by minutes to hours,
+so check them after a gap, not right after a run.
+
+| Track | Our log | Logged | Where to check |
+| --- | --- | --- | --- |
+| Atlas (this branch) | `runs/atlas/spend.json` | $1.75 of $5, all estimated: poses s1-hero, s1-meadow at $0.125 each; drafts s2-c1, s2-c2, s2-c3 at $0.50 each | World Labs platform, Settings → Usage (credits page). Not the Marble balance. |
+| Genie (feat/living-world-genie) | Genie ride ledger, `runs/genie/` | Kept on that branch | Google AI Studio, spend page, project "world portfolio" |
+
+To reconcile an Atlas entry: `node scripts/living-world/atlas-spend.mts reconcile <entry> <usd> "<note>"`, one per
+operation id in spend.json (s1-hero/pose, s1-meadow/pose, s2-c1/draft-1, s2-c2/draft-1, s2-c3/draft-1). If the Usage
+page total is above $1.75, raise the draft estimate before the final.
+
 ## Nov 29, 2026 · Stage 2 prep, Track B (spend guard fixes)
 - Done: the guard refuses a worst case of 0 or below a floor, which is the larger of $0.125 and $0.01 a frame (a draft
   $0.22, a final $2.16). program.md, Budget, says where these figures come from. A lock file stops two runs from

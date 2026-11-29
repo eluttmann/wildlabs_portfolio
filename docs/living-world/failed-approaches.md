@@ -14,3 +14,5 @@ Don't retry these without new information. Add one line each: what, why it faile
   the half floats yourself (`readDepth` in `scripts/living-world/atlas-ride.mts`). Evidence: s1-hero, Nov 27.
 - **Atlas's y = 0 floor as the meadow's ground.** For the hero seed it sits 13.2 units below the camera while the
   grass is 2.5 below, so eye height from y = 0 buries the ride. Measure ground from the depth. Evidence: s1-hero.
+- **Raising Atlas eye height 1.5 to 1.7 to stop the grass smear.** 7.00 against 7.25; the smear stays and El Capitan
+  is cropped harder at the top. Evidence: `runs/atlas/s2-c2/draft-1/`, scores.jsonl round 2.

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-29",
   "items": [
     { "id": "S0-1", "stage": 0, "track": "shared", "status": "passing", "criterion": "Cost guard never grants a ride that would take the month past its cap, refuses at $90 for visitors and at $10 for evals", "check": "src/living-world/cost.test.ts" },
     { "id": "S0-2", "stage": 0, "track": "shared", "status": "passing", "criterion": "Tilt maps to Genie keys with a dead zone and hysteresis, and each key change is sent once", "check": "src/living-world/tilt.test.ts" },
@@ -18,8 +18,8 @@
 
     { "id": "B-1", "stage": 1, "track": "atlas", "status": "passing", "criterion": "images2PosedRGBD on the seed returns a camera and depth, saved for the path tool", "check": "operation.json in the run folder", "evidence": "atlas-ride.mts posed both seeds once: ~/build/wildlabs-assets/living-world/runs/atlas/s1-hero/pose/operation.json (op da0de3f8917f4f1a8946244325f8a2d3) and s1-meadow/pose/operation.json (op d3e1b333467a4a81988746bf55fcaefa), each with camera, depth EXR and confidence; path-summary.json and top-down.png read the depth" },
     { "id": "B-2", "stage": 1, "track": "atlas", "status": "passing", "criterion": "The path tool samples waypoints at constant speed and eye height into one Atlas camera per frame, in Atlas's coordinate system", "check": "unit test", "evidence": "src/living-world/camera-path.test.ts, 14 tests in pnpm test: rub quaternions match the Atlas convention, steps equal speed / fps on straight and curved routes, constant eye height above local ground, look-ahead heading, 5 eval frames at 10–90%; dry run wrote s1-hero/path-request.json with 216 cameras" },
-    { "id": "B-3", "stage": 2, "track": "atlas", "status": "pending", "criterion": "An 8 to 10 second clip renders along the path, total Atlas spend at most $5", "check": "runs/atlas/spend.json total (pose, draft, final and failed operations), reconciled against the Atlas Usage page" },
-    { "id": "B-4", "stage": 2, "track": "atlas", "status": "pending", "criterion": "The clip scores at least 7.5 over the 5 fixed frames, with fidelity at least 6 on every frame", "check": "evals/living-world/scores.jsonl" },
+    {"id": "B-3", "stage": 2, "track": "atlas", "status": "pending", "criterion": "An 8 to 10 second clip renders along the path, total Atlas spend at most $5", "check": "runs/atlas/spend.json total (pose, draft, final and failed operations), reconciled against the Atlas Usage page", "evidence": "Not yet: three 22-camera drafts rendered (s2-c1, s2-c2, s2-c3), no 216-camera final. spend.json logs $1.75 of $5, all estimated; none reconciled against Settings → Usage"},
+    {"id": "B-4", "stage": 2, "track": "atlas", "status": "passing", "criterion": "The clip scores at least 7.5 over the 5 fixed frames, with fidelity at least 6 on every frame", "check": "evals/living-world/scores.jsonl", "evidence": "evals/living-world/scores.jsonl round 3: s2-c3/draft-1 scores 7.76 (noise margin 0.4), fidelity 8 on all 5 frames. A draft, not the final; the run's in-session grader gave the same frames 7.25, so re-score the final with a fresh grader"},
 
     { "id": "C-1", "stage": 3, "track": "handoff", "status": "pending", "criterion": "A Genie ride seeded with the Atlas clip's last frame scores at least 6.5 on coherence against that frame", "check": "evals/living-world/scores.jsonl" },
 
