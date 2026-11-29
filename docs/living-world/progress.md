@@ -78,3 +78,12 @@ more than $7.56 for Nov 29, our clock is under-billing and the caps need more he
   rubric, search plan and feature list written.
 - Found: $3 a day buys 29.8 seconds of Genie, so the visitor cap is one 30-second ride a day.
 - Next: gather reference photos and videos, calibrate the grader (S0-5), then Eric signs off on Stage 1.
+
+## Nov 29, 2026 · Responsiveness test (after Eric's ride felt sluggish)
+- Changed: live frames shown without the browser's call-style buffering (jitterBufferTarget 0 via the SDK's
+  onPeerConnection), a brisk-pace world prompt in place of "Calm", WebRTC stats in the eval (`rtc` in meta.json).
+- Ride s4-responsive-1 ($2.56): round trip 27–32 ms, frame buffering 25–75 ms, 24 fps, no drops or freezes. Forward
+  motion while holding W about 10% more than the calm baseline. Our side adds about 0.1 s; the rest is Genie's own
+  0.2–0.5 s response to keys (Google's figure) and its pacing.
+- Eval budget raised from $10 to $13 for this one ride; ledger now about $10.12 of it.
+- Next: Eric re-rides to judge the feel; consider instant local feedback on key press to mask Genie's lag.

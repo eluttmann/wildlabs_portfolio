@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createKeyboardMapper, type KeyEvent } from "@/living-world/keyboard";
 import { completeBody, FIRST_FRAME_TIMEOUT_MS, startRide, type Ride, type RideEnd } from "@/living-world/ride-client";
+import type { RideStats } from "@/living-world/rtc-stats";
 import { keysForTilt, keyTransitions, type GenieKey, type Tilt } from "@/living-world/tilt";
 import { connectGenie, type LiveConnection } from "./connect";
 
@@ -44,6 +45,8 @@ declare global {
       prompt(text: string): void;
       end(): void;
       state(): EvalState;
+      /** Responsiveness numbers for the live connection, or null before it opens. */
+      stats(): Promise<RideStats | null>;
     };
   }
 }
@@ -295,6 +298,7 @@ export function GenieRide() {
       prompt: (text) => rideRef.current?.prompt(text),
       end: () => rideRef.current?.end("visitor"),
       state: () => evalRef.current,
+      stats: async () => (await connectionRef.current?.stats?.()) ?? null,
     };
     return () => {
       delete window.__genieDriver;

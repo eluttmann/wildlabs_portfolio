@@ -61,6 +61,8 @@ interface Meta {
   blocked: boolean;
   error: string | null;
   frames: string[];
+  /** Responsiveness from the browser's WebRTC stats, sampled at each frame capture (null in a dry run). */
+  rtc: unknown[];
   /** Dry run only: the events the page sent to the fake session, to check the ride played exactly. */
   sent?: unknown[];
 }
@@ -80,6 +82,7 @@ const meta: Meta = {
   blocked: false,
   error: null,
   frames: [],
+  rtc: [],
 };
 
 function fail(message: string, code: number): never {
@@ -195,6 +198,11 @@ try {
       if (png) await writeFile(file, Buffer.from(png, "base64"));
       else await video.screenshot({ path: file });
       meta.frames.push(file);
+      meta.rtc.push(
+        await page
+          .evaluate(() => (window as unknown as { __genieDriver?: { stats(): Promise<unknown> } }).__genieDriver?.stats() ?? null)
+          .catch(() => null),
+      );
     } else if (item.kind === "prompt") {
       await page.evaluate((text) => (window as unknown as { __genieDriver: { prompt(t: string): void } }).__genieDriver.prompt(text), item.text);
     } else if (item.kind === "end") {
