@@ -14,7 +14,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "check": "pnpm typecheck && pnpm lint && pnpm build",
     "test": "node --test 'src/**/*.test.ts'",
-    "verify": "pnpm test && pnpm check"
+    "verify": "pnpm test && pnpm check",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

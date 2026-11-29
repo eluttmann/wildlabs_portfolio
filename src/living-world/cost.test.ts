@@ -35,13 +35,13 @@ test("guardrail: granted seconds never cost more than the month has left", () =>
   }
 });
 
-test("the eval budget allows about five scripted rides per round for two rounds", () => {
+test("the eval budget ($13) allows six 20-second scripted rides and never goes over", () => {
   let ledger = { monthUsd: 0, daySeconds: 0 };
   let rides = 0;
   for (let decision = decideRide(ledger, EVAL_CAPS); decision.ok; decision = decideRide(ledger, EVAL_CAPS)) {
     ledger = recordRide(ledger, decision.seconds);
     rides += 1;
   }
-  assert.ok(rides >= 4 && rides <= 5, `got ${rides} rides`);
+  assert.equal(rides, 6, `got ${rides} rides`);
   assert.ok(ledger.monthUsd <= EVAL_CAPS.monthUsd);
 });

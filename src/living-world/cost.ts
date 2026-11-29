@@ -30,10 +30,13 @@ export const VISITOR_CAPS: SpendCaps = {
   minRideSeconds: 10,
 };
 
-/** Eval runs in the search loop: $10 in total, no daily split, 20-second scripted rides. */
+/**
+ * Eval runs in the search loop: 20-second scripted rides, no daily split. $10 at first; raised to $13 on Nov 29 for
+ * one responsiveness test ride at Eric's request.
+ */
 export const EVAL_CAPS: SpendCaps = {
-  monthUsd: 10,
-  daySeconds: Math.floor(10 / GENIE_USD_PER_SECOND),
+  monthUsd: 13,
+  daySeconds: Math.floor(13 / GENIE_USD_PER_SECOND),
   rideSeconds: 20,
   minRideSeconds: 20,
 };
