@@ -41,15 +41,15 @@ export interface SplatWorld {
  */
 const meadowCards: SplatWorld["cards"] = [
   { slug: "pillar", position: [0.3, 1.25, -4.6] },
-  { slug: "marble", position: [-2.6, 1.3, -6.8] },
+  { slug: "marble", position: [-2.2, 1.3, -6.8] },
   { slug: "ombi", position: [2.5, 1.3, -7] },
   { slug: "immersive-workspaces", position: [-6, 1.3, -1] },
   { slug: "vr-design-reviews", position: [-6.2, 1.3, 1.8] },
   { slug: "dbc-app", position: [-4.4, 1.3, 4.3] },
   { slug: "langgraph-studio", position: [5.2, 1.3, -3] },
   { slug: "autoresearcher", position: [6.4, 1.3, 0.4] },
-  // Ahead left, beyond Marble and clear of Pillar, inside the El Capitan sightline: visible on arrival (desktop).
-  { slug: "world-lens", position: [-4.8, 1.35, -8.2] },
+  // Ahead left, beyond Marble: about 27° off the arrival view, inside the cards' 30° play cone, so its video runs on arrival.
+  { slug: "world-lens", position: [-4.4, 1.35, -8.6] },
 ];
 
 /*

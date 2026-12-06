@@ -411,9 +411,10 @@ export const projects: Project[] = [
     location: { lat: 37.79, lon: -122.39, label: "San Francisco", confirmed: true },
     keywords: ["spatial", "ai", "simulation", "disaster", "risk", "earthquake", "digital twin", "construction", "founder"],
     cover: {
-      src: "/work/world-lens/analysis.webp",
+      src: "/work/world-lens/card.webp",
       alt: "World Lens over San Francisco's waterfront, with a risk matrix beside the map",
-      video: "/work/world-lens/analysis.mp4",
+      // The analysis clip from its drop out of the clouds onto the waterfront, 960 wide for the card's texture.
+      video: "/work/world-lens/card.mp4",
     },
     exhibit: {
       title: "World Lens",
