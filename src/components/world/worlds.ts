@@ -57,20 +57,20 @@ const MEADOW_HEADING = 35;
 
 /*
  * Cards by bearing from the arrival heading (positive is left), by prominence rather than region (Dec 6, Eric). The
- * arrival frame holds the six lead products, left to right: DBC App low at the foot of El Capitan, Marble, World Lens
- * further out, Pillar nearest, Ombi, LangGraph Studio. World Lens and Ombi stay inside the cards' 30° play cone so their
- * videos run on arrival. AutoProspector is off to the right; the earlier VR work (Immersive Workspaces, VR Design
- * Reviews) is behind the visitor, found by turning around. Millennial Entertainment is left off the home (Nov 8, Eric).
- * A slug with no project yet (World Lens until its case study lands) is skipped.
+ * arrival frame holds the six lead products, left to right: DBC App low at the foot of El Capitan, Marble, World Lens in
+ * front of Marble (Dec 6, Eric), Pillar nearest, Ombi, LangGraph Studio. World Lens and Ombi stay inside the cards' 30°
+ * play cone so their videos run on arrival. AutoResearcher is off to the right; the earlier VR work (Immersive
+ * Workspaces, VR Design Reviews) is behind the visitor, found by turning around. Millennial Entertainment is left off the
+ * home (Nov 8, Eric).
  */
 const meadowCards: SplatWorld["cards"] = [
   { slug: "dbc-app", position: around(MEADOW_HEADING, 31, 7.4, 1.15) },
-  { slug: "marble", position: around(MEADOW_HEADING, 17, 7.2, 1.3) },
-  { slug: "world-lens", position: around(MEADOW_HEADING, 4, 8.8, 1.4) },
+  { slug: "marble", position: around(MEADOW_HEADING, 18, 7.8, 1.35) },
+  { slug: "world-lens", position: around(MEADOW_HEADING, 6, 6, 1.3) },
   { slug: "pillar", position: around(MEADOW_HEADING, -9, 4.6, 1.25) },
   { slug: "ombi", position: around(MEADOW_HEADING, -22, 7.2, 1.3) },
   { slug: "langgraph-studio", position: around(MEADOW_HEADING, -32, 8, 1.3) },
-  { slug: "autoprospector", position: around(MEADOW_HEADING, -75, 6.4, 1.3) },
+  { slug: "autoresearcher", position: around(MEADOW_HEADING, -75, 6.4, 1.3) },
   { slug: "immersive-workspaces", position: around(MEADOW_HEADING, 162, 6.5, 1.3) },
   { slug: "vr-design-reviews", position: around(MEADOW_HEADING, -162, 6.5, 1.3) },
 ];
