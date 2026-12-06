@@ -22,6 +22,10 @@ export interface SplatWorld {
   groundOffset: number;
   /** Viewer position and look target in metres (y up, ground at 0). */
   camera: { position: Vec3; target: Vec3 };
+  /** The arrival heading, in degrees turned left of −z (the photo's centre). Defaults to 0. */
+  heading?: number;
+  /** The arrival gaze, in degrees up (positive) or down. Defaults to 1° up. */
+  pitch?: number;
   /** The project cards, placed in the world in metres (card centres; each card turns to face the visitor). */
   cards: { slug: string; position: Vec3 }[];
   /** How far the visitor may walk from the capture point, in metres; splats smear beyond it. Defaults to 7. */
@@ -33,24 +37,38 @@ export interface SplatWorld {
   backdrop?: string;
 }
 
+/**
+ * A point around the capture point: `bearing` degrees left (positive) or right of `heading`, `distance` metres out on
+ * the ground plane, `height` metres up. Cards placed by bearing keep their composition in the arrival frame when the
+ * heading moves.
+ */
+function around(heading: number, bearing: number, distance: number, height: number): Vec3 {
+  const a = ((heading + bearing) * Math.PI) / 180;
+  return [-Math.sin(a) * distance, height, -Math.cos(a) * distance];
+}
+
 /*
- * Nine cards in three loose groups around the capture point, far enough apart that the visitor walks between them.
- * Forward (−z) faces the photo's centre; El Capitan stands about 55° to the left, so that sightline stays open.
- * Applications ahead (Pillar nearest, then World Lens before Marble), Buildings to the left and back left, Infra to the right. Centres sit just above
- * the capture eye height (about 1.1 m). Millennial Entertainment is left off the home (Nov 8, Eric).
+ * The meadow's arrival faces El Capitan (Dec 6, Eric). Forward (−z) is the photo's centre and El Capitan stands about
+ * 55° to its left; turned 35° left, the wall fills the left third and the valley opens to the right, with the gaze 3°
+ * down so the valley falls away. A 60° vertical field of view spans about 45° either side on a 16:9 screen.
+ */
+const MEADOW_HEADING = 35;
+
+/*
+ * Eight cards in three loose groups, by bearing from the arrival heading (positive is left), far enough apart that the
+ * visitor walks between them. Applications float over the valley just right of centre (Pillar nearest). Buildings sit
+ * low and further out at the foot of El Capitan, along the tree line, so the granite face stays clear. Infra is to the
+ * right, at and past the frame edge. Millennial Entertainment is left off the home (Nov 8, Eric).
  */
 const meadowCards: SplatWorld["cards"] = [
-  { slug: "pillar", position: [0.3, 1.25, -4.6] },
-  // In front of Marble, about 18° off the arrival view, so its video plays on arrival (Eric, Dec 6, 2026).
-  { slug: "world-lens", position: [-2.2, 1.3, -6.8] },
-  { slug: "ombi", position: [2.5, 1.3, -7] },
-  { slug: "immersive-workspaces", position: [-6, 1.3, -1] },
-  { slug: "vr-design-reviews", position: [-6.2, 1.3, 1.8] },
-  { slug: "dbc-app", position: [-4.4, 1.3, 4.3] },
-  { slug: "langgraph-studio", position: [5.2, 1.3, -3] },
-  { slug: "autoresearcher", position: [6.4, 1.3, 0.4] },
-  // Behind World Lens to the left, about 27° off the arrival view.
-  { slug: "marble", position: [-4.4, 1.35, -8.6] },
+  { slug: "pillar", position: around(MEADOW_HEADING, -12, 4.6, 1.25) },
+  { slug: "marble", position: around(MEADOW_HEADING, 9, 7.2, 1.3) },
+  { slug: "ombi", position: around(MEADOW_HEADING, -28, 7.2, 1.3) },
+  { slug: "immersive-workspaces", position: around(MEADOW_HEADING, 22, 7.6, 1.1) },
+  { slug: "vr-design-reviews", position: around(MEADOW_HEADING, 34, 7.4, 1.1) },
+  { slug: "dbc-app", position: around(MEADOW_HEADING, 58, 6.8, 1.15) },
+  { slug: "langgraph-studio", position: around(MEADOW_HEADING, -52, 6, 1.3) },
+  { slug: "autoprospector", position: around(MEADOW_HEADING, -80, 6.4, 1.3) },
 ];
 
 /*
@@ -74,6 +92,8 @@ export const yosemitePhotoPlusV2: SplatWorld = {
   metricScale: 1.7705405950546265,
   groundOffset: 1.1282386779785156,
   camera: { position: [0, 1.6, 0], target: [0, 1.2, -10] },
+  heading: MEADOW_HEADING,
+  pitch: -3,
   cards: meadowCards,
   backdrop:
     "https://zxnwq2jadfb7nyua.public.blob.vercel-storage.com/worlds/yosemite-meadow/backdrop-8k-e30vKpdVnFiwSuDBnevAUiNrUX4zwY.jpg",

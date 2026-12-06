@@ -113,22 +113,25 @@ function pickLook(): Look {
 }
 
 /**
- * Review views: `?at=<metres>` walks the viewer that far down the path (forward is −z) and `?yaw=<degrees>` turns
- * them left, so a review sheet can judge every world from the same spots (scripts/render/review-sheet.mts).
+ * The arrival view faces the world's `heading` at its `pitch`. Review views: `?at=<metres>` walks the viewer that far
+ * down the path (forward is −z), `?yaw=<degrees>` faces that far left of the photo's centre in place of the heading and
+ * `?pitch=<degrees>` replaces the tilt, so a review sheet can judge every world from the same spots
+ * (scripts/render/review-sheet.mts).
  */
 function pickView(world: SplatWorld, look: Look): SplatWorld["camera"] {
   const params = new URLSearchParams(window.location.search);
   const at = Number(params.get("at") ?? 0);
-  const yaw = (Number(params.get("yaw") ?? 0) * Math.PI) / 180;
-  if (!at && !yaw && !params.has("pitch") && look.eye === "standing") return world.camera;
+  const yaw = ((params.has("yaw") ? Number(params.get("yaw")) : (world.heading ?? 0)) * Math.PI) / 180;
+  const posed = !!world.heading || world.pitch !== undefined;
+  if (!at && !yaw && !params.has("pitch") && !posed && look.eye === "standing") return world.camera;
   const [x, y, z] = world.camera.position;
   // Marble's camera sits at the raw origin, which the ground offset lifts to this height.
   const eyeY = look.eye === "capture" ? world.groundOffset : y;
   const eye: Vec3 = [x, eyeY, z - at];
   // `?pitch=<degrees>` tilts the view up (positive) or down, to review the sky overhead and the ground underfoot.
-  // By default the gaze is about level (1° up; it was 2° down until Nov 12): the cards and horizon sit lower in the
-  // frame, leaving sky for the arrival headline and less of the speckled ground underfoot.
-  const rise = params.has("pitch") ? Math.tan((Number(params.get("pitch")) * Math.PI) / 180) * 10 : 0.2;
+  // Otherwise the world's own pitch, else about level (1° up, which left sky for the arrival headline, Nov 12).
+  const pitch = params.has("pitch") ? Number(params.get("pitch")) : (world.pitch ?? 1);
+  const rise = Math.tan((pitch * Math.PI) / 180) * 10;
   return { position: eye, target: [eye[0] - Math.sin(yaw) * 10, eyeY + rise, eye[2] - Math.cos(yaw) * 10] };
 }
 
