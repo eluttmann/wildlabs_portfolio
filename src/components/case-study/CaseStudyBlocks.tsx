@@ -1,10 +1,13 @@
 import { Fragment } from "react";
+import { VideoEmbed } from "@/components/case-study/VideoEmbed";
 import { Media } from "@/components/gallery/Media";
 import type { CaseStudyBlock, Figure, ListItem, Rich } from "@/content/case-study";
 
 /** Reading column for text, and the wider band media breaks out into. */
 const column = "w-[87vw] max-w-measure";
 const band = "w-[87vw] max-w-media";
+/** Edge to edge, with the caption kept on the media band's left edge. */
+const bleed = "w-full";
 const body = "text-body-sm text-ink-soft wide:text-body";
 const heading = "mb-4 text-heading font-bold text-ink";
 const caption = "mt-3 text-caption-sm text-ink-muted wide:text-caption";
@@ -66,10 +69,39 @@ export function CaseStudyBlockView({ block }: { block: CaseStudyBlock }) {
         </section>
       );
     case "figure":
-      return block.width === "measure" ? (
-        <FigureView figure={block.figure} className={`${column} flex flex-col items-center`} capped />
-      ) : (
-        <FigureView figure={block.figure} className={band} />
+      if (block.width === "measure")
+        return <FigureView figure={block.figure} className={`${column} flex flex-col items-center`} capped />;
+      if (block.width === "full") return <FigureView figure={block.figure} className={bleed} full />;
+      return <FigureView figure={block.figure} className={band} />;
+    case "impact":
+      return (
+        <section className={band}>
+          {block.heading && <h2 className={heading}>{block.heading}</h2>}
+          <dl className="grid gap-x-8 gap-y-10 border-t border-line pt-10 tablet:grid-cols-3">
+            {block.items.map((item) => (
+              <div key={item.label} className="flex flex-col-reverse justify-end gap-2">
+                <dt className="text-body-sm text-ink-soft wide:text-body">{item.label}</dt>
+                <dd className="text-figure-sm font-bold tracking-[-0.02em] text-ink wide:text-figure">{item.figure}</dd>
+              </div>
+            ))}
+          </dl>
+          {block.source && (
+            <p className={caption}>
+              <RichText value={block.source} />
+            </p>
+          )}
+        </section>
+      );
+    case "embed":
+      return (
+        <figure className={band}>
+          <VideoEmbed id={block.id} title={block.title} poster={block.poster} />
+          {block.caption && (
+            <figcaption className={caption}>
+              <RichText value={block.caption} />
+            </figcaption>
+          )}
+        </figure>
       );
     case "figures": {
       const odd = block.figures.length % 2 === 1;
@@ -96,26 +128,34 @@ export function CaseStudyBlockView({ block }: { block: CaseStudyBlock }) {
   }
 }
 
-function FigureView({
+export function FigureView({
   figure,
   className,
   capped = false,
   half = false,
+  full = false,
+  eager = false,
 }: {
   figure: Figure;
   className?: string;
   capped?: boolean;
   half?: boolean;
+  full?: boolean;
+  eager?: boolean;
 }) {
   const sizes = capped
     ? `${figure.media.width}px`
-    : half
-      ? "(min-width: 1200px) 540px, (min-width: 810px) 44vw, 87vw"
-      : "(min-width: 1200px) 1080px, 87vw";
+    : full
+      ? "100vw"
+      : half
+        ? "(min-width: 1200px) 540px, (min-width: 810px) 44vw, 87vw"
+        : "(min-width: 1200px) 1080px, 87vw";
   return (
     <figure className={className}>
-      <Media media={figure.media} capped={capped} sizes={sizes} />
-      {figure.caption && <figcaption className={caption}>{figure.caption}</figcaption>}
+      <Media media={figure.media} capped={capped} sizes={sizes} eager={eager} />
+      {figure.caption && (
+        <figcaption className={full ? `mx-auto w-[87vw] max-w-media ${caption}` : caption}>{figure.caption}</figcaption>
+      )}
     </figure>
   );
 }

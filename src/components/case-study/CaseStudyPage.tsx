@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CaseStudyBlockView } from "@/components/case-study/CaseStudyBlocks";
+import { CaseStudyBlockView, FigureView } from "@/components/case-study/CaseStudyBlocks";
 import { GalleryNav } from "@/components/gallery/GalleryNav";
 import { caseStudyByPath, caseStudyProjects } from "@/content/projects";
 
@@ -23,8 +23,27 @@ export function CaseStudyPage({ path }: { path: string }) {
         <header className="mx-auto flex w-[87vw] max-w-measure flex-col items-start gap-2 pt-8 pb-12 tablet:pt-12">
           <h1 className="text-display-sm font-bold text-balance tablet:text-display">{project.title}</h1>
           <p className="text-lede-sm text-ink-soft wide:text-lede">{caseStudy.tagline}</p>
-          <p className="text-caption-sm text-ink-muted wide:text-caption">{caseStudy.role}</p>
+          {!caseStudy.facts && <p className="text-caption-sm text-ink-muted wide:text-caption">{caseStudy.role}</p>}
         </header>
+
+        {/* The place or the product in motion, before the story starts. */}
+        {caseStudy.hero &&
+          (caseStudy.heroWidth === "media" ? (
+            <FigureView figure={caseStudy.hero} className="mx-auto mb-12 w-[87vw] max-w-media wide:mb-16" eager />
+          ) : (
+            <FigureView figure={caseStudy.hero} className="mb-12 w-full wide:mb-16" full eager />
+          ))}
+
+        {caseStudy.facts && (
+          <dl className="mx-auto mb-16 grid w-[87vw] max-w-measure grid-cols-2 gap-x-8 gap-y-6 tablet:grid-cols-4 wide:mb-24">
+            {caseStudy.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="text-caption-sm text-ink-muted wide:text-caption">{fact.label}</dt>
+                <dd className="mt-1 text-body-sm text-ink wide:text-body">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
 
         <div className="flex flex-col items-center gap-16 wide:gap-24">
           {caseStudy.blocks.map((block, i) => (

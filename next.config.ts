@@ -25,7 +25,11 @@ const nextConfig: NextConfig = {
   },
   // The 2D gallery moved from /gallery to the home page, and then behind `?view=2d`.
   async redirects() {
-    return [{ source: "/gallery", destination: "/?view=2d", permanent: true }];
+    return [
+      { source: "/gallery", destination: "/?view=2d", permanent: true },
+      // AutoProspector was renamed AutoResearcher (Dec 6, 2026).
+      { source: "/autoprospector", destination: "/autoresearcher", permanent: true },
+    ];
   },
   turbopack: {
     rules: {
