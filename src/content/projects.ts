@@ -182,6 +182,10 @@ export const projects: Project[] = [
     thesis: { spatialToAI: -0.55, creationToKnowledge: -0.75 },
     location: { lat: 37.8, lon: -122.27, label: "Placeholder", confirmed: false },
     keywords: ["building", "3d", "model", "construction", "ordering", "product", "spatial", "architecture"],
+    cover: {
+      src: "/projects/dbc-app/cover.webp",
+      alt: "The DBC App on a tablet, sequencing a building's wall panels, over a robot welding steel framing at the factory",
+    },
     exhibit: {
       title: "DBC App",
       description: "Order buildings from 3D models",

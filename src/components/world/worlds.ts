@@ -50,25 +50,29 @@ function around(heading: number, bearing: number, distance: number, height: numb
 /*
  * The meadow's arrival faces El Capitan (Dec 6, Eric). Forward (−z) is the photo's centre and El Capitan stands about
  * 55° to its left; turned 35° left, the wall fills the left third and the valley opens to the right, with the gaze 2°
- * up so El Capitan's summit and open sky sit in the frame (3° down showed too little sky, Dec 6). A 60° vertical field of view spans about 45° either side on a 16:9 screen.
+ * up so El Capitan's summit and open sky sit in the frame (3° down showed too little sky, Dec 6). A 60° vertical field
+ * of view spans about 42° either side on a 16-inch MacBook Pro screen.
  */
 const MEADOW_HEADING = 35;
 
 /*
- * Eight cards in three loose groups, by bearing from the arrival heading (positive is left), far enough apart that the
- * visitor walks between them. Applications float over the valley just right of centre (Pillar nearest). Buildings sit
- * low and further out at the foot of El Capitan, along the tree line, so the granite face stays clear. Infra is to the
- * right, at and past the frame edge. Millennial Entertainment is left off the home (Nov 8, Eric).
+ * Cards by bearing from the arrival heading (positive is left), by prominence rather than region (Dec 6, Eric). The
+ * arrival frame holds the six lead products, left to right: DBC App low at the foot of El Capitan, Marble, World Lens
+ * further out, Pillar nearest, Ombi, LangGraph Studio. World Lens and Ombi stay inside the cards' 30° play cone so their
+ * videos run on arrival. AutoProspector is off to the right; the earlier VR work (Immersive Workspaces, VR Design
+ * Reviews) is behind the visitor, found by turning around. Millennial Entertainment is left off the home (Nov 8, Eric).
+ * A slug with no project yet (World Lens until its case study lands) is skipped.
  */
 const meadowCards: SplatWorld["cards"] = [
-  { slug: "pillar", position: around(MEADOW_HEADING, -12, 4.6, 1.25) },
-  { slug: "marble", position: around(MEADOW_HEADING, 9, 7.2, 1.3) },
-  { slug: "ombi", position: around(MEADOW_HEADING, -28, 7.2, 1.3) },
-  { slug: "immersive-workspaces", position: around(MEADOW_HEADING, 22, 7.6, 1.1) },
-  { slug: "vr-design-reviews", position: around(MEADOW_HEADING, 34, 7.4, 1.1) },
-  { slug: "dbc-app", position: around(MEADOW_HEADING, 58, 6.8, 1.15) },
-  { slug: "langgraph-studio", position: around(MEADOW_HEADING, -52, 6, 1.3) },
-  { slug: "autoprospector", position: around(MEADOW_HEADING, -80, 6.4, 1.3) },
+  { slug: "dbc-app", position: around(MEADOW_HEADING, 31, 7.4, 1.15) },
+  { slug: "marble", position: around(MEADOW_HEADING, 17, 7.2, 1.3) },
+  { slug: "world-lens", position: around(MEADOW_HEADING, 4, 8.8, 1.4) },
+  { slug: "pillar", position: around(MEADOW_HEADING, -9, 4.6, 1.25) },
+  { slug: "ombi", position: around(MEADOW_HEADING, -22, 7.2, 1.3) },
+  { slug: "langgraph-studio", position: around(MEADOW_HEADING, -32, 8, 1.3) },
+  { slug: "autoprospector", position: around(MEADOW_HEADING, -75, 6.4, 1.3) },
+  { slug: "immersive-workspaces", position: around(MEADOW_HEADING, 162, 6.5, 1.3) },
+  { slug: "vr-design-reviews", position: around(MEADOW_HEADING, -162, 6.5, 1.3) },
 ];
 
 /*
