@@ -4,10 +4,13 @@
  */
 
 import type { CaseStudy } from "@/content/case-study";
-import { autoprospector } from "@/content/case-studies/autoprospector";
+import { autoresearcher } from "@/content/case-studies/autoresearcher";
 import { dbcApp } from "@/content/case-studies/dbc-app";
+import { langchain } from "@/content/case-studies/langchain";
+import { marble } from "@/content/case-studies/marble";
 import { ombi } from "@/content/case-studies/ombi";
 import { vrDesignReviews } from "@/content/case-studies/vr-design-reviews";
+import { worldLens } from "@/content/case-studies/world-lens";
 
 export type Region = "buildings" | "applications" | "infra";
 
@@ -262,13 +265,12 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "autoprospector",
-    title: "AutoProspector",
-    org: "Founding team",
+    slug: "autoresearcher",
+    title: "AutoResearcher",
+    org: "Omni Labs",
     role: "Founding Product Designer",
-    summary: "Knowledge work in minutes instead of days, with AI.",
-    url: "https://www.2d.ericluttmann.com/autoprospector/",
-    caseStudy: autoprospector,
+    summary: "An ambient AI agent that does sales teams' account research in minutes instead of days.",
+    caseStudy: autoresearcher,
     region: "infra",
     scale: "minds",
     order: 5,
@@ -276,15 +278,20 @@ export const projects: Project[] = [
     roles: ["design", "product"],
     thesis: { spatialToAI: 0.8, creationToKnowledge: 0.7 },
     location: { lat: 37.79, lon: -122.4, label: "Placeholder", confirmed: false },
-    keywords: ["ai", "knowledge", "research", "agent", "automation", "founding", "startup", "tool"],
+    keywords: ["ai", "knowledge", "research", "agent", "automation", "founding", "startup", "tool", "sales", "omni"],
+    cover: {
+      src: "/work/autoresearcher/research.webp",
+      alt: "AutoResearcher working through a list of target accounts on LinkedIn",
+      video: "/work/autoresearcher/research.mp4",
+    },
     exhibit: {
-      title: "AutoProspector",
+      title: "AutoResearcher",
       description: "Do knowledge work in minutes rather than days with AI",
       credits: "Founding Product Designer",
       media: {
         kind: "image",
         src: "/exhibits/autoprospector.webp",
-        alt: "AutoProspector on a laptop",
+        alt: "AutoResearcher on a laptop",
         width: 640,
         height: 444,
       },
@@ -297,6 +304,7 @@ export const projects: Project[] = [
     role: "Product Design",
     summary: "A visual agent development tool used by Apple, Visa, Uber, Replit and LinkedIn.",
     url: "https://www.youtube.com/watch?v=Mi1gSlHwZLM&t=1s",
+    caseStudy: langchain,
     region: "infra",
     scale: "minds",
     order: 6,
@@ -308,7 +316,6 @@ export const projects: Project[] = [
     exhibit: {
       title: "LangChain",
       description: "LangGraph Studio is a visual agent development tool used by Apple, Visa, Uber, Replit, LinkedIn.",
-      descriptionLink: { text: "LangGraph Studio", href: "https://www.youtube.com/watch?v=Mi1gSlHwZLM&t=1s" },
       credits: "Product Design",
       href: "https://www.youtube.com/watch?v=Mi1gSlHwZLM&t=1s",
       media: {
@@ -323,9 +330,10 @@ export const projects: Project[] = [
   {
     slug: "marble",
     title: "Marble",
-    org: "Geospatial AI",
+    org: "MKThink",
     role: "Product Design & Management",
     summary: "A geospatial AI web app giving institutions access to decades of spatial data.",
+    caseStudy: marble,
     region: "applications",
     scale: "planet",
     order: 7,
@@ -360,7 +368,7 @@ export const projects: Project[] = [
     url: "https://buildwithpillar.com/",
     region: "applications",
     scale: "home",
-    order: 8,
+    order: 9,
     strand: "spatial",
     founder: true,
     roles: ["product", "design", "engineering"],
@@ -382,6 +390,41 @@ export const projects: Project[] = [
         alt: "Pillar on a laptop, showing a home and its wildfire walkthrough",
         width: 640,
         height: 444,
+      },
+    },
+  },
+  {
+    slug: "world-lens",
+    title: "World Lens",
+    org: "Co-founder",
+    role: "Co-founder: product, design & engineering",
+    summary:
+      "Geospatial AI that simulates disasters in real places, from a city down to one building, so teams can price the risk first.",
+    caseStudy: worldLens,
+    region: "applications",
+    scale: "planet",
+    order: 8,
+    strand: "spatial",
+    founder: true,
+    roles: ["product", "design", "engineering"],
+    thesis: { spatialToAI: 0.0, creationToKnowledge: 0.6 },
+    location: { lat: 37.79, lon: -122.39, label: "San Francisco", confirmed: true },
+    keywords: ["spatial", "ai", "simulation", "disaster", "risk", "earthquake", "digital twin", "construction", "founder"],
+    cover: {
+      src: "/work/world-lens/analysis.webp",
+      alt: "World Lens over San Francisco's waterfront, with a risk matrix beside the map",
+      video: "/work/world-lens/analysis.mp4",
+    },
+    exhibit: {
+      title: "World Lens",
+      description: "Geospatial AI that simulates disasters to price the risk before it happens",
+      credits: "Co-founder | Product, Design & Eng",
+      media: {
+        kind: "image",
+        src: "/work/world-lens/building-laptop.webp",
+        alt: "World Lens on a laptop, showing a building's risks in 3D",
+        width: 640,
+        height: 360,
       },
     },
   },
@@ -410,10 +453,11 @@ export function projectLink(project: Project): { href: string; label: string } |
  */
 export const GALLERY_ORDER = [
   "pillar",
+  "world-lens",
   "langgraph-studio",
   "marble",
   "ombi",
-  "autoprospector",
+  "autoresearcher",
   "dbc-app",
   "vr-design-reviews",
   "immersive-workspaces",

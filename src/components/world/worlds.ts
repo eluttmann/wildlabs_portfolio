@@ -34,7 +34,7 @@ export interface SplatWorld {
 }
 
 /*
- * Eight cards in three loose groups around the capture point, far enough apart that the visitor walks between them.
+ * Nine cards in three loose groups around the capture point, far enough apart that the visitor walks between them.
  * Forward (−z) faces the photo's centre; El Capitan stands about 55° to the left, so that sightline stays open.
  * Applications ahead (Pillar nearest), Buildings to the left and back left, Infra to the right. Centres sit just above
  * the capture eye height (about 1.1 m). Millennial Entertainment is left off the home (Nov 8, Eric).
@@ -47,7 +47,9 @@ const meadowCards: SplatWorld["cards"] = [
   { slug: "vr-design-reviews", position: [-6.2, 1.3, 1.8] },
   { slug: "dbc-app", position: [-4.4, 1.3, 4.3] },
   { slug: "langgraph-studio", position: [5.2, 1.3, -3] },
-  { slug: "autoprospector", position: [6.4, 1.3, 0.4] },
+  { slug: "autoresearcher", position: [6.4, 1.3, 0.4] },
+  // Ahead left, beyond Marble and clear of Pillar, inside the El Capitan sightline: visible on arrival (desktop).
+  { slug: "world-lens", position: [-4.8, 1.35, -8.2] },
 ];
 
 /*

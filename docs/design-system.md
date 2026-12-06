@@ -1,6 +1,6 @@
 # Design system: the 2D world
 
-The 2D gallery (the home page, `/`) and the project pages (`/ombi`, `/autoprospector`, `/dbc`, `/vr`) share one
+The 2D gallery (the home page, `/`) and the project pages (`/ombi`, `/autoresearcher`, `/world-lens`, `/marble`, `/langchain`, `/dbc`, `/vr`) share one
 system, taken from the Framer home page: white walls, black type, the work does the talking. The 3D
 world (`/?view=3d`) keeps its own gallery-white palette and Kelly region colours.
 
