@@ -49,8 +49,8 @@ function around(heading: number, bearing: number, distance: number, height: numb
 
 /*
  * The meadow's arrival faces El Capitan (Dec 6, Eric). Forward (−z) is the photo's centre and El Capitan stands about
- * 55° to its left; turned 35° left, the wall fills the left third and the valley opens to the right, with the gaze 3°
- * down so the valley falls away. A 60° vertical field of view spans about 45° either side on a 16:9 screen.
+ * 55° to its left; turned 35° left, the wall fills the left third and the valley opens to the right, with the gaze 2°
+ * up so El Capitan's summit and open sky sit in the frame (3° down showed too little sky, Dec 6). A 60° vertical field of view spans about 45° either side on a 16:9 screen.
  */
 const MEADOW_HEADING = 35;
 
@@ -93,7 +93,7 @@ export const yosemitePhotoPlusV2: SplatWorld = {
   groundOffset: 1.1282386779785156,
   camera: { position: [0, 1.6, 0], target: [0, 1.2, -10] },
   heading: MEADOW_HEADING,
-  pitch: -3,
+  pitch: 2,
   cards: meadowCards,
   backdrop:
     "https://zxnwq2jadfb7nyua.public.blob.vercel-storage.com/worlds/yosemite-meadow/backdrop-8k-e30vKpdVnFiwSuDBnevAUiNrUX4zwY.jpg",
