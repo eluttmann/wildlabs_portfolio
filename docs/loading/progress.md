@@ -2,6 +2,15 @@
 
 Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines).
 
+## Dec 13, 2026 · What the baseline means (read before proposing a candidate)
+- All bandwidth, one file after another: each milestone gap equals one file's Fast 4G download (500K 7.8 s, backdrop
+  9.8 s, full resolution 67.8 s). Win with fewer bytes and priority, not parallelism alone: on a fixed pipe, parallel
+  downloads move the photo earlier but the first splat later, which the main-score guardrail may revert.
+- About 2.8 s passes before any splat matters, mostly 1.46 MB of JavaScript before the first frame. A 3 s first 3D
+  frame needs less JavaScript up front too, or a small first `.rad` chunk; 100K splats alone would land around 4 s.
+- A photo under 1 s must come from the server-rendered HTML (5 KB), not from three.js, which waits for the JavaScript.
+- The cards wait for the backdrop (`ready` = `photo`), so they appear at 21 s while the splats are up at 10.6 s.
+
 ## Dec 13, 2026 · Stage 0 baseline
 - Local (throttled Fast 4G, 5 runs): first 3D frame 10.64 s, photo 21.35 s, full world 97.9 s, 79 fps, arrival
   similarity 0.992. Very steady: the main score's runs span 53 ms, so the noise margin sits at its 200 ms floor.
