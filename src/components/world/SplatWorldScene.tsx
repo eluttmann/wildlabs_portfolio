@@ -24,6 +24,7 @@ import {
 } from "three";
 import { projectBySlug } from "@/content/projects";
 import type { Vec3 } from "@/lab/layouts";
+import { localAssets, markLoad } from "./loadMarks";
 import { ProjectCard } from "./ProjectCard";
 import type { SplatRes, SplatWorld } from "./worlds";
 
@@ -136,12 +137,14 @@ function pickView(world: SplatWorld, look: Look): SplatWorld["camera"] {
 }
 
 function splatUrl(world: SplatWorld, res: SplatRes) {
+  if (localAssets()) return `/__assets/${world.id}/${res}.spz`;
   return process.env.NODE_ENV === "development" ? `/spikes/splats/${world.id}/${res}.spz` : world.spz[res];
 }
 
 /** The world's sharp backdrop panorama: a hosted URL everywhere, or a local file in development only. */
 function backdropUrl(world: SplatWorld) {
   if (!world.backdrop) return null;
+  if (localAssets() && world.localBackdrop) return `/__assets/${world.id}/${world.localBackdrop}`;
   if (/^https:\/\//.test(world.backdrop)) return world.backdrop;
   return process.env.NODE_ENV === "development" ? `/spikes/splats/${world.id}/${world.backdrop}` : null;
 }
@@ -202,6 +205,7 @@ function Splats({ world, res, upgrade, look, onStatus }: SceneProps & { upgrade:
         full.visible = true;
         mesh.visible = false;
         invalidate();
+        markLoad("full");
       })
       .catch(() => {}); // Keep the first resolution if the upgrade fails.
     return () => {
@@ -223,7 +227,10 @@ function Splats({ world, res, upgrade, look, onStatus }: SceneProps & { upgrade:
       .then(async () => {
         // Loaded is not yet drawn: give Spark a few frames to sort and upload before capturing the env map,
         // or the glass refracts an empty (black) map.
-        await nextFrames(30);
+        await nextFrames(2);
+        if (cancelled) return;
+        markLoad("first-splat");
+        await nextFrames(28);
         if (cancelled) return;
         const envMap = await spark.renderEnvMap({
           scene,
@@ -244,9 +251,12 @@ function Splats({ world, res, upgrade, look, onStatus }: SceneProps & { upgrade:
             texture.colorSpace = SRGBColorSpace;
             scene.background = texture;
             scene.backgroundRotation.set(0, (look.turn * Math.PI) / 180, 0);
+            markLoad("photo");
           }
         }
         onStatus("ready");
+        markLoad("ready");
+        if (!upgradeUrl) markLoad("full");
         setShown(true);
       })
       .catch(() => !cancelled && onStatus("error"));
@@ -254,7 +264,7 @@ function Splats({ world, res, upgrade, look, onStatus }: SceneProps & { upgrade:
       cancelled = true;
       mesh.dispose();
     };
-  }, [mesh, spark, scene, world, look, onStatus]);
+  }, [mesh, spark, scene, world, look, onStatus, upgradeUrl]);
 
   // Fade out splats beyond `look.cull` metres so the backdrop shows through where the splats would smear.
   const cull = useMemo(() => {
