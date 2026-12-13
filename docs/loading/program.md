@@ -50,15 +50,23 @@ PostHog so benchmark visits stay out of analytics. The Mac must stay awake.
 
 One per candidate. Each is a commit on the loop branch; the loop runs the benchmark, then keeps the commit or reverts it.
 
-1. **Parallel downloads.** Start the backdrop with the page instead of after the splats and the env-map wait.
-2. **Photo first.** A blurred inline panorama, then a 2K WebP, cards lit from the photo, splats fading in, then the 8K.
+Ordered by what the baseline showed (PR #37): loading is pure download time, one file after another, so fewer bytes
+and priority come first and parallelism last.
+
+1. **Lighter backdrop.** WebP instead of the 9.9 MB JPEG (the photo waits for it in full).
+2. **Photo first, from the HTML.** A tiny blurred panorama in the server-rendered page (CSS or `<img>`, before any
+   JavaScript), handing over to WebGL; cards lit from the photo, splats fading in, then the 8K.
 3. **Smaller first download.** Start at 150K (2.4 MB) instead of 500K, then 500K, then full.
-4. **Lighter backdrop.** AVIF or WebP instead of the 9.9 MB JPEG; 4K for phones.
-5. **Trimmed splats.** Drop splats beyond about 26 m from the files (they're downloaded, then hidden):
+4. **Trimmed splats.** Drop splats beyond about 26 m from the files (they're downloaded, then hidden):
    `build-lod --within-dist=0,0,0,<26 / metricScale> --spz` on each resolution.
-6. **Level of detail in the browser.** `SplatMesh({ lod: true })` on today's `.spz`; no new files.
-7. **Paged `.rad` streaming.** `build-lod --quality --rad-chunked full_res.spz`, served from `/__assets/` locally and
+5. **Level of detail in the browser.** `SplatMesh({ lod: true })` on today's `.spz`; no new files.
+6. **Paged `.rad` streaming.** `build-lod --quality --rad-chunked full_res.spz`, served from `/__assets/` locally and
    from Blob `candidates/` for network runs, loaded with `paged: true`.
+7. **Parallel downloads.** Start the backdrop with the page instead of after the splats and the env-map wait. On a fixed
+   pipe this moves the photo earlier and the first splat later, so it's last.
+
+The 3 s first-3D-frame target on Fast 4G is a stretch goal (about 2.8 s passes before any splat matters, mostly
+1.46 MB of JavaScript); the loop keeps the best result it reaches.
 
 The agent may change `src/components/world/*`, `src/app/world/*`, `public/` and new files those need, and add
 candidate assets under `~/build/wildlabs-assets/worlds/<world>/` or Blob `worlds/<world>/candidates/`.

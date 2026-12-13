@@ -1,6 +1,7 @@
 # Progress
 
-Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines).
+Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines). Evidence and reasoning live in the PRs,
+not here: Stage 0 (benchmark, baselines, what they mean) is PR #37 (`gh pr view 37`).
 
 ## Dec 13, 2026 · What the baseline means (read before proposing a candidate)
 - All bandwidth, one file after another: each milestone gap equals one file's Fast 4G download (500K 7.8 s, backdrop
