@@ -35,9 +35,11 @@ Times are milliseconds from navigation start. Rules: `src/loading/decide.ts` (te
   production build behind `scripts/perf/throttle-proxy.mts`, which slows everything (page, scripts, splats, backdrop)
   to Chrome's Fast 4G profile (9 Mbit/s × 0.9, 165 ms per request) and serves the world from
   `~/build/wildlabs-assets/worlds/` via `?assets=local` (localhost only). 5 runs, a fresh Chrome each.
-- **Network, confirms every keep.** Push the kept commit, wait for its Vercel preview, then
-  `node scripts/perf/load-bench.mts --mode network --url <preview URL> --label <candidate>`. The real network, no
-  throttling, 3 runs. A keep that is clearly worse on the network than the best confirmed result is flagged in
+- **Network, confirms every keep.** `node scripts/perf/load-bench.mts --mode network --label <candidate>`: the same
+  build served on the Mac without the throttle, the splats and backdrop fetched from their real hosts (World Labs CDN,
+  Vercel Blob) over the real internet, 3 runs. The world files are about 87 MB of the 89 MB a visit downloads, so this
+  is where the network matters. Vercel previews sit behind Vercel login; `--url <deployment>` works once a protection
+  bypass exists (Eric's call). A keep that is clearly worse on the network than the best confirmed result is flagged in
   `progress.md` and judged by Eric at the results PR; it is not reverted automatically, because the real network is
   too noisy to choose by.
 

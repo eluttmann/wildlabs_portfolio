@@ -8,8 +8,9 @@
  * Local (keep-or-revert): a production build (`pnpm build` first) served through the Fast 4G proxy, assets from disk.
  *   node scripts/perf/load-bench.mts --label baseline --baseline
  *   node scripts/perf/load-bench.mts --label parallel-downloads
- * Network (confirmation): a deployed URL over the real network, no throttling.
- *   node scripts/perf/load-bench.mts --mode network --url https://ericluttmann.com --label baseline --baseline
+ * Network (confirmation): this build served on the Mac unthrottled, splats and backdrop from their real hosts over the
+ * real internet (Vercel previews sit behind Vercel login); or `--url` a deployment that has the world:* marks.
+ *   node scripts/perf/load-bench.mts --mode network --label baseline --baseline
  *
  * Chrome runs in a visible window on the Mac's GPU (headless Chrome renders splats in software); the Mac must stay awake.
  * Exit code: 0 keep or confirmed, 1 revert or not confirmed, 2 invalid or broken run.
@@ -32,7 +33,9 @@ const MARKS = ["photo", "first-splat", "ready", "full"] as const;
 const { values } = parseArgs({
   options: {
     mode: { type: "string", default: "local" },
-    url: { type: "string", default: "https://ericluttmann.com" },
+    // Network mode: "local" serves this build on the Mac unthrottled, with splats and backdrop from their real hosts
+    // over the real internet (previews sit behind Vercel login); or a deployed URL that has the world:* marks.
+    url: { type: "string", default: "local" },
     label: { type: "string" },
     baseline: { type: "boolean", default: false },
     runs: { type: "string" },
@@ -216,6 +219,9 @@ let server: ChildProcess | null = null;
 let proxy: Awaited<ReturnType<typeof startProxy>> | null = null;
 let browser: Browser | null = null;
 
+// A sleeping or dimmed display stops Chrome drawing, so marks never fire (Stage 0, Dec 13): keep it awake while we run.
+const awake = process.platform === "darwin" ? spawn("caffeinate", ["-d", "-i", "-w", String(process.pid)], { stdio: "ignore" }) : null;
+
 try {
   const hash = await benchHash();
   const lines = await readLines();
@@ -223,7 +229,7 @@ try {
   if (!values.baseline && !base) throw new Error(`no ${mode} baseline in ${values.out}: run with --baseline first`);
 
   let url = values.url;
-  if (mode === "local") {
+  if (mode === "local" || url === "local") {
     const port = values.port;
     server = spawn("pnpm", ["exec", "next", "start", "-p", port, "-H", "127.0.0.1"], {
       cwd: ROOT,
@@ -231,8 +237,12 @@ try {
       detached: true, // its own process group, so the whole server stops with it
     });
     await waitForHttp(`http://127.0.0.1:${port}/`, 60);
-    proxy = await startProxy({ port: Number(values["proxy-port"]), upstream: `http://127.0.0.1:${port}` });
-    url = `http://127.0.0.1:${values["proxy-port"]}/?assets=local`;
+    if (mode === "local") {
+      proxy = await startProxy({ port: Number(values["proxy-port"]), upstream: `http://127.0.0.1:${port}` });
+      url = `http://127.0.0.1:${values["proxy-port"]}/?assets=local`;
+    } else {
+      url = `http://127.0.0.1:${port}/`;
+    }
   }
 
   // Similarity is plain 2D canvas maths: a headless browser is fine for it.
@@ -243,7 +253,7 @@ try {
 
   // The local baseline's first visit becomes the reference screenshot every later run is compared with.
   if (values.baseline && mode === "local") {
-    await visit(url, reference);
+    await visit(url, reference).catch(() => visit(url, reference)); // one retry
     console.error(`reference screenshot: ${reference}`);
   }
   const ref = await readFile(reference).catch(() => null);
@@ -316,6 +326,7 @@ try {
   console.error((e as Error).message);
   process.exitCode = 2;
 } finally {
+  awake?.kill();
   await browser?.close();
   proxy?.close();
   if (server?.pid) {
