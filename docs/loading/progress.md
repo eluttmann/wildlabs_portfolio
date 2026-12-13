@@ -3,6 +3,12 @@
 Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines). Evidence and reasoning live in the PRs,
 not here: Stage 0 (benchmark, baselines, what they mean) is PR #37 (`gh pr view 37`).
 
+## Dec 13, 2026 · Referee fix and re-baseline
+- Candidate 1 (backdrop as WebP q85, 4.25 MB) took the photo from 21.35 s to 15.46 s with the first 3D frame unchanged,
+  then was reverted by the arrival-view guardrail: every changed pixel was on the bobbing, video-playing cards. The
+  benchmark now hides the cards before its screenshot (frame rate still measured with them) and judges each mode from
+  its latest baseline. Both baselines re-run; candidate 1 runs again on the fixed referee.
+
 ## Dec 13, 2026 · What the baseline means (read before proposing a candidate)
 - All bandwidth, one file after another: each milestone gap equals one file's Fast 4G download (500K 7.8 s, backdrop
   9.8 s, full resolution 67.8 s). Win with fewer bytes and priority, not parallelism alone: on a fixed pipe, parallel

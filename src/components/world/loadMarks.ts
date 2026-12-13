@@ -28,3 +28,6 @@ export function localAssets() {
   const local = ["localhost", "127.0.0.1"].includes(window.location.hostname);
   return local && new URLSearchParams(window.location.search).get("assets") === "local";
 }
+
+/** Sent by the loading benchmark before its arrival screenshot: the scene stops drawing the cards. */
+export const HIDE_CARDS_EVENT = "world:hide-cards";

@@ -24,7 +24,7 @@ import {
 } from "three";
 import { projectBySlug } from "@/content/projects";
 import type { Vec3 } from "@/lab/layouts";
-import { localAssets, markLoad } from "./loadMarks";
+import { HIDE_CARDS_EVENT, localAssets, markLoad } from "./loadMarks";
 import { ProjectCard } from "./ProjectCard";
 import type { SplatRes, SplatWorld } from "./worlds";
 
@@ -563,6 +563,14 @@ export default function SplatWorldScene({
   const [look] = useState(pickLook);
   const [camera] = useState(() => pickView(world, look));
   const [lite] = useState(() => window.matchMedia("(max-width: 767px)").matches);
+  // The loading benchmark compares the world, not the cards: they bob and play video, so their pose at screenshot time
+  // depends on how long ago they appeared. It sends this event before its arrival screenshot.
+  const [cardsHidden, setCardsHidden] = useState(false);
+  useEffect(() => {
+    const hide = () => setCardsHidden(true);
+    window.addEventListener(HIDE_CARDS_EVENT, hide);
+    return () => window.removeEventListener(HIDE_CARDS_EVENT, hide);
+  }, []);
 
   return (
     <Canvas
@@ -577,6 +585,7 @@ export default function SplatWorldScene({
       <Splats world={world} res={res.first} upgrade={res.final} look={look} onStatus={report} />
 
       {ready &&
+        !cardsHidden &&
         world.cards.map((o, i) => {
           const project = projectBySlug[o.slug];
           if (!project) return null;

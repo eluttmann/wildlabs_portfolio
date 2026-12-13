@@ -207,6 +207,9 @@ async function visit(url: string, shot: string) {
           requestAnimationFrame(tick);
         }),
     );
+    // Compare the world, not the cards: they bob and play video, so their pose depends on when they appeared and moves
+    // with every timing change (a 6 s faster photo once failed this guardrail on the cards alone, Dec 13).
+    await page.evaluate(() => window.dispatchEvent(new Event("world:hide-cards")));
     await page.waitForTimeout(500);
     const png = await page.screenshot({ path: shot });
     const moved = await page.evaluate(() => performance.getEntriesByName("world:moved", "mark").length > 0);
@@ -234,7 +237,12 @@ const awake = process.platform === "darwin" ? spawn("caffeinate", ["-d", "-i", "
 try {
   const hash = await benchHash();
   const lines = await readLines();
-  const base = lines.find((l) => l.baseline && l.mode === mode);
+  // Each mode is judged from its latest baseline on: a re-baseline (a fixed benchmark) starts a new series.
+  const sinceBaseline = (m: "local" | "network") => {
+    const i = lines.findLastIndex((l) => l.baseline && l.mode === m);
+    return i < 0 ? [] : lines.slice(i);
+  };
+  const base = sinceBaseline(mode)[0];
   if (!values.baseline && !base) throw new Error(`no ${mode} baseline in ${values.out}: run with --baseline first`);
 
   let url = values.url;
@@ -304,17 +312,17 @@ try {
   };
 
   let code = 0;
-  const localBase = lines.find((l) => l.baseline && l.mode === "local") ?? (mode === "local" && values.baseline ? line : undefined);
+  const localBase = mode === "local" && values.baseline ? line : sinceBaseline("local")[0];
   const similarityMin = localBase
     ? localBase.summary.median.similarity - localBase.summary.noise.similarity
     : 0;
 
-  if (base && base.benchHash !== hash) {
+  if (!values.baseline && base && base.benchHash !== hash) {
     line.verdict = "invalid";
     line.reasons = [`benchmark files changed since the baseline (${base.benchHash} → ${hash})`];
     code = 2;
   } else if (mode === "local") {
-    const local = lines.filter((l) => l.mode === "local" && !l.baseline && l.verdict !== "invalid");
+    const local = sinceBaseline("local").filter((l) => l.mode === "local" && !l.baseline && l.verdict !== "invalid");
     const kept = [base, ...local.filter((l) => l.verdict === "keep")].filter(Boolean) as Line[];
     const best = values.baseline ? null : kept.at(-1)!.summary;
     const v = decide(best, summary, similarityMin);
@@ -325,7 +333,7 @@ try {
     line.stop = shouldStop(verdicts, v.verdict === "keep" ? summary : best!, similarityMin);
     code = v.verdict === "keep" ? 0 : 1;
   } else {
-    const net = lines.filter((l) => l.mode === "network" && (l.baseline || l.confirmed));
+    const net = sinceBaseline("network").filter((l) => l.mode === "network" && (l.baseline || l.confirmed));
     line.confirmed = values.baseline ? true : confirmed(net.at(-1)?.summary ?? null, summary);
     line.reasons = [meetsNetworkTarget(summary) ? "full world under 10 s on this network" : "full world not yet under 10 s on this network"];
     code = line.confirmed ? 0 : 1;
