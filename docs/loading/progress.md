@@ -3,6 +3,12 @@
 Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines). Evidence and reasoning live in the PRs,
 not here: Stage 0 (benchmark, baselines, what they mean) is PR #37 (`gh pr view 37`).
 
+## Dec 13, 2026 · Candidate 2: photo first, from the HTML
+- Hypothesis: a still of the arrival view in the server-rendered page (300-byte blurred placeholder inline, 187 KB
+  sharp WebP at high priority) puts a photo on screen in about 0.8 s on Fast 4G (one hand run: 789 ms) instead of
+  15.5 s, with no JavaScript; it fades into the live world at `ready`. First 3D frame should hold (187 KB more on the
+  pipe, about 0.2 s, inside the 0.5 s noise). Kept on the photo clause.
+
 ## Dec 13, 2026 · Candidate 1 kept: lighter backdrop
 - WebP q85 backdrop (4.25 MB, was 9.9 MB JPEG), `6622b2d`. Local: photo 22.15 to 15.52 s, full 101.7 to 92.8 s, first
   3D frame held (10.67 s), similarity 0.998. Network confirmed: photo 3.43 s, full 7.86 s. Shipped ahead of the loop as

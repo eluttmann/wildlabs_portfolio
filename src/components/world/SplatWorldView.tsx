@@ -6,6 +6,7 @@ import { projectBySlug } from "@/content/projects";
 import type { WorldStatus } from "./SplatWorldScene";
 import { markLoad } from "./loadMarks";
 import { ProjectWindow } from "./ProjectWindow";
+import { WorldPoster } from "./WorldPoster";
 import { RESET_VIEW_EVENT } from "./ResetViewButton";
 import { WorldCredit } from "./WorldCredit";
 import type { SplatWorld } from "./worlds";
@@ -41,7 +42,8 @@ export function SplatWorldView({
   }, []);
   const [selected, setSelected] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
-  const message = STATUS_COPY[status];
+  // With a poster on screen, loading needs no words: the photo is the loading state.
+  const message = status === "loading" && world.poster ? null : STATUS_COPY[status];
   const project = open ? projectBySlug[open] : null;
 
   const select = useCallback((slug: string) => setSelected((s) => s ?? slug), []);
@@ -74,6 +76,7 @@ export function SplatWorldView({
         resetSignal={resetSignal}
         onMoved={markMoved}
       />
+      {world.poster && <WorldPoster poster={world.poster} hidden={status === "ready"} />}
       {intro && (
         <div
           aria-hidden={moved || status !== "ready"}
