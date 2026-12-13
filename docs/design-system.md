@@ -108,3 +108,7 @@ granite and grass.
 2. Attach it to the project in `src/content/projects.ts` as `caseStudy`.
 3. Add `src/app/(2d)/<path>/page.tsx` (copy an existing one). The gallery exhibit links there automatically.
 4. Put media in `public/work/<path>/`: WebP at up to 2× display width, MP4 muted with `+faststart`.
+5. Full-width media (a full hero, or a figure with `width: "full"`) is held to one desktop screen so the words around it
+   stay in view: the screen height less 460px at the opening (title and facts) or 240px further down (text before,
+   caption after). Places crop to fill the width, around `focus` (a CSS object-position). Interfaces set `fit: "fit"`:
+   they shrink inside the margins and are never cropped. Phones show media whole.

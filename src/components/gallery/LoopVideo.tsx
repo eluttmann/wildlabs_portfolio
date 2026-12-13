@@ -11,11 +11,14 @@ export function LoopVideo({
   poster,
   label,
   eager = false,
+  focus,
 }: {
   src: string;
   poster: string;
   label: string;
   eager?: boolean;
+  /** CSS object-position for the crop. */
+  focus?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
 
@@ -53,6 +56,7 @@ export function LoopVideo({
     <video
       ref={ref}
       className="size-full object-cover"
+      style={{ objectPosition: focus }}
       poster={poster}
       aria-label={label}
       muted

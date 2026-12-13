@@ -17,6 +17,7 @@ export const marble: CaseStudy = {
       width: 1600,
       height: 1034,
     },
+    fit: "fit",
   },
   facts: [
     { label: "Role", value: "Product manager & designer" },
@@ -49,6 +50,7 @@ export const marble: CaseStudy = {
           height: 1552,
         },
         caption: "Stanford University, as a system: every building, its data and its documents in one place.",
+        fit: "fit",
       },
     },
     {

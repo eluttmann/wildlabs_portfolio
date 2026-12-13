@@ -50,6 +50,8 @@ export const worldLens: CaseStudy = {
           height: 900,
         },
         caption: "Start from a prompt or a suggested scenario, and the world sets up the simulation.",
+        // Its prompt bar and scenario chips sit along the bottom, so a crop only trims sky.
+        focus: "50% 100%",
       },
     },
     {
