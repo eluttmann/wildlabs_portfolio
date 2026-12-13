@@ -16,6 +16,14 @@ export type ListItem = Rich | { text: Rich; items: Rich[] };
 export interface Figure {
   media: ExhibitMedia;
   caption?: string;
+  /**
+   * How full-width media fits one desktop screen, so the words around it stay in view. `crop` (default; places, like
+   * a home or a city) fills the width and trims around `focus`. `fit` (interfaces: screen recordings, product views)
+   * shrinks inside the margins and is never cropped. Phones show media whole either way.
+   */
+  fit?: "crop" | "fit";
+  /** What a crop keeps, as a CSS object-position: "50% 100%" keeps the bottom edge (a prompt bar, say). */
+  focus?: string;
 }
 
 export type CaseStudyBlock =

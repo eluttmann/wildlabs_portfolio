@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { type CSSProperties, Fragment } from "react";
 import { VideoEmbed } from "@/components/case-study/VideoEmbed";
 import { Media } from "@/components/gallery/Media";
 import type { CaseStudyBlock, Figure, ListItem, Rich } from "@/content/case-study";
@@ -128,6 +128,17 @@ export function CaseStudyBlockView({ block }: { block: CaseStudyBlock }) {
   }
 }
 
+/**
+ * Room each full-width figure leaves on a desktop screen, so the words around it stay in view: the title and facts
+ * row under a page's opening, the text before and the caption after a figure further down.
+ */
+const RESERVE = { opening: "460px", page: "240px" } as const;
+/** Screen height less the reserve, never under 360px on a short window. */
+const screenCap = "tablet:max-h-[max(360px,calc(100svh_-_var(--reserve)))]";
+/** As wide as that height allows at the media's own shape, inside the margins and never past the media band. */
+const screenFit =
+  "tablet:mx-auto tablet:w-[min(87vw,var(--container-media),calc(max(360px,calc(100svh_-_var(--reserve)))*var(--ratio)))]";
+
 export function FigureView({
   figure,
   className,
@@ -135,6 +146,7 @@ export function FigureView({
   half = false,
   full = false,
   eager = false,
+  screen = "page",
 }: {
   figure: Figure;
   className?: string;
@@ -142,17 +154,33 @@ export function FigureView({
   half?: boolean;
   full?: boolean;
   eager?: boolean;
+  /** For `full` figures: the page's opening, or a figure further down. Sets the room left for words. */
+  screen?: keyof typeof RESERVE;
 }) {
+  const { media } = figure;
+  const fits = full && figure.fit === "fit";
   const sizes = capped
-    ? `${figure.media.width}px`
-    : full
-      ? "100vw"
-      : half
-        ? "(min-width: 1200px) 540px, (min-width: 810px) 44vw, 87vw"
-        : "(min-width: 1200px) 1080px, 87vw";
+    ? `${media.width}px`
+    : fits
+      ? "(min-width: 810px) 1080px, 100vw"
+      : full
+        ? "100vw"
+        : half
+          ? "(min-width: 1200px) 540px, (min-width: 810px) 44vw, 87vw"
+          : "(min-width: 1200px) 1080px, 87vw";
+  const vars = full
+    ? ({ "--reserve": RESERVE[screen], "--ratio": `${media.width} / ${media.height}` } as CSSProperties)
+    : undefined;
   return (
-    <figure className={className}>
-      <Media media={figure.media} capped={capped} sizes={sizes} eager={eager} />
+    <figure className={className} style={vars}>
+      <Media
+        media={media}
+        capped={capped}
+        sizes={sizes}
+        eager={eager}
+        focus={full && !fits ? figure.focus : undefined}
+        className={full ? (fits ? screenFit : screenCap) : ""}
+      />
       {figure.caption && (
         <figcaption className={full ? `mx-auto w-[87vw] max-w-media ${caption}` : caption}>{figure.caption}</figcaption>
       )}

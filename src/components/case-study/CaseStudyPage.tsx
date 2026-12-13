@@ -31,7 +31,7 @@ export function CaseStudyPage({ path }: { path: string }) {
           (caseStudy.heroWidth === "media" ? (
             <FigureView figure={caseStudy.hero} className="mx-auto mb-12 w-[87vw] max-w-media wide:mb-16" eager />
           ) : (
-            <FigureView figure={caseStudy.hero} className="mb-12 w-full wide:mb-16" full eager />
+            <FigureView figure={caseStudy.hero} className="mb-12 w-full wide:mb-16" full screen="opening" eager />
           ))}
 
         {caseStudy.facts && (
