@@ -85,11 +85,12 @@ export function SplatWorldView({
           {message}
         </div>
       )}
-      {/* On phones the place sits a line above the world-model credit, so the two corners never collide. */}
-      <div className="pointer-events-none absolute bottom-9 left-4 text-[11px] uppercase tracking-[0.16em] text-paper text-shadow-sm tablet:bottom-4">
-        {world.label}
-      </div>
-      {world.renderedBy && <WorldCredit provider={world.renderedBy} />}
+      {/* The footer: where you are, and which world model rendered it. Phones stack the two lines on one left edge;
+          wider screens split them to the corners on a shared baseline. Both clear the iPhone home indicator. */}
+      <footer className="pointer-events-none absolute inset-x-[max(16px,env(safe-area-inset-left))] bottom-[max(16px,env(safe-area-inset-bottom))] flex flex-col items-start gap-2 text-paper text-shadow-sm tablet:flex-row tablet:items-end tablet:justify-between">
+        <p className="text-[11px] leading-none tracking-[0.14em] uppercase">{world.label}</p>
+        {world.renderedBy && <WorldCredit provider={world.renderedBy} />}
+      </footer>
       {/* The cards are drawn in WebGL; screen-reader and keyboard visitors open the same projects from this list. */}
       <nav aria-label="Projects" className="sr-only">
         <ul>
