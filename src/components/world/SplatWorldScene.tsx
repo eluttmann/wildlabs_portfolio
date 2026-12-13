@@ -183,6 +183,12 @@ function Splats({ world, res, upgrade, look, onStatus }: SceneProps & { upgrade:
     [gl, invalidate, look],
   );
   const url = splatUrl(world, res);
+  // Start the backdrop with the splats rather than after them and the env-map wait, so it's ready when they are
+  // (loading loop candidate: parallel downloads).
+  const backdropTexture = useMemo(() => {
+    const src = look.backdrop && backdropUrl(world);
+    return src ? new TextureLoader().loadAsync(src).catch(() => null) : Promise.resolve(null);
+  }, [look.backdrop, world]);
   const mesh = useMemo(() => (url ? makeMesh(url, world) : null), [url, world]);
   const [shown, setShown] = useState(false);
 
@@ -241,10 +247,9 @@ function Splats({ world, res, upgrade, look, onStatus }: SceneProps & { upgrade:
         if (cancelled) return;
         scene.environment = envMap;
         scene.background = envMap;
-        const backdrop = look.backdrop && backdropUrl(world);
-        if (backdrop) {
+        if (look.backdrop && backdropUrl(world)) {
           // The sharp panorama at infinity replaces the far splats: mountains barely move within a few metres.
-          const texture = await new TextureLoader().loadAsync(backdrop).catch(() => null);
+          const texture = await backdropTexture;
           if (cancelled) return;
           if (texture) {
             texture.mapping = EquirectangularReflectionMapping;
@@ -264,7 +269,7 @@ function Splats({ world, res, upgrade, look, onStatus }: SceneProps & { upgrade:
       cancelled = true;
       mesh.dispose();
     };
-  }, [mesh, spark, scene, world, look, onStatus, upgradeUrl]);
+  }, [mesh, spark, scene, world, look, onStatus, upgradeUrl, backdropTexture]);
 
   // Fade out splats beyond `look.cull` metres so the backdrop shows through where the splats would smear.
   const cull = useMemo(() => {
