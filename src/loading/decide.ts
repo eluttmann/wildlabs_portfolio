@@ -33,12 +33,16 @@ export interface Summary {
  */
 export const TARGET = { firstSplatMs: 3000, photoMs: 1000, fullMs: 10000, fps: 55 } as const;
 
-/** The smallest change that counts, whatever the runs' spread. */
+/**
+ * The smallest change that counts, whatever the runs' spread. Runs within one session agree to tens of milliseconds,
+ * but the same build measured 20 minutes apart drifted 0.32 s (first 3D frame), 0.72 s (photo) and 3.4 s (full world)
+ * on Dec 13 (an accidental A/A test), so the floors sit above that drift.
+ */
 export const FLOOR: Record<Metric, number> = {
-  photoMs: 150,
-  firstSplatMs: 200,
-  readyMs: 200,
-  fullMs: 500,
+  photoMs: 1000,
+  firstSplatMs: 500,
+  readyMs: 1000,
+  fullMs: 5000,
   fps: 3,
   similarity: 0.01,
 };

@@ -3,6 +3,13 @@
 Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines). Evidence and reasoning live in the PRs,
 not here: Stage 0 (benchmark, baselines, what they mean) is PR #37 (`gh pr view 37`).
 
+## Dec 13, 2026 · Accidental A/A test: noise floors raised
+- The `scores.jsonl` line labelled "lighter-backdrop" at sha `105eeee` is the baseline code, not candidate 1: the
+  re-apply step failed (`git revert -q` isn't an option). Same build, 20 minutes later: first 3D frame 0.32 s slower,
+  photo 0.72 s, full world 3.4 s, all beyond the old floors, so the rule reverted a no-op (and could keep one).
+- Floors raised above that drift (first 3D frame 0.5 s, photo and ready 1 s, full 5 s); re-baselined; candidate 1
+  re-applied with a check that the change is really in the code before benchmarking.
+
 ## Dec 13, 2026 · Referee fix and re-baseline
 - Candidate 1 (backdrop as WebP q85, 4.25 MB) took the photo from 21.35 s to 15.46 s with the first 3D frame unchanged,
   then was reverted by the arrival-view guardrail: every changed pixel was on the bobbing, video-playing cards. The

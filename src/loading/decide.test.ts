@@ -22,7 +22,7 @@ test("median and MAD", () => {
 });
 
 test("noise never drops below the floor, and widens with a spread-out run", () => {
-  assert.equal(steady().noise.firstSplatMs, 200);
+  assert.equal(steady().noise.firstSplatMs, 500);
   const spread = summarize([run({ firstSplatMs: 8000 }), run({ firstSplatMs: 9000 }), run({ firstSplatMs: 10000 })]);
   assert.equal(spread.noise.firstSplatMs, 2000);
 });
@@ -36,11 +36,17 @@ test("the first result is the baseline", () => {
 });
 
 test("keep when the main score beats the noise", () => {
-  assert.equal(decide(steady(), steady({ firstSplatMs: 8500 }), 0.95).verdict, "keep");
+  assert.equal(decide(steady(), steady({ firstSplatMs: 8400 }), 0.95).verdict, "keep");
 });
 
 test("negative: a gain inside the noise is reverted", () => {
-  assert.equal(decide(steady(), steady({ firstSplatMs: 8900 }), 0.95).verdict, "revert");
+  assert.equal(decide(steady(), steady({ firstSplatMs: 8600 }), 0.95).verdict, "revert");
+});
+
+test("negative: the same build drifting between sessions (Dec 13 A/A) is not a change either way", () => {
+  const drifted = steady({ firstSplatMs: 9320, photoMs: 18720, fullMs: 73400 });
+  assert.equal(decide(steady(), drifted, 0.95).verdict, "revert");
+  assert.deepEqual(decide(steady(), drifted, 0.95).reasons, ["no improvement beyond the noise"]);
 });
 
 test("negative: a faster world that changes the arrival view is reverted", () => {
@@ -95,6 +101,6 @@ test("stop on target, on the try limit, or after four reverts in a row", () => {
 
 test("a network run confirms unless it is clearly worse", () => {
   assert.equal(confirmed(null, steady()), true);
-  assert.equal(confirmed(steady(), steady({ firstSplatMs: 9100 })), true);
+  assert.equal(confirmed(steady(), steady({ firstSplatMs: 9400 })), true);
   assert.equal(confirmed(steady(), steady({ firstSplatMs: 12000 })), false);
 });
