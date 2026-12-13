@@ -3,10 +3,6 @@
 Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines). Evidence and reasoning live in the PRs,
 not here: Stage 0 (benchmark, baselines, what they mean) is PR #37 (`gh pr view 37`).
 
-## Dec 13, 2026 · Candidate 1: lighter backdrop
-- Hypothesis: the photo waits for the whole backdrop, so WebP q85 (4.25 MB, was 9.9 MB JPEG; no visible loss at 1:1)
-  brings the photo about 5.6 s earlier on Fast 4G; first 3D frame unchanged. Kept on the secondary (photo) clause.
-
 ## Dec 13, 2026 · What the baseline means (read before proposing a candidate)
 - All bandwidth, one file after another: each milestone gap equals one file's Fast 4G download (500K 7.8 s, backdrop
   9.8 s, full resolution 67.8 s). Win with fewer bytes and priority, not parallelism alone: on a fixed pipe, parallel
