@@ -40,8 +40,8 @@ Three **regions** (from Eric's sketch), arranged along the **Powers of Ten** sca
 | Region | Projects | Scale |
 |---|---|---|
 | **Buildings** | Immersive Workspaces · VR Design Reviews · DBC App | Room → Building |
-| **Applications** | Pillar · Marble · Ombi · Millennial Entertainment | Home → Planet → Audience |
-| **Infra** | LangGraph Studio · AutoProspector | Minds (agents and knowledge) |
+| **Applications** | Pillar · World Lens · Marble · Ombi · Millennial Entertainment | Home → Planet → Audience |
+| **Infra** | LangGraph Studio · AutoResearcher | Minds (agents and knowledge) |
 
 The San Francisco outline (from Google Maps or Mapbox data) is the *territory* the home world is
 organized on: regions become districts of the city, and orbs sit at viewpoints.

@@ -1,8 +1,9 @@
 # Design system: the 2D world
 
-The 2D gallery (the home page, `/`) and the project pages (`/ombi`, `/autoprospector`, `/dbc`, `/vr`) share one
+The 2D gallery (`/?view=2d`) and the project pages (`/ombi`, `/autoresearcher`, `/world-lens`, `/marble`, `/langchain`, `/dbc`, `/vr`) share one
 system, taken from the Framer home page: white walls, black type, the work does the talking. The 3D
-world (`/?view=3d`) keeps its own gallery-white palette and Kelly region colours.
+world is the home page (`/`, rewritten to `/world` in `next.config.ts` since Nov 12); see
+[The 3D home's overlay](#the-3d-homes-overlay) for the type and labels drawn over it.
 
 Tokens live in `src/app/globals.css`. Colours are mirrored in `src/design/tokens.ts`; the type scale,
 widths and breakpoints are DOM-only.
@@ -20,6 +21,13 @@ widths and breakpoints are DOM-only.
 5. **Say it in words.** No `+`, `−` or `≈` on figures ("more than 250 interviews"), and spell out domain
    acronyms on first use.
 6. **No eyebrows.** Lead with the headline. Labels on links and figures ("Next project", captions) are fine.
+7. **One 24px frame.** The home's first screen sits in an even 24px frame on every edge, at every size: the full
+   nav's row is pinned 24px from the top with the painting, toggle and ABOUT hanging from that one top line, and
+   the hero's bottom row (ワイルド, ERIC LUTTMANN, © 2026) sits 24px from the bottom on the same side edges (Dec 13).
+8. **Left-align text that wraps.** Centre a headline only while it holds its designed lines (three, from `tablet`
+   up). Below `tablet` it wraps further, so its lines go flush left: phones and small tablets in portrait (Dec 13).
+9. **Optical centre.** A headline alone on a screen sits a little above the true middle: the gallery hero is
+   raised a tenth of the screen height (centre about 46 to 47.5% down) (Dec 13).
 
 ## Colour
 
@@ -47,7 +55,12 @@ Helvetica Neue stack only. Each role has a size below `wide` (`-sm`) and one fro
 | `text-caption` / `-sm` | 16 / 20, 14 / 18 | Regular | Credits, roles, captions |
 
 The gallery hero headline (40px, bold, all caps, 0.02em tracking) and intro (48px, medium) are one-offs
-kept from Framer.
+kept from Framer. On phones the headline is `min(40px, 8.8vw)` so UNDERSTANDING always fits, broken after each
+line's first word (ENABLE / ACCESS TO / UNDERSTANDING / & ACTION / THROUGH / SPATIAL AI) in a centred box with
+flush-left lines, and the name is centred near the bottom of the screen.
+
+Small labels never go below 11px (Apple's smallest caption size). Uppercase reads larger than sentence case at
+the same size, so pair an 11px uppercase label with 12px sentence case to match their capitals.
 
 ## Layout
 
@@ -65,12 +78,29 @@ spaced `gap-16` (64px), `gap-24` (96px) from `wide` up.
 
 | Component | File | Role |
 |---|---|---|
-| `GalleryNav` | `src/components/gallery/GalleryNav.tsx` | Logo to the 3D world, ABOUT. Full height on `/gallery`; `compact` (slim bar) on project pages |
-| `GalleryHero` | `src/components/gallery/GalleryHero.tsx` | Gallery first screen |
+| `GalleryNav` | `src/components/gallery/GalleryNav.tsx` | Painting (home), view toggle, ABOUT. Full bar on both homes, items top-aligned 24px down; `compact` (slim, centred) on reading pages. Shared by 2D and 3D so nothing moves when the view toggles |
+| `GalleryHero` | `src/components/gallery/GalleryHero.tsx` | Gallery first screen: headline, then the ワイルド / ERIC LUTTMANN / © 2026 row |
+| `WorldCredit` | `src/components/world/WorldCredit.tsx` | "World model rendered via" and the provider's logo, in the 3D home's footer |
 | `GalleryExhibit` | `src/components/gallery/GalleryExhibit.tsx` | One project per screen; links to its page or outside site |
 | `Media` | `src/components/gallery/Media.tsx` | Image or silent looping video at the media's aspect ratio |
 | `CaseStudyPage` | `src/components/case-study/CaseStudyPage.tsx` | Compact nav, left-aligned title block, blocks, next project |
 | `CaseStudyBlockView` | `src/components/case-study/CaseStudyBlocks.tsx` | Renders text, list, points, quotes, figure(s), chapter |
+
+## The 3D home's overlay
+
+Everything drawn over the world is white (`text-paper`) with a soft shadow (`text-shadow-sm`), legible on sky,
+granite and grass.
+
+- **Headline:** centred over the sky on arrival, fades at the visitor's first move.
+- **Footer:** where you are and what rendered it. The place (`world.label`, 11px uppercase, 0.14em tracking) and
+  the world-model credit (12px sentence case, 90% white) split to the two corners on a shared baseline from
+  `tablet` up, and stack on one left edge on phones. The footer clears the iPhone home indicator.
+- **World-model credit:** shows visitors how the place was made, the way an AI product shows which model ran
+  (education and self-branding more than attribution, Eric, Dec 13). No link. Each world names its provider in
+  `renderedBy` (`src/components/world/worlds.ts`); the providers are in `src/components/world/worldModels.ts`:
+  World Labs (Marble, then Atlas), Google DeepMind (Genie 4, for the live meadow) and Odyssey. A logo is a white,
+  transparent WebP cropped tight at `public/brands/<id>.webp`, set on the text's baseline at 15px; a provider
+  without one shows its name.
 
 ## Adding a project page
 

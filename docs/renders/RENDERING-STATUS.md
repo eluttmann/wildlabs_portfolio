@@ -3,8 +3,8 @@
 The page a new rendering session reads first. It says where the work stands, how we got here, what to do next and
 how to pick it up. Every generation's prompts, costs and verdicts are in `LOG.md`.
 
-**Last updated:** Nov 7 2026 · **On `main`:** `6904544` (PRs #11 to #15 merged)
-· **Live:** https://wildlabs-portfolio.vercel.app/?view=3d · **Tracker:**
+**Last updated:** Dec 13 2026 · **On `main`:** `794a252` (through PR #32)
+· **Live:** https://wildlabs-portfolio.vercel.app (the 3D home) · **Tracker:**
 https://claude.ai/artifact/HagmDRP3qLPdJYgAC9DoVR
 
 ## Start here
@@ -19,14 +19,23 @@ https://claude.ai/artifact/HagmDRP3qLPdJYgAC9DoVR
 
 ## Where things stand
 
-The **3D home is the El Capitan Meadow world**, live at `/?view=3d`. It reads like a photograph standing still on a
-16-inch MacBook Pro. The 2D gallery stays the default at `/`.
+The **home page is the El Capitan Meadow world**, live at `/` since Nov 12 (`next.config.ts` rewrites `/` to `/world`;
+old `/?view=3d` links still work). It reads like a photograph standing still on a 16-inch MacBook Pro. The 2D gallery
+is at `/?view=2d`.
+
+**Since Nov 7:** glass project cards replaced the orbs (PRs #17 and #18). On Dec 6 (PR #28) the arrival view turned to
+face El Capitan, and the cards were recomposed around it, placed by bearing. On Dec 13 (PR #30) a footer credit,
+"World model rendered via" with the World Labs logo, started showing how the place was made. All three are
+described below.
 
 | Piece | State | Where |
 |---|---|---|
 | Home world | `yosemite-photo-plus-v2`, World Labs `6a49de28-79ab-48e9-a445-c54bbe9c86f7`, `marble-1.1-plus`, from Eric's photo IMG_9486 placed at its true width in an 8K panorama, near field cleaned | `src/components/world/worlds.ts` (`homeWorld`) |
 | Renderer | Spark in React Three Fiber; no tone curve; viewer at Marble's capture height; splats only within 25 m with the 8K panorama drawn behind them; 500K splats first, then full resolution on desktop | `src/components/world/SplatWorldScene.tsx` |
-| 3D home page | The world, the three project orbs, and the shared top bar (logo, 2D/3D toggle, ABOUT; PR #15 from the home track) | `src/app/world/page.tsx` (served for `/?view=3d`) |
+| 3D home page | The world, glass project cards, the headline over the sky, the shared top bar (logo, 2D/3D toggle, ABOUT) and a footer with the place and the world-model credit | `src/app/world/page.tsx` (served for `/`) |
+| Arrival view | Faces El Capitan: `heading: 35` (degrees left of the photo's centre) and `pitch: 2` (up, for sky over the summit) on the world. `?yaw=` and `?pitch=` still override it, measured from the photo's centre, so review sheets are unchanged. Reset view returns here | `worlds.ts`, `pickView` in `SplatWorldScene.tsx` |
+| Project cards | Placed by bearing from the heading with `around(heading, bearing, distance, height)`, so they follow if the heading changes. Front row, left to right: DBC App (low, under El Capitan), Marble, World Lens (in front of Marble), Pillar (nearest), Ombi, LangGraph Studio. AutoResearcher off to the right; Immersive Workspaces and VR Design Reviews behind the visitor. Video cards play only within 30° of the view (`FACING_COS` in `ProjectCard.tsx`), so World Lens and Ombi stay inside that cone | `meadowCards` in `worlds.ts` |
+| World-model credit | `renderedBy: "world-labs"` on the world; providers (World Labs, Google DeepMind, Odyssey) and their white logos in `worldModels.ts` and `public/brands/`. A new world from Atlas, Genie or Odyssey sets its own provider | `src/components/world/WorldCredit.tsx` |
 | Structure Lab | The six M1 layouts, moved off the 3D home on Oct 30 | `/structure` (`src/app/structure/page.tsx`) |
 | Workbench | Same world and renderer with review switches; 404 on production | `/spikes/yosemite` |
 | 8K backdrop | Public Vercel Blob store `wildlabs-worlds` | URL in `worlds.ts` |
@@ -37,7 +46,8 @@ The **3D home is the El Capitan Meadow world**, live at `/?view=3d`. It reads li
 
 **Known flaws in the home world:** a grey stone about a metre behind the viewer that reads like foil; one smeary pine
 where splats hand off to the backdrop at 25 m (the seam shows if you walk); a softer, speckled ground on phones,
-which stay at 500K splats; the orbs still sit where draft 1 put them and read small and low.
+which stay at 500K splats. The view directly behind the arrival heading (`?yaw=215`, where the VR cards stand) was
+checked on Dec 6 and is clean.
 
 ## The process (the recipe that works)
 
@@ -80,11 +90,8 @@ the URL: `?tone=aces`, `?eye=standing`, `?backdrop=off`, `?cull=`, `?turn=`, `?r
 
 In order. Items marked **Eric** need his decision or input first.
 
-1. **Arrival view and orbs (Eric picks the view).** Today the visitor faces the photo's centre (the sun, between El
-   Capitan and Cathedral Rocks); El Capitan is about 55° to the left. Then place the three orbs at 4 to 6 m on that
-   sightline, at a height and size that suit the new scale, with a key light from the sun direction and soft
-   shadows. The home track's PR #15 used the branch name `feat/arrival-orb` for its top-bar work, so check with that
-   track before touching `src/app/world/page.tsx`.
+1. **Black video cards (to check).** In a Dec 6 screenshot the World Lens and Ombi cards rendered black at the
+   arrival view. Not investigated yet: check whether their videos load and start inside the `FACING_COS` cone.
 2. **Near-field polish (free).** Fade out the stone behind the viewer with a Spark `SplatEdit` sphere; soften the
    25 m seam (tune the cull distance and soft edge, or add haze) so the ghost pine goes.
 3. **Camera.** The home still orbits around a point 10 m ahead (`CameraControls`, `maxDistance` 14), which can pull
@@ -123,13 +130,20 @@ In order. Items marked **Eric** need his decision or input first.
   and every other option archived.
 - **Oct 30:** the meadow is the 3D home; the Structure Lab moves to `/structure` (Eric); the 8K backdrop is hosted on
   Vercel Blob (Eric).
+- **Dec 6 (PR #28):** arrival faces El Capitan on the left with the valley falling away, tilted up for sky. The lead
+  products sit in front (Pillar, LangGraph Studio, Marble, World Lens, DBC App, Ombi in the foreground); VR Design
+  Reviews and Immersive Workspaces stand behind the visitor, found by turning round. The DBC App cover is the
+  robotic-welding photo with the app's tablet laid over it (`public/projects/dbc-app/cover.webp`) (Eric).
+- **Dec 13 (PR #30):** a "World model rendered via" credit with the provider's logo, bottom right, sentence case, no
+  link, small. It's there to educate and self-brand, like a platform naming the model behind a trace. Swappable per
+  world; Genie worlds credit Google DeepMind (Eric).
 
 ## How to resume
 
 ```bash
 cd ~/build/wildlabs_portfolio && git pull
 # New work goes on a branch in its own worktree (the session's EnterWorktree tool does this).
-pnpm install && pnpm dev                     # open /?view=3d (home) and /spikes/yosemite (workbench)
+pnpm install && pnpm dev                     # open / (3D home), /?view=2d and /spikes/yosemite (workbench)
 node --env-file=/Users/eric/build/wildlabs_portfolio/.env.local scripts/render/worldlabs.mts credits
 ```
 

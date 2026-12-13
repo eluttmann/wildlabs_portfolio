@@ -3,7 +3,7 @@ import { ExhibitFrame, GalleryAsk } from "@/components/gallery/GalleryAsk";
 import { GalleryExhibit } from "@/components/gallery/GalleryExhibit";
 import { GalleryHero } from "@/components/gallery/GalleryHero";
 import { GalleryNav } from "@/components/gallery/GalleryNav";
-import { ASK_ENABLED } from "@/components/shell/AskBar";
+import { ASK_ENABLED } from "@/components/shell/askFlag";
 import { ViewToggle } from "@/components/shell/ViewToggle";
 import { GALLERY_ORDER, projectBySlug } from "@/content/projects";
 
