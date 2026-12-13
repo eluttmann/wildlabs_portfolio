@@ -105,9 +105,10 @@ export const yosemitePhotoPlusV2: SplatWorld = {
   pitch: 2,
   cards: meadowCards,
   renderedBy: "world-labs",
+  // WebP at quality 85 (4.25 MB, was a 9.9 MB JPEG): the photo waits for this file in full (loading loop, Dec 13).
   backdrop:
-    "https://zxnwq2jadfb7nyua.public.blob.vercel-storage.com/worlds/yosemite-meadow/backdrop-8k-e30vKpdVnFiwSuDBnevAUiNrUX4zwY.jpg",
-  localBackdrop: "backdrop-8k.jpg",
+    "https://zxnwq2jadfb7nyua.public.blob.vercel-storage.com/worlds/yosemite-meadow/candidates/backdrop-8k-q85-kHl0VSzUh9dJzrAL5EWlj3yB572D90.webp",
+  localBackdrop: "backdrop-8k.webp",
 };
 
 /** The 3D home's world. */
