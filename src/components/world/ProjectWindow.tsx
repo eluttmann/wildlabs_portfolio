@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import posthog from "posthog-js";
 import { projectCover, projectLink, type Project } from "@/content/projects";
 import { Description, ExhibitLink } from "@/components/gallery/GalleryExhibit";
 
@@ -37,6 +38,18 @@ export function ProjectWindow({ project, onClose }: { project: Project; onClose:
       window.removeEventListener("keydown", key);
     };
   }, [close]);
+
+  // Analytics: the window has no URL of its own, so record which project opened and how long it stayed open.
+  // Skipped when PostHog isn't loaded (no key, e.g. previews and fresh clones).
+  useEffect(() => {
+    const opened = performance.now();
+    const props = { project: project.slug, title };
+    if (posthog.__loaded) posthog.capture("project_opened", props);
+    return () => {
+      const seconds = Math.round((performance.now() - opened) / 100) / 10;
+      if (posthog.__loaded) posthog.capture("project_closed", { ...props, seconds });
+    };
+  }, [project.slug, title]);
 
   return (
     <div
