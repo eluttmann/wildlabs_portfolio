@@ -320,10 +320,11 @@ export const projects: Project[] = [
     thesis: { spatialToAI: 0.9, creationToKnowledge: 0.1 },
     location: { lat: 37.78, lon: -122.39, label: "San Francisco", confirmed: true },
     keywords: ["ai", "agent", "developer", "tool", "visual", "graph", "langchain", "langsmith", "enterprise"],
-    // LangChain's lockup (from langchain.com's header SVG) in its navy, #030710, on its brand light blue, #7FC8FF.
+    // LangChain's white lockup (from langchain.com's header SVG) on black, beside a vector redraw of the Studio
+    // agent graph (start, call_model, tools, end) from the case study's studio still.
     cover: {
       src: "/projects/langchain/cover.webp",
-      alt: "The LangChain logo on LangChain's light blue",
+      alt: "The LangChain logo in white on black, beside an agent graph: start, call_model, tools and end",
     },
     exhibit: {
       title: "LangChain",
