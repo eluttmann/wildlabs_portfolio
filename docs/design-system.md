@@ -104,6 +104,8 @@ granite and grass.
 
 ## Adding a project page
 
+What a page says, and in what order, is in [`case-study-template.md`](./case-study-template.md). This section covers how it is built.
+
 1. Write `src/content/case-studies/<project>.ts` as a `CaseStudy` (types in `src/content/case-study.ts`).
 2. Attach it to the project in `src/content/projects.ts` as `caseStudy`.
 3. Add `src/app/(2d)/<path>/page.tsx` (copy an existing one). The gallery exhibit links there automatically.

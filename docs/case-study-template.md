@@ -1,0 +1,183 @@
+# Case study template
+
+How to write a project page (a case study) for the Wild Labs portfolio: which sections, in what order, what each must
+answer, and the rules every page follows. It covers the **story**. How a page is **built** (content file, route, media
+sizes, type scale) is in [`design-system.md`](./design-system.md#adding-a-project-page); the content shape is
+`src/content/case-study.ts`.
+
+Use it when writing a new case study, or revising one, in this repo or from any other (see "Using this from Claude
+Code" at the end).
+
+## Who reads it, and how
+
+1. **The skim (30 seconds).** A hiring manager, founder or investor reads the title, tagline, facts, headings, bold
+   sentences, captions and impact figures, and nothing else. **Those alone must tell the whole story.**
+2. **The read (3 to 5 minutes).** Someone deciding whether to talk to Eric reads the paragraphs, to learn how he thinks:
+   what was hard, what he decided, and why.
+
+Write for the skim first. Then make every paragraph earn the read.
+
+## The structure
+
+Sections in this order. **Required** ones appear on every page. **Optional** ones appear when the project has the
+material. Headings are plain and literal ("The problem", not "Setting the stage"); a section may use a more specific
+heading when it says more (World Lens's chapter is "Down to the building").
+
+| # | Section | Required | Block (`case-study.ts`) | Answers |
+|---|---|---|---|---|
+| 1 | Opening | Yes | `tagline`, `hero`, `facts` | What is this, and what was my part? |
+| 2 | The problem | Yes | `text` | Who was stuck, on what, and what did it cost them? |
+| 3 | The solution | Yes | `text` + `figure` | What did we make, in one breath, and what does it look like? |
+| 4 | My role | Yes | `points` or `list` | What did I own, decide and ship? |
+| 5 | The design challenge | Yes | `points` | What was hard, and how did I resolve it? |
+| 6 | The work | Yes | `figure` / `figures` | What does the product look like in use? |
+| 7 | Chapter | Optional | `chapter` + blocks | What happened at a different scale, or in a second act? |
+| 8 | Proof | Optional | `quotes` | What did users or customers say, in their words? |
+| 9 | Impact | Yes | `impact` | What changed, in numbers I'm cleared to publish? |
+| 10 | Takeaways | Yes | `points` or `text` | What did I learn, and what would I do next? |
+
+"Next project" closes the page automatically.
+
+### 1. Opening
+
+- **Title:** the project's name, as on its card.
+- **Tagline:** the outcome for the user, in one sentence of under about 12 words. Say what someone can now do, not
+  what the product is. Yes: "Simulate a disaster before it happens, then see what it costs." No: "An AI-powered
+  geospatial risk platform."
+- **Hero:** the place, or the product in motion, before any words. A place (a home, a city) crops to fill the width;
+  an interface (a screen recording) uses `fit: "fit"` and is never cropped. See `design-system.md`, rule 5.
+- **Facts:** four short label and value pairs, always starting with **Role**, then **Craft** (the disciplines, e.g.
+  "Product, design & engineering"), then **Years** (or **Year**), then the one fact that frames the work best
+  (**Scale**, **Client**, **Team**, **Risks**).
+
+### 2. The problem
+
+- One or two short paragraphs. Name who was stuck, on what, and the stakes in money, time or risk.
+- **One bold sentence** carries the problem on its own for the skim reader.
+- Context that adds credibility (design partners, customers, where it ran) can follow as one plain line.
+- Example: World Lens, "Real estate, supply chain and construction teams react to complex risks after they happen,
+  **leaving millions of dollars of assets exposed.**"
+
+### 3. The solution
+
+- One paragraph: what the product does, in plain words, from the user's side.
+- Follow it with the product in action: a figure (ideally a short loop) that shows the core idea working.
+- No feature lists here; the work section shows features.
+
+### 4. My role
+
+- What Eric personally owned, decided and shipped, in 3 to 5 titled points, each led by a verb ("Designed …",
+  "Built …", "Set …"). This is the section a reader is looking for; never leave it implied by the facts row.
+- Name the team around the work honestly ("with a team of 3 engineers").
+- Earlier pages call this "Role: Founding Product Designer" or "What I shipped"; new pages use **"My role"**.
+
+### 5. The design challenge
+
+- 2 to 4 titled points. Each one names a **tension** (two things that pull against each other), then the
+  **decision** and why.
+- A good title says the tension: "A building standard, made for a homeowner". A weak title names a topic: "Usability".
+- Rules of style are not design challenges. "Say money in words, not signs" belongs inside a point about trust, not on
+  its own.
+
+### 6. The work
+
+- Figures that show the product in use, in story order. Pair related views with `figures`.
+- **Every caption says what to notice**, in one sentence, so the captions alone retell the page. Yes: "Every
+  feature an insurer asks about, found on the home and explained in a line." No: "The dashboard."
+- A short heading may introduce a group of figures ("Down to the building", "Proving it in Hawaii").
+
+### 7. Chapter (optional)
+
+- A second act: a shift in scale (city to building, one home to a neighborhood), a second product, or a later version.
+- Opens with `chapter` (a hairline and a large title), then one paragraph saying **why this act matters to the
+  problem**, then its figures. Tie it back to the problem in the first sentence.
+
+### 8. Proof (optional)
+
+- Short quotes from real users or customers, attributed by role and place ("Facilities director, a university campus"), never invented or
+  paraphrased into quotation marks.
+
+### 9. Impact
+
+- Two or three figures, each large, with what it means in words beneath: "80,000" / "monthly active users".
+- **Only figures Eric has cleared to publish.** Record who cleared them and when in the file's header comment.
+- Never a `+`, `−` or `≈` on a figure. Say direction and approximation in the label ("about 200 homes", "a third
+  faster").
+
+### 10. Takeaways
+
+- 2 or 3 lessons, each one sentence of what was learned and one of how it changed the next decision. Honest beats
+  heroic: what didn't work, and what Eric would do next, is the most credible part of the page.
+
+## Writing rules
+
+- **Facts come only from sources.** Every claim traces to Eric, a deck, a resume or the product itself. List the
+  sources in the case-study file's header comment (see `world-lens.ts`). Never invent figures, users, partners or
+  results; the site's chat answers from this content and must not repeat an invention. A missing fact becomes a
+  question to Eric, not a guess.
+- **Plain words.** Short sentences, active voice, no jargon a homeowner or hiring manager would stop on.
+- **Expand an acronym on first use**: "Insurance Institute for Business & Home Safety (IBHS)". Domain acronyms are not
+  exempt.
+- **US spelling**, as across the site: "color", "neighborhood", "organizing".
+- **Numbers in words around them**: no `+`, `−` or `≈` on figures, in body copy or impact.
+- **No eyebrows** (small labels above a heading). Lead with the heading.
+- **First person for Eric's part** ("I designed …") and "we" for the team's.
+- **Permissions:** partner names, logos and partner-made media appear only with permission. Show nobody's private
+  address, permit set or personal data. Blur or omit baked-in third-party credits Eric hasn't cleared.
+
+## Length
+
+- About 600 to 1,000 words of body copy, and 6 to 10 figures. A reader should reach Impact in under five minutes.
+- If a section runs past three paragraphs, it wants a figure or a cut.
+
+## Before opening a PR
+
+- [ ] The skim test: read only the tagline, facts, headings, bold sentences, captions and impact. Does it tell the story?
+- [ ] All required sections are present, in order.
+- [ ] "My role" says what Eric decided and shipped, with verbs.
+- [ ] Each design challenge names a tension and a decision.
+- [ ] Every caption says what to notice.
+- [ ] Every fact and figure has a source in the header comment; impact figures are cleared.
+- [ ] Acronyms expanded, US spelling, no `+`/`−`/`≈`, no eyebrows.
+- [ ] No partner branding, private addresses or personal data without permission.
+- [ ] Media follows `design-system.md` (WebP/MP4 sizes; places crop, interfaces fit).
+- [ ] `pnpm check` passes, and the page reads well at 1440×900 and on a phone.
+
+## File skeleton
+
+```ts
+import type { CaseStudy } from "@/content/case-study";
+
+/** Sources: <who/what, and when>. Impact figures cleared by Eric on <date>. Media: <whose, any permissions>. */
+export const project: CaseStudy = {
+  path: "project",
+  tagline: "<What a user can now do, in one sentence.>",
+  role: "<Role>",
+  hero: { media: { /* place or product in motion */ } /* , fit: "fit" for an interface */ },
+  facts: [
+    { label: "Role", value: "<Role>" },
+    { label: "Craft", value: "<Disciplines>" },
+    { label: "Years", value: "<YYYY to YYYY>" },
+    { label: "<Scale | Client | Team | …>", value: "<…>" },
+  ],
+  blocks: [
+    { kind: "text", heading: "The problem", paragraphs: [/* who, what, stakes; one bold sentence */] },
+    { kind: "text", heading: "The solution", paragraphs: [/* one paragraph */] },
+    { kind: "figure", figure: { media: { /* product in action */ }, caption: "<What to notice>" } },
+    { kind: "points", heading: "My role", points: [/* 3 to 5, verb first */] },
+    { kind: "points", heading: "The design challenge", points: [/* 2 to 4 tensions and decisions */] },
+    // The work: figure / figures, captions that say what to notice
+    // Optional: { kind: "chapter", title: "<Second act>" }, then its blocks
+    // Optional: { kind: "quotes", heading: "What customers said", quotes: [...] }
+    { kind: "impact", heading: "Impact", items: [/* cleared figures, meaning in words */] },
+    { kind: "points", heading: "Takeaways", points: [/* 2 to 3 lessons */] },
+  ],
+};
+```
+
+## Using this from Claude Code
+
+- **In this repo**, `CLAUDE.md` points here, so every session knows the template exists.
+- **From any repo on this machine**, the user-level skill `case-study` (`~/.claude/skills/case-study/SKILL.md`) loads
+  this file by its absolute path, `/Users/eric/build/wildlabs_portfolio/docs/case-study-template.md`. This file is
+  the one source; the skill only points to it, so there's nothing to keep in step.

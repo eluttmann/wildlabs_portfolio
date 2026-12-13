@@ -14,5 +14,6 @@ AI-native 3D portfolio replacing ericluttmann.com and wildeylabs.com. The plan, 
 - **One content source:** `src/content/projects.ts` feeds 2D, 3D and the chat. The chat must never invent facts that aren't in it.
 - **Tokens:** CSS in `src/app/globals.css`, mirrored for three.js in `src/design/tokens.ts`. Change both together; never hardcode hex in components.
 - **Type:** Helvetica Neue stack only. **Colour:** one Kelly colour per region (Buildings red, Applications yellow, Infra blue) on gallery white.
+- **Case studies:** write and revise project pages to `docs/case-study-template.md` (sections, order, writing rules, checklist); build them per `docs/design-system.md`.
 - **Layouts** for the Structure Lab live in `src/lab/layouts.ts` as pure functions (content → positions, sizes, camera, guides).
 - Never render `+`, `−` or `≈` on figures in UI copy; say it in words.
