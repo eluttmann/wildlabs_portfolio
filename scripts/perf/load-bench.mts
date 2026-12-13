@@ -158,6 +158,13 @@ async function similarity(browser: Browser, a: Buffer, b: Buffer): Promise<numbe
   }
 }
 
+/** The view moved during a visit: real input reached the window, so the run doesn't count and is run again. */
+class Disturbed extends Error {
+  constructor() {
+    super("disturbed: the view moved (mouse, trackpad or keyboard input reached the Chrome window)");
+  }
+}
+
 /** One cold visit (fresh browser, empty cache). Returns timings and the arrival shot. */
 async function visit(url: string, shot: string) {
   // A fresh Chrome per visit: a cold start in every sense, and a second heavy WebGL visit in one browser crashed it.
@@ -202,6 +209,8 @@ async function visit(url: string, shot: string) {
     );
     await page.waitForTimeout(500);
     const png = await page.screenshot({ path: shot });
+    const moved = await page.evaluate(() => performance.getEntriesByName("world:moved", "mark").length > 0);
+    if (moved) throw new Disturbed();
     const run: Omit<Run, "similarity"> = {
       photoMs: marks.photo,
       firstSplatMs: marks["first-splat"] as number,
@@ -253,7 +262,7 @@ try {
 
   // The local baseline's first visit becomes the reference screenshot every later run is compared with.
   if (values.baseline && mode === "local") {
-    await visit(url, reference).catch(() => visit(url, reference)); // one retry
+    await visit(url, reference).catch(() => visit(url, reference)); // one retry, also for a disturbed visit
     console.error(`reference screenshot: ${reference}`);
   }
   const ref = await readFile(reference).catch(() => null);
@@ -261,12 +270,19 @@ try {
 
   const runs: Run[] = [];
   let failures = 0;
+  let disturbed = 0;
   for (let i = 0; i < runCount; i++) {
     try {
       const { run, png } = await visit(url, path.join(dir, `run-${i + 1}.png`));
       runs.push({ ...run, similarity: await similarity(browser, ref, png) });
       console.error(`run ${i + 1}: ${JSON.stringify(runs.at(-1))}`);
     } catch (e) {
+      if (e instanceof Disturbed && disturbed < 3) {
+        disturbed++;
+        console.error(`run ${i + 1} ${e.message}; running it again`);
+        i--;
+        continue;
+      }
       failures++;
       console.error(`run ${i + 1} failed: ${(e as Error).message.split("\n")[0]}`);
       if (failures > 1) throw new Error("two runs failed; not scoring this candidate");

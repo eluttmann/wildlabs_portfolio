@@ -6,8 +6,10 @@
  * - `first-splat`: the first splats have been drawn.
  * - `ready`: the world is shown and the cards can appear.
  * - `full`: the final splat resolution is on screen (the same moment as `ready` when there's no upgrade).
+ * - `moved`: the view first left the arrival viewpoint. A benchmark run with this mark was disturbed (a mouse or
+ *   keyboard reached the window) and is run again.
  */
-export type LoadMark = "photo" | "first-splat" | "ready" | "full";
+export type LoadMark = "photo" | "first-splat" | "ready" | "full" | "moved";
 
 export function markLoad(name: LoadMark) {
   if (typeof performance === "undefined") return;
