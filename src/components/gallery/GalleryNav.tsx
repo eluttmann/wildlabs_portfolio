@@ -12,6 +12,10 @@ const ABOUT_URL = "/about";
  * `compact` is the slim bar for reading pages, so the story starts on the first screen. `linkHome={false}` is for
  * the 3D home, which is already home: there the painting flies the camera back to the starting viewpoint instead.
  * `className` lets 3D float the bar over the world.
+ *
+ * The full bar keeps its height (15svh on phones, 12svh from tablet up, which the home hero fills the rest of the
+ * screen against), but its row sits at the top with a 24px inset, the same as its side edges, so the painting sits in
+ * a true corner at every size (Eric, Dec 13, 2026). The toggle and ABOUT stay centred on the painting.
  */
 export function GalleryNav({
   compact = false,
@@ -40,7 +44,7 @@ export function GalleryNav({
 
   return (
     <header
-      className={`grid grid-cols-[1fr_auto_1fr] items-center px-6 ${compact ? "py-4" : "h-[15svh] tablet:h-[12svh]"} ${className}`}
+      className={`grid grid-cols-[1fr_auto_1fr] items-center px-6 ${compact ? "py-4" : "h-[15svh] content-start pt-6 tablet:h-[12svh]"} ${className}`}
     >
       {linkHome ? (
         <Link href="/" aria-label="Wild Labs, home" className="justify-self-start">

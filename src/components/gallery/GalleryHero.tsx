@@ -9,10 +9,10 @@ import { HEADLINE_LINES } from "@/content/site";
  * is centred while the lines inside stay flush left, and the name is centred just above the fold (Eric, Dec 13, 2026).
  * The type scales with the screen so UNDERSTANDING takes about 80% of its width, leaving even margins either side.
  *
- * From tablet up it's the three centred lines, and the hero runs to the fold (below the 12svh nav), with the signature
- * row mirroring the nav: the same 24px side edges, and inset from the bottom as far as the logo sits from the top
- * (half of what's left of the 12svh bar around the 92px logo), never under 16px (Eric, Dec 13, 2026). While the
- * floating ask bar is on, the hero stops 80px short of the fold so the bar never covers the signature.
+ * From tablet up it's the three centred lines, and the hero runs to the fold (below the 12svh nav). The signature row
+ * mirrors the nav: 24px from the sides and 24px from the bottom, as the painting is 24px from the top and sides, so the
+ * first screen sits in one even 24px frame (Eric, Dec 13, 2026). While the floating ask bar is on, the hero stops 80px
+ * short of the fold so the bar never covers the signature.
  */
 const TABLET_HEIGHT = ASK_ENABLED ? "tablet:h-[calc(88svh-80px)]" : "tablet:h-[88svh]";
 
@@ -30,7 +30,7 @@ export function GalleryHero() {
           );
         })}
       </h1>
-      <div className="absolute inset-x-6 bottom-6 grid grid-cols-3 items-center text-[25px] leading-none font-bold tablet:bottom-[max(16px,calc((12svh_-_92px)/2))]">
+      <div className="absolute inset-x-6 bottom-6 grid grid-cols-3 items-center text-[25px] leading-none font-bold">
         <span lang="ja" className="hidden wide:block">
           ワイルド
         </span>
