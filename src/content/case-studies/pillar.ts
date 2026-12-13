@@ -1,9 +1,16 @@
 import type { CaseStudy } from "@/content/case-study";
 
 /**
- * Facts from Eric (Dec 13, 2026): Founding Product Builder 2025 to 2026, fire and wind, and the impact figures are
- * cleared to publish. Media is Pillar's own (webapp-pillar `public/`): the Mariposa sample home, the homeowner
- * feature render and the self-rendered Palisades scenario video. No partner logos or partner-made renders.
+ * Sources: Eric (Dec 13, 2026): Founding Product Builder 2025 to 2026, fire and wind, impact figures cleared to
+ * publish. Pillar's repo (webapp-pillar, main): shipped surfaces (plan review, photo self-inspection, broker links,
+ * FORTIFIED cost estimator, community onboarding, Palisades story), commit history (Eric wrote most of it, Oct 2025 to
+ * Dec 2026) and product docs for the decisions behind the design challenges and takeaways ("never direct-to-consumer";
+ * "a new peril or use case changes configuration, not screens"; "Our estimate is indicative, not firm").
+ * Media: Pillar's own (Mariposa sample home, feature render, self-rendered Palisades scenario video). Partner names
+ * other than the public IBHS standards are left out until cleared.
+ *
+ * To confirm with Eric: "My role" wording (and the team line), and the three takeaways, which read his documented
+ * decisions as lessons.
  */
 export const pillar: CaseStudy = {
   path: "pillar",
@@ -30,10 +37,10 @@ export const pillar: CaseStudy = {
       heading: "The problem",
       paragraphs: [
         [
-          "In places most exposed to disaster, like the wildfire country of California and the hurricane coast around Miami, insurers are pulling back. ",
+          "In the places most exposed to disaster, like the wildfire country of California and the hurricane coast around Miami, insurers are pulling back. ",
           { text: "Homeowners can't get insurance, even when their home is built to survive.", strong: true },
-          " An insurer has no simple way to see that a roof, a vent or a strip of gravel along the walls is the thing that keeps a fire out.",
         ],
+        "An insurer has no simple way to see that a roof, a vent or a strip of gravel along the walls is the thing that keeps a fire or a storm out, and a homeowner has no simple way to show it.",
       ],
     },
     {
@@ -53,8 +60,7 @@ export const pillar: CaseStudy = {
       kind: "text",
       heading: "The solution",
       paragraphs: [
-        "Pillar lets a homeowner show an insurer that their home is built disaster-safe, using the photos on their phone and the architectural drawings they already have.",
-        "Spatial AI reads both against the standards insurers trust, like the Insurance Institute for Business & Home Safety (IBHS) Wildfire Prepared Home for fire and FORTIFIED for wind, then finds each feature that matters on the home and says what is left to do.",
+        "Pillar turns the photos on a homeowner's phone and the architectural drawings they already have into proof an insurer can read. AI checks the home against the standards insurers trust, the Insurance Institute for Business & Home Safety (IBHS) Wildfire Prepared Home for fire and FORTIFIED for wind, then says what already meets the standard, what's left to do, what it costs, and how to pay for it.",
       ],
     },
     {
@@ -69,6 +75,66 @@ export const pillar: CaseStudy = {
         },
         caption: "Every feature an insurer asks about, found on the home and explained in a line.",
       },
+    },
+    {
+      kind: "points",
+      heading: "My role",
+      points: [
+        {
+          title: "Built the product, end to end",
+          items: [
+            "As the founding product builder I led product, design and engineering, and wrote most of the code, from the first commit to the last release.",
+          ],
+        },
+        {
+          title: "Designed the AI plan review",
+          items: [
+            "It reads a home's drawings against the IBHS standard, requirement by requirement, and returns a punch list: what already meets the standard, and the recommended steps, as a report a homeowner can download.",
+          ],
+        },
+        {
+          title: "Designed the photo inspection",
+          items: [
+            "A homeowner photographs their home; the review turns the photos into findings, a scope of work and a cost range that leads straight into financing.",
+          ],
+        },
+        {
+          title: "Built the way in, through brokers",
+          items: [
+            "An insurance agent adds one home, or a whole book of them, and each homeowner gets their own link that opens on what they could save on insurance.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "points",
+      heading: "The design challenge",
+      points: [
+        {
+          title: "A building standard, made for a homeowner",
+          items: [
+            "The standards are written for inspectors, with dozens of requirements. I turned them into a short walk around the house that anyone can finish on a phone, and a list that starts with what's already done.",
+          ],
+        },
+        {
+          title: "One proof, many readers",
+          items: [
+            "A homeowner, an agent and an insurer each need something different from the same review. Pillar checks every result before an agent sees it, and the agent and the homeowner each get their own journey instead of sharing one set of screens.",
+          ],
+        },
+        {
+          title: "Persuasive, but honest about money",
+          items: [
+            "Savings get a homeowner to act; a promise they can't keep loses them. Every estimate says it's a range, not a quote, money is said in words and color rather than signs, and no grant is counted unless it's guaranteed.",
+          ],
+        },
+        {
+          title: "Fire today, wind tomorrow",
+          items: [
+            "Built for wildfire first, the product had to stretch to hurricanes without starting over. A new risk changes the configuration, not the screens.",
+          ],
+        },
+      ],
     },
     {
       kind: "figures",
@@ -95,33 +161,11 @@ export const pillar: CaseStudy = {
         },
       ],
     },
-    {
-      kind: "points",
-      heading: "The design challenge",
-      points: [
-        {
-          title: "A building standard, made for a homeowner",
-          items: [
-            "The standards run to dozens of requirements written for inspectors. The work was to turn them into a short walk around the house that anyone can finish on a phone.",
-          ],
-        },
-        {
-          title: "One home, many readers",
-          items: [
-            "The same findings have to read clearly to a homeowner, a broker and an insurer, each looking for something different.",
-          ],
-        },
-        {
-          title: "Plain words about money",
-          items: ["Say what a homeowner saves or pays in words and colour, never with a sign to decode."],
-        },
-      ],
-    },
     { kind: "chapter", title: "Pacific Palisades" },
     {
       kind: "text",
       paragraphs: [
-        "One home is only as safe as the street around it. After the Palisades fire, Pillar turned a fire simulation of the whole neighbourhood, 8,402 homes, into a plan a community can act on: which work, on which homes, stops the fire.",
+        "A home is only as insurable as the street around it: a fire that reaches the neighbors reaches it too. After the Palisades fire, Pillar turned a simulation of the whole neighborhood, 8,402 homes, into a plan neighbors can act on together: which work, on which homes, stops the fire.",
       ],
     },
     {
@@ -145,6 +189,30 @@ export const pillar: CaseStudy = {
       items: [
         { figure: "$20M", label: "of homes processed" },
         { figure: "200,000", label: "square feet of homes processed" },
+      ],
+    },
+    {
+      kind: "points",
+      heading: "Takeaways",
+      points: [
+        {
+          title: "Meet homeowners through people they already trust",
+          items: [
+            "Homeowners rarely came to us on their own, so we stopped asking them to. The product was rebuilt to reach them through their insurer, their agent or their contractor.",
+          ],
+        },
+        {
+          title: "Build for the next risk from the start",
+          items: [
+            "Moving from wildfire to wind showed which parts were really about fire. Keeping the risk in configuration, not in the screens, is what let one product serve both.",
+          ],
+        },
+        {
+          title: "Trust is the product",
+          items: [
+            "In insurance and financing, an honest range beats a confident number. Every estimate now says what it doesn't know.",
+          ],
+        },
       ],
     },
   ],
