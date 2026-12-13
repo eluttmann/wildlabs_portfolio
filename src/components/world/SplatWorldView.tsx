@@ -6,6 +6,7 @@ import { projectBySlug } from "@/content/projects";
 import type { WorldStatus } from "./SplatWorldScene";
 import { ProjectWindow } from "./ProjectWindow";
 import { RESET_VIEW_EVENT } from "./ResetViewButton";
+import { WorldCredit } from "./WorldCredit";
 import type { SplatWorld } from "./worlds";
 
 const SplatWorldScene = dynamic(() => import("./SplatWorldScene"), { ssr: false });
@@ -84,9 +85,11 @@ export function SplatWorldView({
           {message}
         </div>
       )}
-      <div className="pointer-events-none absolute bottom-4 left-4 text-[11px] uppercase tracking-[0.16em] text-paper text-shadow-sm">
+      {/* On phones the place sits a line above the world-model credit, so the two corners never collide. */}
+      <div className="pointer-events-none absolute bottom-9 left-4 text-[11px] uppercase tracking-[0.16em] text-paper text-shadow-sm tablet:bottom-4">
         {world.label}
       </div>
+      {world.renderedBy && <WorldCredit provider={world.renderedBy} />}
       {/* The cards are drawn in WebGL; screen-reader and keyboard visitors open the same projects from this list. */}
       <nav aria-label="Projects" className="sr-only">
         <ul>

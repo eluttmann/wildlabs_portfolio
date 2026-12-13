@@ -1,4 +1,5 @@
 import type { Vec3 } from "@/lab/layouts";
+import type { WorldModelProviderId } from "./worldModels";
 
 /** Splat resolutions World Labs returns for every Marble world. */
 export type SplatRes = "100k" | "150k" | "500k" | "full_res";
@@ -35,6 +36,8 @@ export interface SplatWorld {
    * upload with scripts/render/blob-put.mts) or a file name in the world's local asset folder (development only).
    */
   backdrop?: string;
+  /** Whose world model rendered it, credited in the corner of the 3D home (worldModels.ts). */
+  renderedBy?: WorldModelProviderId;
 }
 
 /**
@@ -99,6 +102,7 @@ export const yosemitePhotoPlusV2: SplatWorld = {
   heading: MEADOW_HEADING,
   pitch: 2,
   cards: meadowCards,
+  renderedBy: "world-labs",
   backdrop:
     "https://zxnwq2jadfb7nyua.public.blob.vercel-storage.com/worlds/yosemite-meadow/backdrop-8k-e30vKpdVnFiwSuDBnevAUiNrUX4zwY.jpg",
 };
