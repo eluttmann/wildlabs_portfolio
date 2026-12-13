@@ -15,7 +15,7 @@ const ABOUT_URL = "/about";
  *
  * The full bar keeps its height (15svh on phones, 12svh from tablet up, which the home hero fills the rest of the
  * screen against), but its row sits at the top with a 24px inset, the same as its side edges, so the painting sits in
- * a true corner at every size (Eric, Dec 13, 2026). The toggle and ABOUT stay centred on the painting.
+ * a true corner at every size. The toggle and ABOUT hang from the same top line as the painting (Eric, Dec 13, 2026).
  */
 export function GalleryNav({
   compact = false,
@@ -44,7 +44,7 @@ export function GalleryNav({
 
   return (
     <header
-      className={`grid grid-cols-[1fr_auto_1fr] items-center px-6 ${compact ? "py-4" : "h-[15svh] content-start pt-6 tablet:h-[12svh]"} ${className}`}
+      className={`grid grid-cols-[1fr_auto_1fr] px-6 ${compact ? "items-center py-4" : "h-[15svh] content-start items-start pt-6 tablet:h-[12svh]"} ${className}`}
     >
       {linkHome ? (
         <Link href="/" aria-label="Wild Labs, home" className="justify-self-start">
@@ -56,7 +56,7 @@ export function GalleryNav({
       <div>{children}</div>
       <Link
         href={ABOUT_URL}
-        className={`justify-self-end font-bold hover:underline ${compact ? "text-caption tracking-[0.02em]" : "text-[20px] leading-[1.6]"}`}
+        className={`justify-self-end font-bold hover:underline ${compact ? "text-caption tracking-[0.02em]" : "text-[20px] leading-none"}`}
       >
         ABOUT
       </Link>
