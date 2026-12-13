@@ -36,6 +36,8 @@ export interface SplatWorld {
    * upload with scripts/render/blob-put.mts) or a file name in the world's local asset folder (development only).
    */
   backdrop?: string;
+  /** The backdrop's file name in the world's local asset folder, for local loading benchmarks (`?assets=local`). */
+  localBackdrop?: string;
   /** Whose world model rendered it, credited in the corner of the 3D home (worldModels.ts). */
   renderedBy?: WorldModelProviderId;
 }
@@ -105,6 +107,7 @@ export const yosemitePhotoPlusV2: SplatWorld = {
   renderedBy: "world-labs",
   backdrop:
     "https://zxnwq2jadfb7nyua.public.blob.vercel-storage.com/worlds/yosemite-meadow/backdrop-8k-e30vKpdVnFiwSuDBnevAUiNrUX4zwY.jpg",
+  localBackdrop: "backdrop-8k.jpg",
 };
 
 /** The 3D home's world. */

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { projectBySlug } from "@/content/projects";
 import type { WorldStatus } from "./SplatWorldScene";
+import { markLoad } from "./loadMarks";
 import { ProjectWindow } from "./ProjectWindow";
 import { RESET_VIEW_EVENT } from "./ResetViewButton";
 import { WorldCredit } from "./WorldCredit";
@@ -34,7 +35,10 @@ export function SplatWorldView({
 }) {
   const [status, setStatus] = useState<WorldStatus>("loading");
   const [moved, setMoved] = useState(false);
-  const markMoved = useCallback(() => setMoved(true), []);
+  const markMoved = useCallback(() => {
+    setMoved(true);
+    markLoad("moved");
+  }, []);
   const [selected, setSelected] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const message = STATUS_COPY[status];

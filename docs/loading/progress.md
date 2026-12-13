@@ -1,0 +1,31 @@
+# Progress
+
+Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines).
+
+## Dec 13, 2026 · What the baseline means (read before proposing a candidate)
+- All bandwidth, one file after another: each milestone gap equals one file's Fast 4G download (500K 7.8 s, backdrop
+  9.8 s, full resolution 67.8 s). Win with fewer bytes and priority, not parallelism alone: on a fixed pipe, parallel
+  downloads move the photo earlier but the first splat later, which the main-score guardrail may revert.
+- About 2.8 s passes before any splat matters, mostly 1.46 MB of JavaScript before the first frame. A 3 s first 3D
+  frame needs less JavaScript up front too, or a small first `.rad` chunk; 100K splats alone would land around 4 s.
+- A photo under 1 s must come from the server-rendered HTML (5 KB), not from three.js, which waits for the JavaScript.
+- The cards wait for the backdrop (`ready` = `photo`), so they appear at 21 s while the splats are up at 10.6 s.
+
+## Dec 13, 2026 · Stage 0 baseline
+- Local (throttled Fast 4G, 5 runs): first 3D frame 10.64 s, photo 21.35 s, full world 97.9 s, 79 fps, arrival
+  similarity 0.992. Very steady: the main score's runs span 53 ms, so the noise margin sits at its 200 ms floor.
+- Network (this build on the Mac, world files from the World Labs CDN and Blob, 3 runs): first 3D frame 2.05 s, photo
+  4.09 s, full world 8.05 s. On today's connection the full world already meets its 10 s target; Fast 4G is the bar.
+- Watch: frame rate swings 44 to 93 fps between identical runs (a 120 Hz display, cards' videos), so its noise margin
+  is wide (28 fps). Network similarity (0.93) sits below the local reference because the real CDN files differ by a
+  frame or two of card video; it's logged, not used to decide.
+- Next: Eric merges Stage 0. Then the search, candidate 1: parallel downloads.
+
+## Dec 13, 2026 · Stage 0 build
+- Done: timing marks, `?assets=local`, the Fast 4G proxy, the benchmark, the rules (16 tests), this program.
+- Broke and fixed: Chrome crashed on a second heavy visit in one browser (fresh Chrome per visit); the display slept
+  mid-run and Chrome stopped drawing (caffeinate while running); input over the window turned the camera in one run
+  (a `world:moved` mark; such runs are discarded and repeated). Vercel previews sit behind Vercel login, so network
+  runs serve this build locally and fetch the world over the real internet.
+- Tools: Rust 1.100.1 (Homebrew rustup, `/opt/homebrew/opt/rustup/bin`), Spark v2.3.1's `build-lod` built in
+  `~/build/wildlabs-assets/tools/spark-2.3.1/rust/target/release/`. 500K splats to chunked `.rad` in 4.6 s.
