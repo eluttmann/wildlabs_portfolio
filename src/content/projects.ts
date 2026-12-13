@@ -31,6 +31,8 @@ export interface ProjectLocation {
 export interface Project {
   slug: string;
   title: string;
+  /** A shorter title for the project's glass card in the 3D world; defaults to `title`. */
+  cardTitle?: string;
   org: string;
   role: string;
   summary: string;
@@ -303,7 +305,8 @@ export const projects: Project[] = [
   },
   {
     slug: "langgraph-studio",
-    title: "LangGraph Studio",
+    title: "LangChain LangSmith Studio",
+    cardTitle: "LangChain LangSmith",
     org: "LangChain",
     role: "Product Design",
     summary: "A visual agent development tool used by Apple, Visa, Uber, Replit and LinkedIn.",
@@ -316,7 +319,12 @@ export const projects: Project[] = [
     roles: ["design"],
     thesis: { spatialToAI: 0.9, creationToKnowledge: 0.1 },
     location: { lat: 37.78, lon: -122.39, label: "San Francisco", confirmed: true },
-    keywords: ["ai", "agent", "developer", "tool", "visual", "graph", "langchain", "enterprise"],
+    keywords: ["ai", "agent", "developer", "tool", "visual", "graph", "langchain", "langsmith", "enterprise"],
+    // LangChain's lockup (from langchain.com's header SVG) in its navy, #030710, on its brand light blue, #7FC8FF.
+    cover: {
+      src: "/projects/langchain/cover.webp",
+      alt: "The LangChain logo on LangChain's light blue",
+    },
     exhibit: {
       title: "LangChain",
       description: "LangGraph Studio is a visual agent development tool used by Apple, Visa, Uber, Replit, LinkedIn.",
