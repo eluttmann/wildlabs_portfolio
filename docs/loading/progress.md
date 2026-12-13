@@ -3,6 +3,12 @@
 Newest first. Each entry: what's done, what broke, what's next (2 to 4 lines). Evidence and reasoning live in the PRs,
 not here: Stage 0 (benchmark, baselines, what they mean) is PR #37 (`gh pr view 37`).
 
+## Dec 13, 2026 · Candidate 1 kept: lighter backdrop
+- WebP q85 backdrop (4.25 MB, was 9.9 MB JPEG), `6622b2d`. Local: photo 22.15 to 15.52 s, full 101.7 to 92.8 s, first
+  3D frame held (10.67 s), similarity 0.998. Network confirmed: photo 3.43 s, full 7.86 s. Shipped ahead of the loop as
+  PR #39. Re-baseline before it: 11.00 s / 22.15 s / 101.7 s (one run timed out, one disturbed and repeated).
+- Next: candidate 2, photo first from the HTML.
+
 ## Dec 13, 2026 · Accidental A/A test: noise floors raised
 - The `scores.jsonl` line labelled "lighter-backdrop" at sha `105eeee` is the baseline code, not candidate 1: the
   re-apply step failed (`git revert -q` isn't an option). Same build, 20 minutes later: first 3D frame 0.32 s slower,
