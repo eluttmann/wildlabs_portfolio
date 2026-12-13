@@ -2,8 +2,8 @@ import { HEADLINE_LINES } from "@/content/site";
 
 /**
  * First screen of the gallery: the thesis in the middle, the signature line along the bottom edge.
- * On phones it fills the screen below the nav (15svh), the headline flush left and sized so the longest word
- * fits, the name centred just above the fold, so the intro waits below it (Eric, Dec 13, 2026). From tablet up it's centred and stops 80px short of the fold so the floating ask bar
+ * On phones it fills the screen below the nav (15svh), set flush left and sized so the longest word fits: the
+ * intro waits below the fold and the name sits just above it (Eric, Dec 13, 2026). From tablet up it's centred and stops 80px short of the fold so the floating ask bar
  * never covers the signature.
  */
 export function GalleryHero() {
@@ -20,7 +20,7 @@ export function GalleryHero() {
         <span lang="ja" className="hidden wide:block">
           ワイルド
         </span>
-        <p className="col-span-3 text-center text-[24px] tracking-[0.02em] whitespace-nowrap tablet:col-span-1 tablet:col-start-2 tablet:text-[31.25px]">
+        <p className="col-span-3 text-left text-[24px] tracking-[0.02em] whitespace-nowrap tablet:col-span-1 tablet:col-start-2 tablet:text-center tablet:text-[31.25px]">
           ERIC LUTTMANN
         </p>
         <span className="hidden justify-self-end wide:block">© 2026</span>
