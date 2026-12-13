@@ -19,7 +19,9 @@ const TABLET_HEIGHT = ASK_ENABLED ? "tablet:h-[calc(88svh-80px)]" : "tablet:h-[8
 export function GalleryHero() {
   return (
     <section className={`relative flex h-[85svh] items-center justify-center px-6 ${TABLET_HEIGHT}`}>
-      <h1 className="w-fit max-w-full text-left text-[min(40px,8.8vw)] leading-[1.2] font-bold tracking-[0.02em] uppercase tablet:w-[640px] tablet:text-center tablet:text-[40px]">
+      {/* Raised by a tenth of the screen from the hero's centre, so it sits at the optical middle of the page rather
+          than below it (Eric, Dec 13, 2026). */}
+      <h1 className="w-fit max-w-full -translate-y-[10svh] text-left text-[min(40px,8.8vw)] leading-[1.2] font-bold tracking-[0.02em] uppercase tablet:w-[640px] tablet:text-center tablet:text-[40px]">
         {HEADLINE_LINES.map((line) => {
           const [first, ...rest] = line.split(" ");
           return (
