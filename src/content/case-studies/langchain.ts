@@ -14,7 +14,10 @@ export const langchain: CaseStudy = {
   role: "Product design for LangGraph Studio",
   about: {
     company: "LangChain",
-    text: "LangChain is an agent development platform with 350 million downloads a month, was on the Forbes AI 50 list and is backed by Sequoia and Google's CapitalG.",
+    text: [
+      { text: "LangChain", href: "https://www.langchain.com/" },
+      " is an agent development platform with 350 million downloads a month, was on the Forbes AI 50 list and is backed by Sequoia and Google's CapitalG.",
+    ],
   },
   heroWidth: "media",
   hero: {
