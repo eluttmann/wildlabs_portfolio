@@ -328,7 +328,7 @@ export const projects: Project[] = [
     },
     exhibit: {
       title: "LangChain",
-      description: "LangGraph Studio is a visual agent development tool used by Apple, Visa, Uber, Replit, LinkedIn.",
+      description: "LangSmith Studio is a visual agent development tool used by Apple, Visa, Uber, Replit, LinkedIn.",
       credits: "Product Design",
       href: "https://www.youtube.com/watch?v=Mi1gSlHwZLM&t=1s",
       media: {
