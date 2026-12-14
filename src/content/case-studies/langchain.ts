@@ -32,6 +32,13 @@ export const langchain: CaseStudy = {
   blocks: [
     {
       kind: "text",
+      heading: "About LangChain",
+      paragraphs: [
+        "LangChain is an agent development platform with 350 million downloads a month, was on the Forbes AI 50 list and is backed by Sequoia and Google's CapitalG.",
+      ],
+    },
+    {
+      kind: "text",
       heading: "The problem",
       paragraphs: [
         [
@@ -40,7 +47,6 @@ export const langchain: CaseStudy = {
           ". Enterprise teams at Apple, Visa, Uber, Replit and LinkedIn use it to build complex agents.",
         ],
         "I designed the studio's redesign for its public launch, and ran research with enterprise teams including AT&T, Visa, Bridgewater and GitLab.",
-        "LangChain is an agent development platform with 350 million downloads a month, was on the Forbes AI 50 list and is backed by Sequoia and Google's CapitalG.",
       ],
     },
     {

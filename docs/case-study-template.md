@@ -26,15 +26,16 @@ heading when it says more (World Lens's chapter is "Down to the building").
 | # | Section | Required | Block (`case-study.ts`) | Answers |
 |---|---|---|---|---|
 | 1 | Opening | Yes | `tagline`, `hero`, `facts` | What is this, and what was my part? |
-| 2 | The problem | Yes | `text` | Who was stuck, on what, and what did it cost them? |
-| 3 | The solution | Yes | `text` + `figure` | What did we make, in one breath, and what does it look like? |
-| 4 | My role | Yes | `points` or `list` | What did I own, decide and ship? |
-| 5 | The design challenge | Yes | `points` | What was hard, and how did I resolve it? |
-| 6 | The work | Yes | `figure` / `figures` | What does the product look like in use? |
-| 7 | Chapter | Optional | `chapter` + blocks | What happened at a different scale, or in a second act? |
-| 8 | Proof | Optional | `quotes` | What did users or customers say, in their words? |
-| 9 | Impact | Yes | `impact` | What changed, in numbers I'm cleared to publish? |
-| 10 | Takeaways | Yes | `points` or `text` | What did I learn, and what would I do next? |
+| 2 | About <company> | Optional | `text` | Who was this for, and why does their scale matter? |
+| 3 | The problem | Yes | `text` | Who was stuck, on what, and what did it cost them? |
+| 4 | The solution | Yes | `text` + `figure` | What did we make, in one breath, and what does it look like? |
+| 5 | My role | Yes | `points` or `list` | What did I own, decide and ship? |
+| 6 | The design challenge | Yes | `points` | What was hard, and how did I resolve it? |
+| 7 | The work | Yes | `figure` / `figures` | What does the product look like in use? |
+| 8 | Chapter | Optional | `chapter` + blocks | What happened at a different scale, or in a second act? |
+| 9 | Proof | Optional | `quotes` | What did users or customers say, in their words? |
+| 10 | Impact | Yes | `impact` | What changed, in numbers I'm cleared to publish? |
+| 11 | Takeaways | Yes | `points` or `text` | What did I learn, and what would I do next? |
 
 "Next project" closes the page automatically.
 
@@ -50,28 +51,38 @@ heading when it says more (World Lens's chapter is "Down to the building").
   "Product, design & engineering"), then **Years** (or **Year**), then the one fact that frames the work best
   (**Scale**, **Client**, **Team**, **Risks**).
 
-### 2. The problem
+### 2. About <company> (optional)
+
+- One sentence on the company the work was for: what it is, its scale, and one or two marks of credibility (a
+  ranking, its backers). Heading: "About" and the company's name ("About LangChain").
+- Only when the company is notable to a reader; skip it for Eric's own ventures, where the opening already says it.
+- Cited facts only, each source in the header comment. It frames the problem; it is not the impact of Eric's work.
+- Example: LangChain, "LangChain is an agent development platform with 350 million downloads a month, was on the
+  Forbes AI 50 list and is backed by Sequoia and Google's CapitalG."
+
+### 3. The problem
 
 - One or two short paragraphs. Name who was stuck, on what, and the stakes in money, time or risk.
 - **One bold sentence** carries the problem on its own for the skim reader.
-- Context that adds credibility (design partners, customers, where it ran) can follow as one plain line.
+- Context that adds credibility (design partners, customers, where it ran) can follow as one plain line. The company's
+  own scale goes in "About <company>", above.
 - Example: World Lens, "Real estate, supply chain and construction teams react to complex risks after they happen,
   **leaving millions of dollars of assets exposed.**"
 
-### 3. The solution
+### 4. The solution
 
 - One paragraph: what the product does, in plain words, from the user's side.
 - Follow it with the product in action: a figure (ideally a short loop) that shows the core idea working.
 - No feature lists here; the work section shows features.
 
-### 4. My role
+### 5. My role
 
 - What Eric personally owned, decided and shipped, in 3 to 5 titled points, each led by a verb ("Designed …",
   "Built …", "Set …"). This is the section a reader is looking for; never leave it implied by the facts row.
 - Name the team around the work honestly ("with a team of 3 engineers").
 - Earlier pages call this "Role: Founding Product Designer" or "What I shipped"; new pages use **"My role"**.
 
-### 5. The design challenge
+### 6. The design challenge
 
 - 2 to 4 titled points. Each one names a **tension** (two things that pull against each other), then the
   **decision** and why.
@@ -79,32 +90,32 @@ heading when it says more (World Lens's chapter is "Down to the building").
 - Rules of style are not design challenges. "Say money in words, not signs" belongs inside a point about trust, not on
   its own.
 
-### 6. The work
+### 7. The work
 
 - Figures that show the product in use, in story order. Pair related views with `figures`.
 - **Every caption says what to notice**, in one sentence, so the captions alone retell the page. Yes: "Every
   feature an insurer asks about, found on the home and explained in a line." No: "The dashboard."
 - A short heading may introduce a group of figures ("Down to the building", "Proving it in Hawaii").
 
-### 7. Chapter (optional)
+### 8. Chapter (optional)
 
 - A second act: a shift in scale (city to building, one home to a neighborhood), a second product, or a later version.
 - Opens with `chapter` (a hairline and a large title), then one paragraph saying **why this act matters to the
   problem**, then its figures. Tie it back to the problem in the first sentence.
 
-### 8. Proof (optional)
+### 9. Proof (optional)
 
 - Short quotes from real users or customers, attributed by role and place ("Facilities director, a university campus"), never invented or
   paraphrased into quotation marks.
 
-### 9. Impact
+### 10. Impact
 
 - Two or three figures, each large, with what it means in words beneath: "80,000" / "monthly active users".
 - **Only figures Eric has cleared to publish.** Record who cleared them and when in the file's header comment.
 - Never a `+`, `−` or `≈` on a figure. Say direction and approximation in the label ("about 200 homes", "a third
   faster").
 
-### 10. Takeaways
+### 11. Takeaways
 
 - 2 or 3 lessons, each one sentence of what was learned and one of how it changed the next decision. Honest beats
   heroic: what didn't work, and what Eric would do next, is the most credible part of the page.
@@ -161,6 +172,7 @@ export const project: CaseStudy = {
     { label: "<Scale | Client | Team | …>", value: "<…>" },
   ],
   blocks: [
+    // Optional: { kind: "text", heading: "About <Company>", paragraphs: [/* one cited sentence of company context */] },
     { kind: "text", heading: "The problem", paragraphs: [/* who, what, stakes; one bold sentence */] },
     { kind: "text", heading: "The solution", paragraphs: [/* one paragraph */] },
     { kind: "figure", figure: { media: { /* product in action */ }, caption: "<What to notice>" } },
