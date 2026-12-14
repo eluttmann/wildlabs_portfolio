@@ -4,7 +4,9 @@ import type { CaseStudy } from "@/content/case-study";
  * LangGraph Studio at LangChain (Jan to Apr 2025). Facts from Eric's LinkedIn export and Mach9 resume. LangChain's
  * download figure is from langchain.com (checked Dec 6, 2026); the launch video and the generative UI post are
  * LangChain's own (Eric, Dec 6, 2026). LangGraph Studio has since been renamed LangSmith Studio. The design challenges
- * are from Eric's own draft and answers (Dec 14, 2026).
+ * are from Eric's own draft and answers (Dec 14, 2026). The LangChain context line (Eric, Dec 14, 2026): monthly downloads
+ * from langchain.com (Dec 13, 2026), Forbes AI 50 (2025), Sequoia led the Series A (Sequoia's own posts), and CapitalG,
+ * formerly Google Capital, led the $300M Series C (SiliconANGLE, Nov 12, 2026, citing the Wall Street Journal).
  */
 export const langchain: CaseStudy = {
   path: "langchain",
@@ -38,6 +40,7 @@ export const langchain: CaseStudy = {
           ". Enterprise teams at Apple, Visa, Uber, Replit and LinkedIn use it to build complex agents.",
         ],
         "I designed the studio's redesign for its public launch, and ran research with enterprise teams including AT&T, Visa, Bridgewater and GitLab.",
+        "LangChain is an agent development platform with 350 million downloads a month, was on the Forbes AI 50 list and is backed by Sequoia and Google's CapitalG.",
       ],
     },
     {
