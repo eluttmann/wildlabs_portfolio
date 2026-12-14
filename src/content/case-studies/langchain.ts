@@ -50,6 +50,27 @@ export const langchain: CaseStudy = {
     },
     {
       kind: "points",
+      heading: "The design challenge",
+      points: [
+        {
+          title: "The agent system and single prompt all at once",
+          items: [
+            "AI engineers need the whole flow of an agent to see what's going wrong, a single prompt to fix it, then the whole flow again to check the fix.",
+            "I designed preset zoom levels: select a node, open its accordion to edit the prompt inside, then rerun the whole system. The graph stays highlighted as you drill down, so the path you came in by never disappears.",
+            "The graph animates as a run moves through it, so you watch the flow of processing, not only the result.",
+          ],
+        },
+        {
+          title: "Iterate on a prompt without leaving the run",
+          items: [
+            "Changing a prompt used to mean leaving the run you were debugging, and losing its context.",
+            "The prompt playground opens inline: edit the prompt and rerun it against a dataset right where the run happened.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "points",
       heading: "What I shipped",
       points: [
         { title: "Studio redesign", items: ["The graph and the thread side by side, so you watch each step as the agent takes it."] },
@@ -69,27 +90,6 @@ export const langchain: CaseStudy = {
               },
               ".",
             ],
-          ],
-        },
-      ],
-    },
-    {
-      kind: "points",
-      heading: "The design challenge",
-      points: [
-        {
-          title: "The agent system and single prompt all at once",
-          items: [
-            "AI engineers need the whole flow of an agent to see what's going wrong, a single prompt to fix it, then the whole flow again to check the fix.",
-            "I designed preset zoom levels: select a node, open its accordion to edit the prompt inside, then rerun the whole system. The graph stays highlighted as you drill down, so the path you came in by never disappears.",
-            "The graph animates as a run moves through it, so you watch the flow of processing, not only the result.",
-          ],
-        },
-        {
-          title: "Iterate on a prompt without leaving the run",
-          items: [
-            "Changing a prompt used to mean leaving the run you were debugging, and losing its context.",
-            "The prompt playground opens inline: edit the prompt and rerun it against a dataset right where the run happened.",
           ],
         },
       ],
