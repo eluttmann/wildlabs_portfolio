@@ -73,7 +73,7 @@ export const langchain: CaseStudy = {
       kind: "points",
       heading: "What I shipped",
       points: [
-        { title: "Studio redesign", items: ["The graph and the thread side by side, so you watch each step as the agent takes it."] },
+        { title: "Studio redesign", items: ["Simplified the studio to work across granularity levels."] },
         { title: "Prompt playground", items: ["Edit a prompt inline and rerun it against a dataset without leaving the run."] },
         {
           title: "Agent architecture builder",
