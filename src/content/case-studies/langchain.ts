@@ -92,13 +92,6 @@ export const langchain: CaseStudy = {
             "The prompt playground opens inline: edit the prompt and rerun it against a dataset right where the run happened.",
           ],
         },
-        {
-          title: "Code-first engineers and low-code builders",
-          items: [
-            "Engineers build agents in code; people in sales, operations and marketing wanted to shape agents too, without it.",
-            "The agent architecture builder lets anyone draw an agent's graph on a canvas, then exports the code, so both paths meet in the same graph.",
-          ],
-        },
       ],
     },
     {
