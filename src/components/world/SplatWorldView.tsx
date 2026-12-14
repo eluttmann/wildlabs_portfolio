@@ -64,7 +64,9 @@ export function SplatWorldView({
   }, []);
 
   return (
-    <main className="fixed inset-0 bg-gallery">
+    // Dragging to look around must never highlight the headline or footer, so the world is unselectable; the opened
+    // project window opts back in, so its text highlights like a project page.
+    <main className="fixed inset-0 bg-gallery select-none">
       <SplatWorldScene
         world={world}
         onStatus={setStatus}

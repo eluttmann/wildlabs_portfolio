@@ -137,7 +137,7 @@ export function LabShell() {
             </div>
             <p className="text-[15px] leading-relaxed">{project.summary}</p>
             {project.url ? (
-              <a href={project.url} target="_blank" rel="noopener noreferrer" className="justify-self-start rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-gallery">
+              <a href={project.url} target="_blank" rel="noopener noreferrer" className="justify-self-start select-none rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-gallery">
                 Open project ↗
               </a>
             ) : (
