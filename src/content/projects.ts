@@ -9,6 +9,7 @@ import { dbcApp } from "@/content/case-studies/dbc-app";
 import { langchain } from "@/content/case-studies/langchain";
 import { marble } from "@/content/case-studies/marble";
 import { ombi } from "@/content/case-studies/ombi";
+import { pillar } from "@/content/case-studies/pillar";
 import { vrDesignReviews } from "@/content/case-studies/vr-design-reviews";
 import { worldLens } from "@/content/case-studies/world-lens";
 
@@ -380,8 +381,9 @@ export const projects: Project[] = [
     title: "Pillar",
     org: "Founder",
     role: "Founding Product Builder",
-    summary: "Spatial AI that helps homeowners get insurance in fire risk areas.",
+    summary: "Spatial AI that helps homeowners get insurance in wildfire and hurricane risk areas.",
     url: "https://buildwithpillar.com/",
+    caseStudy: pillar,
     region: "applications",
     scale: "home",
     order: 9,
@@ -390,14 +392,14 @@ export const projects: Project[] = [
     roles: ["product", "design", "engineering"],
     thesis: { spatialToAI: 0.0, creationToKnowledge: 0.45 },
     location: { lat: 34.05, lon: -118.53, label: "Los Angeles", confirmed: true },
-    keywords: ["spatial", "ai", "home", "insurance", "wildfire", "founder", "geospatial", "property"],
+    keywords: ["spatial", "ai", "home", "insurance", "wildfire", "hurricane", "wind", "founder", "geospatial", "property"],
     cover: {
       src: "/projects/pillar/cover.webp",
       alt: "A white stucco home with a tile roof and fire-resistant planting, from Pillar's walkthrough",
     },
     exhibit: {
       title: "Pillar",
-      description: "Spatial AI to help homeowners get insurance in fire risk areas",
+      description: "Spatial AI to help homeowners get insurance in disaster risk areas",
       credits: "Founding Product Builder",
       href: "https://buildwithpillar.com/",
       media: {
