@@ -10,3 +10,6 @@ Don't retry these without new information. One line each: what, why it failed, w
   they appeared: candidate 1 brought the photo 5.9 s sooner, left the world pixel-identical, and failed similarity
   (0.938) on the cards alone. The benchmark now hides the cards before its screenshot and re-baselined. Evidence:
   `scores.jsonl` line "lighter-backdrop" (Dec 13), diff in the results PR.
+- **Parallel downloads (backdrop with the splats).** On a fixed pipe the first 3D frame came 4.0 s later (10.67 to
+  14.62 s) and `ready` only 0.6 s sooner (15.52 to 14.90 s, inside the 1 s noise). It would lose even with `ready` as
+  the main score. Evidence: `scores.jsonl` "parallel-downloads" (Dec 13), reverted.
