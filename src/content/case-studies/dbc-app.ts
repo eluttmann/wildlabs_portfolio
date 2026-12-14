@@ -8,7 +8,7 @@ const step = (src: string, caption: string, alt: string) => ({
 export const dbcApp: CaseStudy = {
   path: "dbc",
   tagline: "Order buildings from 3D models",
-  role: "Product Lead",
+  role: "Product Manager",
   blocks: [
     {
       kind: "text",
@@ -43,7 +43,7 @@ export const dbcApp: CaseStudy = {
     },
     {
       kind: "list",
-      heading: "Role: Product Lead",
+      heading: "Role: Product Manager",
       items: [
         "Led a team of 3 software engineers & two 3D modelers through the product lifecycle from idea conception to production use.",
         "Owned product strategy & roadmap, product design, UX design, 3D model requirements for Autodesk API, iterative user testing, production implementation, cost / schedule mgmt.",
