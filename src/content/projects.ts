@@ -329,6 +329,7 @@ export const projects: Project[] = [
     exhibit: {
       title: "LangChain",
       description: "LangSmith Studio is a visual agent development tool used by Apple, Visa, Uber, Replit, LinkedIn.",
+      descriptionLink: { text: "LangSmith Studio", href: "https://docs.langchain.com/langsmith/studio" },
       credits: "Product Design",
       href: "https://www.youtube.com/watch?v=Mi1gSlHwZLM&t=1s",
       media: {
