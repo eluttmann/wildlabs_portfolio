@@ -6,6 +6,7 @@ import { projectBySlug } from "@/content/projects";
 import type { WorldStatus } from "./SplatWorldScene";
 import { markLoad } from "./loadMarks";
 import { ProjectWindow } from "./ProjectWindow";
+import { WorldPoster } from "./WorldPoster";
 import { RESET_VIEW_EVENT } from "./ResetViewButton";
 import { WorldCredit } from "./WorldCredit";
 import type { SplatWorld } from "./worlds";
@@ -41,7 +42,10 @@ export function SplatWorldView({
   }, []);
   const [selected, setSelected] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
-  const message = STATUS_COPY[status];
+  // With a poster on screen, loading needs no words: the photo is the loading state.
+  const message = status === "loading" && world.poster ? null : STATUS_COPY[status];
+  // The headline shows from the first byte over a poster (Eric, Dec 13), otherwise once the world is drawn.
+  const showIntro = !moved && (status === "ready" || !!world.poster);
   const project = open ? projectBySlug[open] : null;
 
   const select = useCallback((slug: string) => setSelected((s) => s ?? slug), []);
@@ -74,11 +78,12 @@ export function SplatWorldView({
         resetSignal={resetSignal}
         onMoved={markMoved}
       />
+      {world.poster && <WorldPoster poster={world.poster} hidden={status === "ready"} />}
       {intro && (
         <div
-          aria-hidden={moved || status !== "ready"}
+          aria-hidden={!showIntro}
           className={`pointer-events-none absolute inset-x-0 top-[16svh] flex tablet:top-[12svh] justify-center px-6 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none ${
-            !moved && status === "ready" ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
+            showIntro ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
           }`}
         >
           {intro}
