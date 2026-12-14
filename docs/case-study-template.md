@@ -41,7 +41,8 @@ heading when it says more (World Lens's chapter is "Down to the building").
 
 ### 1. Opening
 
-- **Title:** the project's name, as on its card.
+- **Title:** the project's `title` in `projects.ts`. The 3D card may show a shorter `cardTitle`, and the 2D gallery its
+  own wall label; the page always uses `title`.
 - **Tagline:** the outcome for the user, in one sentence of under about 12 words. Say what someone can now do, not
   what the product is. Yes: "Simulate a disaster before it happens, then see what it costs." No: "An AI-powered
   geospatial risk platform."

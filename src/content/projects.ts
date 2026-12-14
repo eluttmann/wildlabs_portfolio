@@ -30,8 +30,9 @@ export interface ProjectLocation {
 
 export interface Project {
   slug: string;
+  /** The project's own name: the 3D window's heading, the case study's title, the Structure Lab and the chat. */
   title: string;
-  /** A shorter title for the project's glass card in the 3D world; defaults to `title`. */
+  /** A shorter title for the project's glass card in the 3D world (and its screen-reader list); defaults to `title`. */
   cardTitle?: string;
   org: string;
   role: string;
@@ -80,7 +81,8 @@ export type ExhibitMedia =
 
 /**
  * A wall label and its object in the 2D gallery. Copy follows the Framer site (ericluttmann.com),
- * so `title` can differ from the project's own (e.g. "LangChain" for LangGraph Studio).
+ * so `title` can differ from the project's own (e.g. "LangChain" for LangChain LangSmith Studio); the title is the
+ * gallery's alone. `description`, `descriptionLink` and `credits` also show in the 3D project window.
  */
 export interface Exhibit {
   title: string;
