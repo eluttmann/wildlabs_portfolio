@@ -26,6 +26,15 @@ export function CaseStudyPage({ path }: { path: string }) {
           {!caseStudy.facts && <p className="text-caption-sm text-ink-muted wide:text-caption">{caseStudy.role}</p>}
         </header>
 
+        {/* Who the work was for, read before the hero so the product lands in context. */}
+        {caseStudy.about && (
+          <div className="mb-12 flex flex-col items-center wide:mb-16">
+            <CaseStudyBlockView
+              block={{ kind: "text", heading: `About ${caseStudy.about.company}`, paragraphs: [caseStudy.about.text] }}
+            />
+          </div>
+        )}
+
         {/* The place or the product in motion, before the story starts. */}
         {caseStudy.hero &&
           (caseStudy.heroWidth === "media" ? (

@@ -3,12 +3,22 @@ import type { CaseStudy } from "@/content/case-study";
 /**
  * LangGraph Studio at LangChain (Jan to Apr 2025). Facts from Eric's LinkedIn export and Mach9 resume. LangChain's
  * download figure is from langchain.com (checked Dec 6, 2026); the launch video and the generative UI post are
- * LangChain's own (Eric, Dec 6, 2026). LangGraph Studio has since been renamed LangSmith Studio.
+ * LangChain's own (Eric, Dec 6, 2026). LangGraph Studio has since been renamed LangSmith Studio. The design challenges
+ * are from Eric's own draft and answers (Dec 14, 2026). The LangChain context line (Eric, Dec 14, 2026): monthly downloads
+ * from langchain.com (Dec 13, 2026), Forbes AI 50 (2025), Sequoia led the Series A (Sequoia's own posts), and CapitalG,
+ * formerly Google Capital, led the $300M Series C (SiliconANGLE, Nov 12, 2026, citing the Wall Street Journal).
  */
 export const langchain: CaseStudy = {
   path: "langchain",
-  tagline: "A studio where teams can see their AI agents think.",
+  tagline: "A studio where developers watch AI agents reason through loops and workflows.",
   role: "Product design for LangGraph Studio",
+  about: {
+    company: "LangChain",
+    text: [
+      { text: "LangChain", href: "https://www.langchain.com/" },
+      " is an agent development platform with 350 million downloads a month, was on the Forbes AI 50 list and is backed by Sequoia and Google's CapitalG.",
+    ],
+  },
   heroWidth: "media",
   hero: {
     media: {
@@ -24,7 +34,7 @@ export const langchain: CaseStudy = {
     { label: "Role", value: "Product designer" },
     { label: "Company", value: "LangChain" },
     { label: "Year", value: "2025" },
-    { label: "Product", value: "LangGraph Studio" },
+    { label: "Product", value: "LangSmith Studio" },
   ],
   blocks: [
     {
@@ -49,9 +59,30 @@ export const langchain: CaseStudy = {
     },
     {
       kind: "points",
+      heading: "The design challenge",
+      points: [
+        {
+          title: "The agent system and single prompt all at once",
+          items: [
+            "AI engineers need the whole flow of an agent to see what's going wrong, a single prompt to fix it, then the whole flow again to check the fix.",
+            "I designed preset zoom levels: select a node, open its accordion to edit the prompt inside, then rerun the whole system. The graph stays highlighted as you drill down, so the path you came in by never disappears.",
+            "The graph animates as a run moves through it, so you watch the flow of processing, not only the result.",
+          ],
+        },
+        {
+          title: "Iterate on a prompt without leaving the run",
+          items: [
+            "Changing a prompt used to mean leaving the run you were debugging, and losing its context.",
+            "The prompt playground opens inline: edit the prompt and rerun it against a dataset right where the run happened.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "points",
       heading: "What I shipped",
       points: [
-        { title: "Studio redesign", items: ["The graph and the thread side by side, so you watch each step as the agent takes it."] },
+        { title: "Studio redesign", items: ["Simplified the studio so you move from the whole agent to a single prompt and back."] },
         { title: "Prompt playground", items: ["Edit a prompt inline and rerun it against a dataset without leaving the run."] },
         {
           title: "Agent architecture builder",

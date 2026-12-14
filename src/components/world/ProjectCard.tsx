@@ -152,7 +152,7 @@ function paintFace(ctx: CanvasRenderingContext2D, project: Project, size: CardSi
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = color.ink;
   ctx.font = `500 ${px(0.058)}px ${font.sans}`;
-  ctx.fillText(project.title, textX, titleY, maxW);
+  ctx.fillText(project.cardTitle ?? project.title, textX, titleY, maxW);
   ctx.fillStyle = color.ink2;
   ctx.font = `400 ${px(0.042)}px ${font.sans}`;
   ctx.fillText(project.role, textX, titleY + px(0.058), maxW);

@@ -103,7 +103,7 @@ export function SplatWorldView({
             return p ? (
               <li key={slug}>
                 <button type="button" onClick={() => select(slug)}>
-                  {p.title}
+                  {p.cardTitle ?? p.title}
                 </button>
               </li>
             ) : null;

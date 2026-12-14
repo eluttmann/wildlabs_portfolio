@@ -30,7 +30,10 @@ export interface ProjectLocation {
 
 export interface Project {
   slug: string;
+  /** The project's own name: the 3D window's heading, the case study's title, the Structure Lab and the chat. */
   title: string;
+  /** A shorter title for the project's glass card in the 3D world (and its screen-reader list); defaults to `title`. */
+  cardTitle?: string;
   org: string;
   role: string;
   summary: string;
@@ -78,7 +81,8 @@ export type ExhibitMedia =
 
 /**
  * A wall label and its object in the 2D gallery. Copy follows the Framer site (ericluttmann.com),
- * so `title` can differ from the project's own (e.g. "LangChain" for LangGraph Studio).
+ * so `title` can differ from the project's own (e.g. "LangChain" for LangChain LangSmith Studio); the title is the
+ * gallery's alone. `description`, `descriptionLink` and `credits` also show in the 3D project window.
  */
 export interface Exhibit {
   title: string;
@@ -303,7 +307,8 @@ export const projects: Project[] = [
   },
   {
     slug: "langgraph-studio",
-    title: "LangGraph Studio",
+    title: "LangChain LangSmith Studio",
+    cardTitle: "LangChain LangSmith",
     org: "LangChain",
     role: "Product Design",
     summary: "A visual agent development tool used by Apple, Visa, Uber, Replit and LinkedIn.",
@@ -316,10 +321,17 @@ export const projects: Project[] = [
     roles: ["design"],
     thesis: { spatialToAI: 0.9, creationToKnowledge: 0.1 },
     location: { lat: 37.78, lon: -122.39, label: "San Francisco", confirmed: true },
-    keywords: ["ai", "agent", "developer", "tool", "visual", "graph", "langchain", "enterprise"],
+    keywords: ["ai", "agent", "developer", "tool", "visual", "graph", "langchain", "langsmith", "enterprise"],
+    // LangChain's white lockup (from langchain.com's header SVG) on black, beside a vector redraw of the Studio
+    // agent graph (start, call_model, tools, end) from the case study's studio still.
+    cover: {
+      src: "/projects/langchain/cover.webp",
+      alt: "The LangChain logo in white on black, beside an agent graph: start, call_model, tools and end",
+    },
     exhibit: {
       title: "LangChain",
-      description: "LangGraph Studio is a visual agent development tool used by Apple, Visa, Uber, Replit, LinkedIn.",
+      description: "LangSmith Studio is a visual agent development tool used by Apple, Visa, Uber, Replit, LinkedIn.",
+      descriptionLink: { text: "LangSmith Studio", href: "https://docs.langchain.com/langsmith/studio" },
       credits: "Product Design",
       href: "https://www.youtube.com/watch?v=Mi1gSlHwZLM&t=1s",
       media: {

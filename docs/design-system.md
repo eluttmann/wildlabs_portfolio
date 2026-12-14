@@ -83,8 +83,10 @@ spaced `gap-16` (64px), `gap-24` (96px) from `wide` up.
 | `WorldCredit` | `src/components/world/WorldCredit.tsx` | "World model rendered via" and the provider's logo, in the 3D home's footer |
 | `GalleryExhibit` | `src/components/gallery/GalleryExhibit.tsx` | One project per screen; links to its page or outside site |
 | `Media` | `src/components/gallery/Media.tsx` | Image or silent looping video at the media's aspect ratio |
-| `CaseStudyPage` | `src/components/case-study/CaseStudyPage.tsx` | Compact nav, left-aligned title block, blocks, next project |
-| `CaseStudyBlockView` | `src/components/case-study/CaseStudyBlocks.tsx` | Renders text, list, points, quotes, figure(s), chapter |
+| `CaseStudyPage` | `src/components/case-study/CaseStudyPage.tsx` | Compact nav, left-aligned title and tagline, optional "About <company>", hero, facts, blocks, next project |
+| `CaseStudyBlockView` | `src/components/case-study/CaseStudyBlocks.tsx` | Renders text, list, points, quotes, figure(s), chapter, impact, embed |
+| `ProjectCard` | `src/components/world/ProjectCard.tsx` | A project's glass card in the 3D world: its `cover` and `cardTitle` (else `title`) and role |
+| `ProjectWindow` | `src/components/world/ProjectWindow.tsx` | The window a card opens: cover, `title`, the exhibit's credits and description (with its link), and the case study link |
 
 ## The 3D home's overlay
 
@@ -106,7 +108,9 @@ granite and grass.
 
 What a page says, and in what order, is in [`case-study-template.md`](./case-study-template.md). This section covers how it is built.
 
-1. Write `src/content/case-studies/<project>.ts` as a `CaseStudy` (types in `src/content/case-study.ts`).
+1. Write `src/content/case-studies/<project>.ts` as a `CaseStudy` (types in `src/content/case-study.ts`). Optional
+   fields: `about` (`{ company, text }`, shown as "About <company>" under the tagline and above the hero),
+   `hero`, `heroWidth` and `facts`.
 2. Attach it to the project in `src/content/projects.ts` as `caseStudy`.
 3. Add `src/app/(2d)/<path>/page.tsx` (copy an existing one). The gallery exhibit links there automatically.
 4. Put media in `public/work/<path>/`: WebP at up to 2× display width, MP4 muted with `+faststart`.
@@ -114,3 +118,17 @@ What a page says, and in what order, is in [`case-study-template.md`](./case-stu
    stay in view: the screen height less 460px at the opening (title and facts) or 240px further down (text before,
    caption after). Places crop to fill the width, around `focus` (a CSS object-position). Interfaces set `fit: "fit"`:
    they shrink inside the margins and are never cropped. Phones show media whole.
+
+### A project's names and images
+
+One project shows in three places, each with its own fields in `src/content/projects.ts`:
+
+| Where | Title | Image | Words |
+|---|---|---|---|
+| 2D gallery | `exhibit.title` (the Framer wall label) | `exhibit.media` | `exhibit.description` with its `descriptionLink`, `exhibit.credits` |
+| 3D glass card | `cardTitle`, else `title` | `cover`, else the exhibit's image or poster | `role` |
+| 3D window and case study | `title` | `cover` (window), `caseStudy.hero` (page) | The exhibit's description and credits (window), the case study (page) |
+
+A card cover is a WebP in `public/projects/<slug>/`: 16:9 at 1600 × 900, or 1:2 with `format: "portrait"` (Ombi's is
+640 × 1280), with an optional muted loop in `video`. It shows
+the work itself, never a device mockup: the glass is the frame.

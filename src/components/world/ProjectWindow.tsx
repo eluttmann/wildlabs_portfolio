@@ -19,7 +19,8 @@ export function ProjectWindow({ project, onClose }: { project: Project; onClose:
   const cover = projectCover(project);
   const portrait = cover?.format === "portrait";
   const link = projectLink(project);
-  const title = project.exhibit?.title ?? project.title;
+  // The project's own title, not the gallery wall label, which can be shorter (LangChain for LangChain LangSmith Studio).
+  const title = project.title;
   const credits = project.exhibit?.credits ?? project.role;
 
   const close = useCallback(() => {
