@@ -26,7 +26,7 @@ heading when it says more (World Lens's chapter is "Down to the building").
 | # | Section | Required | Block (`case-study.ts`) | Answers |
 |---|---|---|---|---|
 | 1 | Opening | Yes | `tagline`, `hero`, `facts` | What is this, and what was my part? |
-| 2 | About <company> | Optional | `text` | Who was this for, and why does their scale matter? |
+| 2 | About <company> | Optional | `about` | Who was this for, and why does their scale matter? |
 | 3 | The problem | Yes | `text` | Who was stuck, on what, and what did it cost them? |
 | 4 | The solution | Yes | `text` + `figure` | What did we make, in one breath, and what does it look like? |
 | 5 | My role | Yes | `points` or `list` | What did I own, decide and ship? |
@@ -55,6 +55,8 @@ heading when it says more (World Lens's chapter is "Down to the building").
 
 - One sentence on the company the work was for: what it is, its scale, and one or two marks of credibility (a
   ranking, its backers). Heading: "About" and the company's name ("About LangChain").
+- Set it with the `about` field (`{ company, text }`), not a block: the page renders it under the tagline and above
+  the hero, so the reader knows whose world it is before the product plays.
 - Only when the company is notable to a reader; skip it for Eric's own ventures, where the opening already says it.
 - Cited facts only, each source in the header comment. It frames the problem; it is not the impact of Eric's work.
 - Example: LangChain, "LangChain is an agent development platform with 350 million downloads a month, was on the
@@ -164,6 +166,7 @@ export const project: CaseStudy = {
   path: "project",
   tagline: "<What a user can now do, in one sentence.>",
   role: "<Role>",
+  // Optional: about: { company: "<Company>", text: "<One cited sentence of company context.>" },
   hero: { media: { /* place or product in motion */ } /* , fit: "fit" for an interface */ },
   facts: [
     { label: "Role", value: "<Role>" },
@@ -172,7 +175,6 @@ export const project: CaseStudy = {
     { label: "<Scale | Client | Team | …>", value: "<…>" },
   ],
   blocks: [
-    // Optional: { kind: "text", heading: "About <Company>", paragraphs: [/* one cited sentence of company context */] },
     { kind: "text", heading: "The problem", paragraphs: [/* who, what, stakes; one bold sentence */] },
     { kind: "text", heading: "The solution", paragraphs: [/* one paragraph */] },
     { kind: "figure", figure: { media: { /* product in action */ }, caption: "<What to notice>" } },

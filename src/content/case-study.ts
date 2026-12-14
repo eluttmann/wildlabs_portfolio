@@ -59,6 +59,11 @@ export interface CaseStudy {
   path: string;
   tagline: string;
   role: string;
+  /**
+   * "About <company>": one cited sentence on the company the work was for, set under the tagline and above the
+   * hero. Only when the company is notable to a reader (see docs/case-study-template.md, section 2).
+   */
+  about?: { company: string; text: Rich };
   /** Plays under the title, before any text: the place, or the product in motion. */
   hero?: Figure;
   /**

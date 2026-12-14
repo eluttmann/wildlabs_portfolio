@@ -12,6 +12,10 @@ export const langchain: CaseStudy = {
   path: "langchain",
   tagline: "A studio where developers watch AI agents reason through loops and workflows.",
   role: "Product design for LangGraph Studio",
+  about: {
+    company: "LangChain",
+    text: "LangChain is an agent development platform with 350 million downloads a month, was on the Forbes AI 50 list and is backed by Sequoia and Google's CapitalG.",
+  },
   heroWidth: "media",
   hero: {
     media: {
@@ -30,13 +34,6 @@ export const langchain: CaseStudy = {
     { label: "Product", value: "LangSmith Studio" },
   ],
   blocks: [
-    {
-      kind: "text",
-      heading: "About LangChain",
-      paragraphs: [
-        "LangChain is an agent development platform with 350 million downloads a month, was on the Forbes AI 50 list and is backed by Sequoia and Google's CapitalG.",
-      ],
-    },
     {
       kind: "text",
       heading: "The problem",
