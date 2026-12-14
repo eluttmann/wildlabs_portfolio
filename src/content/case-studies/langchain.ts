@@ -24,7 +24,7 @@ export const langchain: CaseStudy = {
     { label: "Role", value: "Product designer" },
     { label: "Company", value: "LangChain" },
     { label: "Year", value: "2025" },
-    { label: "Product", value: "LangGraph Studio" },
+    { label: "Product", value: "LangSmith Studio" },
   ],
   blocks: [
     {
