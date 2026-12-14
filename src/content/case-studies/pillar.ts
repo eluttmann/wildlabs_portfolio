@@ -78,36 +78,6 @@ export const pillar: CaseStudy = {
     },
     {
       kind: "points",
-      heading: "My role",
-      points: [
-        {
-          title: "Built the product, end to end",
-          items: [
-            "As the founding product builder I led product, design and engineering, and wrote most of the code, from the first commit to the last release.",
-          ],
-        },
-        {
-          title: "Designed the AI plan review",
-          items: [
-            "It reads a home's drawings against the IBHS standard, requirement by requirement, and returns a punch list: what already meets the standard, and the recommended steps, as a report a homeowner can download.",
-          ],
-        },
-        {
-          title: "Designed the photo inspection",
-          items: [
-            "A homeowner photographs their home; the review turns the photos into findings, a scope of work and a cost range that leads straight into financing.",
-          ],
-        },
-        {
-          title: "Built the way in, through brokers",
-          items: [
-            "An insurance agent adds one home, or a whole book of them, and each homeowner gets their own link that opens on what they could save on insurance.",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "points",
       heading: "The design challenge",
       points: [
         {
@@ -132,6 +102,36 @@ export const pillar: CaseStudy = {
           title: "Fire today, wind tomorrow",
           items: [
             "Built for wildfire first, the product had to stretch to hurricanes without starting over. A new risk changes the configuration, not the screens.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "points",
+      heading: "My role",
+      points: [
+        {
+          title: "Built the product, end to end",
+          items: [
+            "As the founding product builder I led product, design and engineering, and wrote most of the code, from the first commit to the last release.",
+          ],
+        },
+        {
+          title: "Designed the AI plan review",
+          items: [
+            "It reads a home's drawings against the IBHS standard, requirement by requirement, and returns a punch list: what already meets the standard, and the recommended steps, as a report a homeowner can download.",
+          ],
+        },
+        {
+          title: "Designed the photo inspection",
+          items: [
+            "A homeowner photographs their home; the review turns the photos into findings, a scope of work and a cost range that leads straight into financing.",
+          ],
+        },
+        {
+          title: "Built the way in, through brokers",
+          items: [
+            "An insurance agent adds one home, or a whole book of them, and each homeowner gets their own link that opens on what they could save on insurance.",
           ],
         },
       ],
