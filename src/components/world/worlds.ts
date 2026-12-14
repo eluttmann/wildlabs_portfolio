@@ -36,6 +36,11 @@ export interface SplatWorld {
    * upload with scripts/render/blob-put.mts) or a file name in the world's local asset folder (development only).
    */
   backdrop?: string;
+  /**
+   * A still of the arrival view (cards and interface hidden), 3:1 at the scene's field of view, shown from the first
+   * HTML byte until the live world is drawn (WorldPoster.tsx). `placeholder` is a tiny blurred version, inline.
+   */
+  poster?: { src: string; placeholder: string };
   /** The backdrop's file name in the world's local asset folder, for local loading benchmarks (`?assets=local`). */
   localBackdrop?: string;
   /** Whose world model rendered it, credited in the corner of the 3D home (worldModels.ts). */
@@ -110,6 +115,13 @@ export const yosemitePhotoPlusV2: SplatWorld = {
   backdrop:
     "https://zxnwq2jadfb7nyua.public.blob.vercel-storage.com/worlds/yosemite-meadow/backdrop-8k-14NitNtWnjtGm2Yj8mKZOLYyY8ezdi.webp",
   localBackdrop: "backdrop-8k.webp",
+  // Captured from the live scene at 2400 × 800 (heading 35°, pitch 2°, 60° vertical), WebP q72 (Dec 13). Recapture it
+  // whenever the world, heading, pitch or field of view changes, or the hand-over from photo to world will jump.
+  poster: {
+    src: "/renders/yosemite-arrival.webp",
+    placeholder:
+      "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAAAwBQCdASowABAAPsFOn0unpKKhtUgA8BgJagCxHoMxhsVUKOGFXx2MymZyknk9S273sAD+3W+hnG/t6Dt6/MEzp2EOGkZdwYD/HIkpXJ/Giuh7IFJzN9fs+stvmwMyz0Yx/cDbCoeGVzhQW3HkJlXtpG/w21Iz0JQu+S2U2p8wlOjLwLvdSYU3RQHKxqWb7UQR06eTD7mblVO7+yxPgoFcPSOz6CeM6X0MBNqVmYo4jZzoY6h6Uma+zEVZo+F87/7S77oYPG6VoVWRcAA=",
+  },
 };
 
 /** The 3D home's world. */
