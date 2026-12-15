@@ -48,7 +48,7 @@ export interface SplatWorldSceneProps {
   onStatus: (status: WorldStatus) => void;
   /** Download progress of the first splats and the backdrop, for the loading status under the headline. */
   onProgress?: (progress: Partial<WorldProgress>) => void;
-  /** Every card has painted its image (or PORTALS_FALLBACK_MS after ready): the poster can fade into the live world. */
+  /** Every card has painted its image (or PORTALS_FALLBACK_MS after ready): the opening can fade into the live world. */
   onPortalsReady?: () => void;
   /** The card the camera is flying to, or null to walk. */
   selected: string | null;
@@ -602,7 +602,7 @@ function CameraRig({
   );
 }
 
-/** Don't let a slow card image hold the poster and the loading status for long. */
+/** Don't let a slow card image hold the opening for long. */
 const PORTALS_FALLBACK_MS = 4000;
 
 export default function SplatWorldScene({

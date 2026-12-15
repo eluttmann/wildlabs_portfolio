@@ -6,10 +6,9 @@ import { projectBySlug } from "@/content/projects";
 import type { WorldProgress, WorldStatus } from "./SplatWorldScene";
 import { markLoad } from "./loadMarks";
 import { ProjectWindow } from "./ProjectWindow";
-import { WorldPoster } from "./WorldPoster";
 import { RESET_VIEW_EVENT } from "./ResetViewButton";
 import { WorldCredit } from "./WorldCredit";
-import { WorldLoadStatus } from "./WorldLoadStatus";
+import { WorldOpening } from "./WorldOpening";
 import type { SplatWorld } from "./worlds";
 
 const SplatWorldScene = dynamic(() => import("./SplatWorldScene"), { ssr: false });
@@ -25,33 +24,21 @@ const STATUS_COPY: Record<WorldStatus, string | null> = {
  * card flies the camera up to it, then opens the project's window; closing it flies the camera back. Children overlay
  * the world.
  */
-export function SplatWorldView({
-  world,
-  intro,
-  children,
-}: {
-  world: SplatWorld;
-  /** Shown over the world from the starting viewpoint once it loads; fades for good at the visitor's first move. */
-  intro?: ReactNode;
-  children?: ReactNode;
-}) {
+export function SplatWorldView({ world, children }: { world: SplatWorld; children?: ReactNode }) {
   const [status, setStatus] = useState<WorldStatus>("loading");
   const [progress, setProgress] = useState<WorldProgress>({ splats: 0, backdrop: 0 });
   const report = useCallback((p: Partial<WorldProgress>) => setProgress((prev) => ({ ...prev, ...p })), []);
-  // The cards have painted their images: the poster (which shows them) can hand over without a dip.
+  // The cards have painted their images: the opening can fade into a world that's complete.
   const [portalsReady, setPortalsReady] = useState(false);
   const portals = useCallback(() => setPortalsReady(true), []);
-  const [moved, setMoved] = useState(false);
-  const markMoved = useCallback(() => {
-    setMoved(true);
-    markLoad("moved");
-  }, []);
+  const markMoved = useCallback(() => markLoad("moved"), []);
   const [selected, setSelected] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
-  // With a poster on screen, loading needs no words: the photo is the loading state.
-  const message = status === "loading" && world.poster ? null : STATUS_COPY[status];
-  // The headline shows from the first byte over a poster (Eric, Dec 13), otherwise once the world is drawn.
-  const showIntro = !moved && (status === "ready" || !!world.poster);
+  // With the opening on screen, loading needs no words of its own.
+  const message = status === "loading" && world.opening ? null : STATUS_COPY[status];
+  const loaded = status === "ready" && portalsReady;
+  const [openingUp, setOpeningUp] = useState(!!world.opening);
+  const openingGone = useCallback(() => setOpeningUp(false), []);
   const project = open ? projectBySlug[open] : null;
 
   const select = useCallback((slug: string) => setSelected((s) => s ?? slug), []);
@@ -75,8 +62,9 @@ export function SplatWorldView({
 
   return (
     // Dragging to look around must never highlight the headline or footer, so the world is unselectable; the opened
-    // project window opts back in, so its text highlights like a project page.
-    <main className="fixed inset-0 bg-gallery select-none">
+    // project window opts back in, so its text highlights like a project page. `data-opening` turns the top bar ink
+    // while the white opening is up (src/app/world/page.tsx).
+    <main data-opening={openingUp ? "" : undefined} className="group fixed inset-0 bg-gallery select-none">
       <SplatWorldScene
         world={world}
         onStatus={setStatus}
@@ -88,20 +76,6 @@ export function SplatWorldView({
         resetSignal={resetSignal}
         onMoved={markMoved}
       />
-      {world.poster && <WorldPoster poster={world.poster} hidden={status === "ready" && portalsReady} />}
-      {intro && (
-        <div
-          aria-hidden={!showIntro}
-          className={`pointer-events-none absolute inset-x-0 top-[16svh] flex flex-col items-center gap-7 tablet:top-[12svh] px-6 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none ${
-            showIntro ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
-          }`}
-        >
-          {intro}
-          {/* Under the headline so it's the first thing read (Eric, Dec 14); only over a poster, which shows from the
-              first byte. Worlds without one keep the centred message below. */}
-          {world.poster && <WorldLoadStatus status={status} progress={progress} portalsReady={portalsReady} />}
-        </div>
-      )}
       {message && (
         <div className="pointer-events-none absolute inset-0 grid place-items-center text-[11px] uppercase tracking-[0.16em] text-ink-3">
           {message}
@@ -128,6 +102,10 @@ export function SplatWorldView({
           })}
         </ul>
       </nav>
+      {/* Over the footer, under the top bar (children), which turns ink while the opening is up. */}
+      {world.opening && (
+        <WorldOpening loaded={loaded} failed={status === "error"} progress={progress} onGone={openingGone} />
+      )}
       {children}
       {project && <ProjectWindow key={project.slug} project={project} onClose={close} />}
     </main>
