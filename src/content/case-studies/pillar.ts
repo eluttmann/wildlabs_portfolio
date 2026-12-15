@@ -13,6 +13,8 @@ import type { CaseStudy } from "@/content/case-study";
  * Highlights are Eric's own paragraph, set as bullets (Dec 15, 2026): 200,000 square feet, four months from concept to
  * revenue, 25% insurance savings, and the Dezeen and Los Angeles Times coverage.
  *
+ * The design challenge is Eric's own (Dec 15, 2026), replacing the four drafted from product docs.
+ *
  * To confirm with Eric: "My role" wording (and the team line), and the three takeaways, which read his documented
  * decisions as lessons.
  */
@@ -102,27 +104,13 @@ export const pillar: CaseStudy = {
       heading: "The design challenge",
       points: [
         {
-          title: "A building standard, made for a homeowner",
+          title: "Understanding for the everyman",
+          intro:
+            "Fire-safe requirements are written for architects, engineers and inspectors, not for the homeowners who have to meet them.",
+          ordered: true,
           items: [
-            "The standards are written for inspectors, with dozens of requirements. I turned them into a short walk around the house that anyone can finish on a phone, and a list that starts with what's already done.",
-          ],
-        },
-        {
-          title: "One proof, many readers",
-          items: [
-            "A homeowner, an agent and an insurer each need something different from the same review. Pillar checks every result before an agent sees it, and the agent and the homeowner each get their own journey instead of sharing one set of screens.",
-          ],
-        },
-        {
-          title: "Persuasive, but honest about money",
-          items: [
-            "Savings get a homeowner to act; a promise they can't keep loses them. Every estimate says it's a range, not a quote, money is said in words and color rather than signs, and no grant is counted unless it's guaranteed.",
-          ],
-        },
-        {
-          title: "Fire today, wind tomorrow",
-          items: [
-            "Built for wildfire first, the product had to stretch to hurricanes without starting over. A new risk changes the configuration, not the screens.",
+            "Show each requirement and recommendation on the home itself, tied to its drawing or photo, with an example rendering of the fix. A homeowner works through a punch list, and each item opens the drawing or photo it came from.",
+            "Lead with what's already done, so the list builds momentum toward finishing.",
           ],
         },
       ],
