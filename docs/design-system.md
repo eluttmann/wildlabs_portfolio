@@ -40,6 +40,13 @@ widths and breakpoints are DOM-only.
 | `ink-2` | `#5b5d60` | Hover state on linked titles |
 | `line` | `#d3d4d2` | Hairlines |
 | `link` | `#0099ff` | Inline links in copy |
+| `selection` / `on-selection` | `ink` / `paper` | Highlighted text: ink with white type, in place of the browser's blue (Dec 14) |
+
+**Highlighting text.** Selected text turns ink with white type on every surface, as on openai.com: the 2D gallery,
+project pages and the 3D home's project window. Images and video take no tint. Controls are not copy, so black pill
+buttons (`bg-ink` with text) are `select-none`, and the highlight never disappears into them. In the 3D home the
+whole world is `select-none`, so dragging to look around never highlights the headline or footer; the project
+window opts back in with `select-text`.
 
 ## Type
 

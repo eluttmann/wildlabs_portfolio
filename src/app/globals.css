@@ -16,6 +16,9 @@
   --ink-soft: #333333;
   --ink-muted: #86868b;
   --link: #0099ff;
+  /* Highlighted text: ink with white type, as on openai.com, in place of the browser's blue. */
+  --selection: var(--ink);
+  --on-selection: var(--paper);
   /* Glossy white controls: a machined, knurled chrome rim around a white gloss face. */
   --chrome-light: #f7f7f8;
   --chrome-dark: #d6d7da;
@@ -44,6 +47,8 @@
   --color-ink-soft: var(--ink-soft);
   --color-ink-muted: var(--ink-muted);
   --color-link: var(--link);
+  --color-selection: var(--selection);
+  --color-on-selection: var(--on-selection);
   --color-chrome-light: var(--chrome-light);
   --color-chrome-dark: var(--chrome-dark);
   --color-gloss-hi: var(--gloss-hi);
@@ -115,4 +120,22 @@ body {
   background: var(--gallery);
   color: var(--ink);
   font-family: var(--font-helvetica);
+}
+
+/*
+ * Highlighted text is ink with white type, everywhere, in place of the browser's blue. Overlay type in the 3D home
+ * drops its shadow while highlighted so the white letters stay crisp on the ink. Media keeps no tint: a photo or video
+ * caught in a selection should not wash dark. DOM-only (WebGL draws no selection), so not mirrored in tokens.ts.
+ */
+::selection {
+  background-color: var(--selection);
+  color: var(--on-selection);
+  text-shadow: none;
+}
+
+img::selection,
+video::selection,
+svg::selection,
+canvas::selection {
+  background-color: transparent;
 }

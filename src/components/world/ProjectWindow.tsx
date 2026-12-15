@@ -51,7 +51,7 @@ export function ProjectWindow({ project, onClose }: { project: Project; onClose:
     >
       <article
         onClick={(e) => e.stopPropagation()}
-        className={`relative max-h-[calc(100dvh-32px)] overflow-y-auto rounded-[40px] bg-paper/60 p-3 shadow-float ring-1 ring-paper/70 backdrop-blur-2xl backdrop-saturate-150 transition duration-[380ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] tablet:p-4 ${
+        className={`relative max-h-[calc(100dvh-32px)] select-text overflow-y-auto rounded-[40px] bg-paper/60 p-3 shadow-float ring-1 ring-paper/70 backdrop-blur-2xl backdrop-saturate-150 transition duration-[380ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] tablet:p-4 ${
           portrait ? "w-fit max-w-full" : "w-full max-w-[880px]"
         } ${shown ? "translate-y-0 scale-100" : "translate-y-3 scale-[0.94]"}`}
       >
@@ -93,10 +93,11 @@ export function ProjectWindow({ project, onClose }: { project: Project; onClose:
           <p className="mt-4 max-w-measure text-body-sm text-ink-soft tablet:text-body">
             {project.exhibit ? <Description exhibit={project.exhibit} /> : project.summary}
           </p>
+          {/* A control, not copy: unselectable, so ink highlighting never vanishes into the black pill. */}
           {link && (
             <ExhibitLink
               href={link.href}
-              className="mt-6 inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-caption font-medium text-paper transition-colors hover:bg-ink-soft"
+              className="mt-6 inline-flex select-none items-center rounded-full bg-ink px-5 py-2.5 text-caption font-medium text-paper transition-colors hover:bg-ink-soft"
             >
               {link.label}
             </ExhibitLink>
