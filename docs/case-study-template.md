@@ -26,7 +26,7 @@ heading when it says more (World Lens's chapter is "Down to the building").
 | # | Section | Required | Block (`case-study.ts`) | Answers |
 |---|---|---|---|---|
 | 1 | Opening | Yes | `tagline`, `hero`, `facts` | What is this, and what was my part? |
-| 2 | Highlights | Optional | `highlights` | What did I do, and what did it change, in four lines? |
+| 2 | Highlights | Optional | `highlights` | What did I do, and what did it change, in a few lines? |
 | 3 | About <company> | Optional | `about` | Who was this for, and why does their scale matter? |
 | 4 | The problem | Yes | `text` | Who was stuck, on what, and what did it cost them? |
 | 5 | The solution | Yes | `text` + `figure` | What did we make, in one breath, and what does it look like? |
@@ -55,8 +55,8 @@ heading when it says more (World Lens's chapter is "Down to the building").
 
 ### 2. Highlights (optional)
 
-- The page's short version, for a reader who stops after the first screen: three or four bullets, each what Eric did
-  and what it changed. Heading: "Highlights".
+- The page's short version, for a reader who stops after the first screen: two to four bullets, each what Eric did
+  and what it changed, as prose rather than fragments. Heading: "Highlights".
 - Set it with the `highlights` field (a list of `Rich` items), not a block: the page renders it under the tagline,
   above "About <company>" and the hero.
 - Start each bullet with a verb ("Designed", "Went from", "Helped"), since the page is about Eric; no "Eric" or "I".
@@ -65,9 +65,9 @@ heading when it says more (World Lens's chapter is "Down to the building").
   full account.
 - Use it when the page's results would otherwise first appear far down; skip it when the tagline and facts already
   carry the outcome.
-- Example: Pillar, "Designed a 0-to-1 AI tool that reviews engineering drawings." /
-  "**200,000 square feet** of California homes evaluated for fire safety." / "Went from concept to revenue in **four
-  months**." / "Helped clients save **25% on insurance**, on projects featured in Dezeen and the Los Angeles Times."
+- Example: Pillar, "Designed and built a 0-to-1 AI tool that reviews engineering drawings, used to evaluate
+  **200,000 square feet** of California homes for fire safety." / "Went from concept to revenue in **four months**,
+  and helped clients save **25% on insurance** on projects featured in Dezeen and the Los Angeles Times."
 
 ### 3. About <company> (optional)
 

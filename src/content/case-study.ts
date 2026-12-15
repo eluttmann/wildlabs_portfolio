@@ -63,7 +63,7 @@ export interface CaseStudy {
   tagline: string;
   role: string;
   /**
-   * "Highlights": three or four bullets for the skim reader, each what Eric did and what it changed, with the figure
+   * "Highlights": two to four bullets for the skim reader, each what Eric did and what it changed, with the figure
    * in bold. Set under the tagline, above "About <company>" and the hero (see docs/case-study-template.md, section 2).
    */
   highlights?: Rich[];

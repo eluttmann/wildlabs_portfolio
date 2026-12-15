@@ -23,13 +23,17 @@ export const pillar: CaseStudy = {
   tagline: "AI drawing and photo review for fire-safe & insurable homes.",
   role: "Founding Product Builder",
   highlights: [
-    "Designed a 0-to-1 AI tool that reviews engineering drawings.",
-    [{ text: "200,000 square feet", strong: true }, " of California homes evaluated for fire safety."],
-    ["Went from concept to revenue in ", { text: "four months", strong: true }, "."],
     [
-      "Helped clients save ",
+      "Designed and built a 0-to-1 AI tool that reviews engineering drawings, used to evaluate ",
+      { text: "200,000 square feet", strong: true },
+      " of California homes for fire safety.",
+    ],
+    [
+      "Went from concept to revenue in ",
+      { text: "four months", strong: true },
+      ", and helped clients save ",
       { text: "25% on insurance", strong: true },
-      ", on projects featured in Dezeen and the Los Angeles Times.",
+      " on projects featured in Dezeen and the Los Angeles Times.",
     ],
   ],
   about: {
