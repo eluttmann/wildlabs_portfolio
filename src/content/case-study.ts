@@ -29,8 +29,11 @@ export interface Figure {
 export type CaseStudyBlock =
   | { kind: "text"; heading?: string; paragraphs: Rich[] }
   | { kind: "list"; heading?: string; ordered?: boolean; items: ListItem[] }
-  /** Titled sub-points under one heading (Key design elements, Takeaways). */
-  | { kind: "points"; heading?: string; points: { title: string; ordered?: boolean; items: Rich[] }[] }
+  /**
+   * Titled sub-points under one heading (Key design elements, Takeaways). `intro` sets a paragraph above a point's
+   * items, e.g. a design challenge stated before the decisions that resolved it.
+   */
+  | { kind: "points"; heading?: string; points: { title: string; intro?: Rich; ordered?: boolean; items: Rich[] }[] }
   | { kind: "quotes"; heading?: string; quotes: { text: string; by: string }[] }
   /**
    * `measure` keeps tall media (phones) in the reading column; default spans the media width; `full` runs edge to

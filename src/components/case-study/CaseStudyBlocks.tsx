@@ -42,7 +42,12 @@ export function CaseStudyBlockView({ block }: { block: CaseStudyBlock }) {
             {block.points.map((point) => (
               <div key={point.title}>
                 <h3 className="mb-2 text-body-sm font-bold text-ink wide:text-body">{point.title}</h3>
-                {point.items.length === 1 && !point.ordered ? (
+                {point.intro && (
+                  <p className={`mb-3 ${body}`}>
+                    <RichText value={point.intro} />
+                  </p>
+                )}
+                {point.items.length === 1 && !point.ordered && !point.intro ? (
                   <p className={body}>
                     <RichText value={point.items[0]} />
                   </p>
