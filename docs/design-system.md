@@ -90,7 +90,7 @@ spaced `gap-16` (64px), `gap-24` (96px) from `wide` up.
 | `WorldCredit` | `src/components/world/WorldCredit.tsx` | "World model rendered via" and the provider's logo, in the 3D home's footer |
 | `GalleryExhibit` | `src/components/gallery/GalleryExhibit.tsx` | One project per screen; links to its page or outside site |
 | `Media` | `src/components/gallery/Media.tsx` | Image or silent looping video at the media's aspect ratio |
-| `CaseStudyPage` | `src/components/case-study/CaseStudyPage.tsx` | Compact nav, left-aligned title and tagline, optional "About <company>", hero, facts, blocks, next project |
+| `CaseStudyPage` | `src/components/case-study/CaseStudyPage.tsx` | Compact nav, left-aligned title and tagline, optional "Highlights" and "About <company>", hero, facts, blocks, next project |
 | `CaseStudyBlockView` | `src/components/case-study/CaseStudyBlocks.tsx` | Renders text, list, points, quotes, figure(s), chapter, impact, embed |
 | `ProjectCard` | `src/components/world/ProjectCard.tsx` | A project's glass card in the 3D world: its `cover` and `cardTitle` (else `title`) and role |
 | `ProjectWindow` | `src/components/world/ProjectWindow.tsx` | The window a card opens: cover, `title`, the exhibit's credits and description (with its link), and the case study link |
@@ -116,7 +116,8 @@ granite and grass.
 What a page says, and in what order, is in [`case-study-template.md`](./case-study-template.md). This section covers how it is built.
 
 1. Write `src/content/case-studies/<project>.ts` as a `CaseStudy` (types in `src/content/case-study.ts`). Optional
-   fields: `about` (`{ company, text }`, shown as "About <company>" under the tagline and above the hero),
+   fields: `highlights` (bullets shown as "Highlights" under the tagline, above "About <company>"), `about`
+   (`{ company, text }`, shown as "About <company>" under the tagline and above the hero),
    `hero`, `heroWidth` and `facts`.
 2. Attach it to the project in `src/content/projects.ts` as `caseStudy`.
 3. Add `src/app/(2d)/<path>/page.tsx` (copy an existing one). The gallery exhibit links there automatically.
