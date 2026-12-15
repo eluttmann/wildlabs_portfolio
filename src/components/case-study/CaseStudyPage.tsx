@@ -6,7 +6,7 @@ import { caseStudyByPath, caseStudyProjects } from "@/content/projects";
 
 export function caseStudyMetadata(path: string): Metadata {
   const project = caseStudyByPath(path);
-  return { title: `Wild Labs: ${project.title}`, description: `${project.title}: ${project.caseStudy.tagline}.` };
+  return { title: `Wild Labs: ${project.title}`, description: `${project.title}: ${project.caseStudy.tagline.replace(/\.$/, "")}.` };
 }
 
 /** A project page: slim nav and title, then the story in a reading column with media breaking out wider. */
