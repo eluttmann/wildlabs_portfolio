@@ -10,8 +10,8 @@ Code" at the end).
 
 ## Who reads it, and how
 
-1. **The skim (30 seconds).** A hiring manager, founder or investor reads the title, tagline, facts, headings, bold
-   sentences, captions and impact figures, and nothing else. **Those alone must tell the whole story.**
+1. **The skim (30 seconds).** A hiring manager, founder or investor reads the title, tagline, highlights, facts,
+   headings, bold sentences, captions and impact figures, and nothing else. **Those alone must tell the whole story.**
 2. **The read (3 to 5 minutes).** Someone deciding whether to talk to Eric reads the paragraphs, to learn how he thinks:
    what was hard, what he decided, and why.
 
@@ -26,16 +26,17 @@ heading when it says more (World Lens's chapter is "Down to the building").
 | # | Section | Required | Block (`case-study.ts`) | Answers |
 |---|---|---|---|---|
 | 1 | Opening | Yes | `tagline`, `hero`, `facts` | What is this, and what was my part? |
-| 2 | About <company> | Optional | `about` | Who was this for, and why does their scale matter? |
-| 3 | The problem | Yes | `text` | Who was stuck, on what, and what did it cost them? |
-| 4 | The solution | Yes | `text` + `figure` | What did we make, in one breath, and what does it look like? |
-| 5 | My role | Yes | `points` or `list` | What did I own, decide and ship? |
-| 6 | The design challenge | Yes | `points` | What was hard, and how did I resolve it? |
-| 7 | The work | Yes | `figure` / `figures` | What does the product look like in use? |
-| 8 | Chapter | Optional | `chapter` + blocks | What happened at a different scale, or in a second act? |
-| 9 | Proof | Optional | `quotes` | What did users or customers say, in their words? |
-| 10 | Impact | Yes | `impact` | What changed, in numbers I'm cleared to publish? |
-| 11 | Takeaways | Yes | `points` or `text` | What did I learn, and what would I do next? |
+| 2 | Highlights | Optional | `highlights` | What did I do, and what did it change, in four lines? |
+| 3 | About <company> | Optional | `about` | Who was this for, and why does their scale matter? |
+| 4 | The problem | Yes | `text` | Who was stuck, on what, and what did it cost them? |
+| 5 | The solution | Yes | `text` + `figure` | What did we make, in one breath, and what does it look like? |
+| 6 | My role | Yes | `points` or `list` | What did I own, decide and ship? |
+| 7 | The design challenge | Yes | `points` | What was hard, and how did I resolve it? |
+| 8 | The work | Yes | `figure` / `figures` | What does the product look like in use? |
+| 9 | Chapter | Optional | `chapter` + blocks | What happened at a different scale, or in a second act? |
+| 10 | Proof | Optional | `quotes` | What did users or customers say, in their words? |
+| 11 | Impact | Yes | `impact` | What changed, in numbers I'm cleared to publish? |
+| 12 | Takeaways | Yes | `points` or `text` | What did I learn, and what would I do next? |
 
 "Next project" closes the page automatically.
 
@@ -52,7 +53,23 @@ heading when it says more (World Lens's chapter is "Down to the building").
   "Product, design & engineering"), then **Years** (or **Year**), then the one fact that frames the work best
   (**Scale**, **Client**, **Team**, **Risks**).
 
-### 2. About <company> (optional)
+### 2. Highlights (optional)
+
+- The page's short version, for a reader who stops after the first screen: three or four bullets, each what Eric did
+  and what it changed. Heading: "Highlights".
+- Set it with the `highlights` field (a list of `Rich` items), not a block: the page renders it under the tagline,
+  above "About <company>" and the hero.
+- Start each bullet with a verb ("Designed", "Went from", "Helped"), since the page is about Eric; no "Eric" or "I".
+- Put the figure in bold (`{ text: "200,000 square feet", strong: true }`), so a skim of the bold alone still reads.
+- Cleared, sourced figures only, as in Impact. A figure can appear in both; Highlights is the summary, Impact the
+  full account.
+- Use it when the page's results would otherwise first appear far down; skip it when the tagline and facts already
+  carry the outcome.
+- Example: Pillar, "Designed a 0-to-1 AI tool that reviews engineering drawings." /
+  "**200,000 square feet** of California homes evaluated for fire safety." / "Went from concept to revenue in **four
+  months**." / "Helped clients save **25% on insurance**, on projects featured in Dezeen and the Los Angeles Times."
+
+### 3. About <company> (optional)
 
 - One sentence on the company the work was for: what it is, its scale, and one or two marks of credibility (a
   ranking, its backers). Heading: "About" and the company's name ("About LangChain").
@@ -63,7 +80,7 @@ heading when it says more (World Lens's chapter is "Down to the building").
 - Example: LangChain, "LangChain is an agent development platform with 350 million downloads a month, was on the
   Forbes AI 50 list and is backed by Sequoia and Google's CapitalG."
 
-### 3. The problem
+### 4. The problem
 
 - One or two short paragraphs. Name who was stuck, on what, and the stakes in money, time or risk.
 - **One bold sentence** carries the problem on its own for the skim reader.
@@ -72,20 +89,20 @@ heading when it says more (World Lens's chapter is "Down to the building").
 - Example: World Lens, "Real estate, supply chain and construction teams react to complex risks after they happen,
   **leaving millions of dollars of assets exposed.**"
 
-### 4. The solution
+### 5. The solution
 
 - One paragraph: what the product does, in plain words, from the user's side.
 - Follow it with the product in action: a figure (ideally a short loop) that shows the core idea working.
 - No feature lists here; the work section shows features.
 
-### 5. My role
+### 6. My role
 
 - What Eric personally owned, decided and shipped, in 3 to 5 titled points, each led by a verb ("Designed …",
   "Built …", "Set …"). This is the section a reader is looking for; never leave it implied by the facts row.
 - Name the team around the work honestly ("with a team of 3 engineers").
 - Earlier pages call this "Role: Founding Product Designer" or "What I shipped"; new pages use **"My role"**.
 
-### 6. The design challenge
+### 7. The design challenge
 
 - 2 to 4 titled points. Each one names a **tension** (two things that pull against each other), then the
   **decision** and why.
@@ -93,32 +110,32 @@ heading when it says more (World Lens's chapter is "Down to the building").
 - Rules of style are not design challenges. "Say money in words, not signs" belongs inside a point about trust, not on
   its own.
 
-### 7. The work
+### 8. The work
 
 - Figures that show the product in use, in story order. Pair related views with `figures`.
 - **Every caption says what to notice**, in one sentence, so the captions alone retell the page. Yes: "Every
   feature an insurer asks about, found on the home and explained in a line." No: "The dashboard."
 - A short heading may introduce a group of figures ("Down to the building", "Proving it in Hawaii").
 
-### 8. Chapter (optional)
+### 9. Chapter (optional)
 
 - A second act: a shift in scale (city to building, one home to a neighborhood), a second product, or a later version.
 - Opens with `chapter` (a hairline and a large title), then one paragraph saying **why this act matters to the
   problem**, then its figures. Tie it back to the problem in the first sentence.
 
-### 9. Proof (optional)
+### 10. Proof (optional)
 
 - Short quotes from real users or customers, attributed by role and place ("Facilities director, a university campus"), never invented or
   paraphrased into quotation marks.
 
-### 10. Impact
+### 11. Impact
 
 - Two or three figures, each large, with what it means in words beneath: "80,000" / "monthly active users".
 - **Only figures Eric has cleared to publish.** Record who cleared them and when in the file's header comment.
 - Never a `+`, `−` or `≈` on a figure. Say direction and approximation in the label ("about 200 homes", "a third
   faster").
 
-### 11. Takeaways
+### 12. Takeaways
 
 - 2 or 3 lessons, each one sentence of what was learned and one of how it changed the next decision. Honest beats
   heroic: what didn't work, and what Eric would do next, is the most credible part of the page.
@@ -146,7 +163,7 @@ heading when it says more (World Lens's chapter is "Down to the building").
 
 ## Before opening a PR
 
-- [ ] The skim test: read only the tagline, facts, headings, bold sentences, captions and impact. Does it tell the story?
+- [ ] The skim test: read only the tagline, highlights, facts, headings, bold sentences, captions and impact. Does it tell the story?
 - [ ] All required sections are present, in order.
 - [ ] "My role" says what Eric decided and shipped, with verbs.
 - [ ] Each design challenge names a tension and a decision.
@@ -167,6 +184,7 @@ export const project: CaseStudy = {
   path: "project",
   tagline: "<What a user can now do, in one sentence.>",
   role: "<Role>",
+  // Optional: highlights: ["<Verb-first: what you did>", ["<What it changed:> ", { text: "<figure>", strong: true }]],
   // Optional: about: { company: "<Company>", text: "<One cited sentence of company context.>" },
   hero: { media: { /* place or product in motion */ } /* , fit: "fit" for an interface */ },
   facts: [

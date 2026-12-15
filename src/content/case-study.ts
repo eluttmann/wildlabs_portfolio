@@ -60,8 +60,13 @@ export interface CaseStudy {
   tagline: string;
   role: string;
   /**
+   * "Highlights": three or four bullets for the skim reader, each what Eric did and what it changed, with the figure
+   * in bold. Set under the tagline, above "About <company>" and the hero (see docs/case-study-template.md, section 2).
+   */
+  highlights?: Rich[];
+  /**
    * "About <company>": one cited sentence on the company the work was for, set under the tagline and above the
-   * hero. Only when the company is notable to a reader (see docs/case-study-template.md, section 2).
+   * hero. Only when the company is notable to a reader (see docs/case-study-template.md, section 3).
    */
   about?: { company: string; text: Rich };
   /** Plays under the title, before any text: the place, or the product in motion. */
