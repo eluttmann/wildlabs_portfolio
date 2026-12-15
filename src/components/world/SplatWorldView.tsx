@@ -104,7 +104,7 @@ export function SplatWorldView({ world, children }: { world: SplatWorld; childre
       </nav>
       {/* Over the footer, under the top bar (children), which turns ink while the opening is up. */}
       {world.opening && (
-        <WorldOpening loaded={loaded} failed={status === "error"} progress={progress} onGone={openingGone} />
+        <WorldOpening loaded={loaded} worldReady={status === "ready"} failed={status === "error"} progress={progress} onGone={openingGone} />
       )}
       {children}
       {project && <ProjectWindow key={project.slug} project={project} onClose={close} />}
