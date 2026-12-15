@@ -115,12 +115,13 @@ export const yosemitePhotoPlusV2: SplatWorld = {
   backdrop:
     "https://zxnwq2jadfb7nyua.public.blob.vercel-storage.com/worlds/yosemite-meadow/backdrop-8k-14NitNtWnjtGm2Yj8mKZOLYyY8ezdi.webp",
   localBackdrop: "backdrop-8k.webp",
-  // Captured from the live scene at 2400 × 800 (heading 35°, pitch 2°, 60° vertical), WebP q72 (Dec 13). Recapture it
-  // whenever the world, heading, pitch or field of view changes, or the hand-over from photo to world will jump.
+  // Captured from the live scene at 2400 × 800 (heading 35°, pitch 2°, 60° vertical), WebP q72, with the portals (cards)
+  // in it so the projects show from the first second (Dec 14). Recapture it whenever the world, heading, pitch, field
+  // of view or a front-row card changes, or the hand-over from photo to world will jump.
   poster: {
     src: "/renders/yosemite-arrival.webp",
     placeholder:
-      "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAAAwBQCdASowABAAPsFOn0unpKKhtUgA8BgJagCxHoMxhsVUKOGFXx2MymZyknk9S273sAD+3W+hnG/t6Dt6/MEzp2EOGkZdwYD/HIkpXJ/Giuh7IFJzN9fs+stvmwMyz0Yx/cDbCoeGVzhQW3HkJlXtpG/w21Iz0JQu+S2U2p8wlOjLwLvdSYU3RQHKxqWb7UQR06eTD7mblVO7+yxPgoFcPSOz6CeM6X0MBNqVmYo4jZzoY6h6Uma+zEVZo+F87/7S77oYPG6VoVWRcAA=",
+      "data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAABQBgCdASowABAAPslSoUunpKMhtVgIAPAZCWoAtwFBUxTBNRiqfQAFTYuan/vVzUprNjhON4J0/85ggAD+6iK6sKp5z9y6g8UCap7WY+IZJiWJwRhwnoGVdjfCFu6jjXmonEQ7VQBxybSJK8PLhl6sha2cjLPMMpdBBQYpSnMy2lVfPE1igRr3caeqIDcHja+7bW7S1KHApbOzhYEAq6ZF6iVIRLbehWSL8ELw263pNwy+rKNzilVNWmXwOnkesUWVg9/ZQw7JshHVBbhuBhWcaEhqMNW/Qp2pSNmooLpFpWqBcyXt4wBsZeCRpsROgAA=",
   },
 };
 

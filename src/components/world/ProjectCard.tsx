@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import {
   CanvasTexture,
@@ -158,7 +158,7 @@ function paintFace(ctx: CanvasRenderingContext2D, project: Project, size: CardSi
   ctx.fillText(project.role, textX, titleY + px(0.058), maxW);
 }
 
-function useFaceTexture(project: Project, size: CardSize) {
+function useFaceTexture(project: Project, size: CardSize, onPainted?: () => void) {
   const invalidate = useThree((s) => s.invalidate);
   const anisotropy = useThree((s) => s.gl.capabilities.getMaxAnisotropy());
   const { texture, ctx } = useMemo(() => {
@@ -176,7 +176,10 @@ function useFaceTexture(project: Project, size: CardSize) {
     paintFace(ctx, project, size, null);
     markDirty(texture);
     const cover = projectCover(project);
-    if (!cover) return;
+    if (!cover) {
+      onPainted?.();
+      return;
+    }
     let live = true;
     const img = new Image();
     img.decoding = "async";
@@ -185,12 +188,15 @@ function useFaceTexture(project: Project, size: CardSize) {
       paintFace(ctx, project, size, img);
       markDirty(texture);
       invalidate();
+      onPainted?.();
     };
+    // A missing image still counts as done, so the loading status never waits forever.
+    img.onerror = () => live && onPainted?.();
     img.src = cover.src;
     return () => {
       live = false;
     };
-  }, [ctx, project, size, texture, invalidate]);
+  }, [ctx, project, size, texture, invalidate, onPainted]);
 
   useEffect(() => () => texture.dispose(), [texture]);
   return texture;
@@ -254,13 +260,15 @@ interface ProjectCardProps {
   lite: boolean;
   phase: number;
   onSelect: (slug: string) => void;
+  /** The card's face has its image (or has none): the home's "Loading portals…" waits for every card. */
+  onPainted?: (slug: string) => void;
 }
 
 const toCamera = new Vector3();
 const forward = new Vector3();
 const local = new Vector3();
 
-export function ProjectCard({ project, position, selected, lite, phase, onSelect }: ProjectCardProps) {
+export function ProjectCard({ project, position, selected, lite, phase, onSelect, onPainted }: ProjectCardProps) {
   const root = useRef<Group>(null);
   const body = useRef<Group>(null);
   const mediaMesh = useRef<Mesh>(null);
@@ -271,7 +279,8 @@ export function ProjectCard({ project, position, selected, lite, phase, onSelect
   const format: CoverFormat = cover?.format ?? "landscape";
   const size = SIZES[format];
   const { glass, face, media } = cardGeometry(format);
-  const texture = useFaceTexture(project, size);
+  const painted = useCallback(() => onPainted?.(project.slug), [onPainted, project.slug]);
+  const texture = useFaceTexture(project, size, painted);
   const clip = useCardVideo(cover?.video);
   const tint = regionColor[project.region];
 

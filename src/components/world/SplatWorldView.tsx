@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { projectBySlug } from "@/content/projects";
-import type { WorldStatus } from "./SplatWorldScene";
+import type { WorldProgress, WorldStatus } from "./SplatWorldScene";
 import { markLoad } from "./loadMarks";
 import { ProjectWindow } from "./ProjectWindow";
 import { WorldPoster } from "./WorldPoster";
 import { RESET_VIEW_EVENT } from "./ResetViewButton";
 import { WorldCredit } from "./WorldCredit";
+import { WorldLoadStatus } from "./WorldLoadStatus";
 import type { SplatWorld } from "./worlds";
 
 const SplatWorldScene = dynamic(() => import("./SplatWorldScene"), { ssr: false });
@@ -35,6 +36,11 @@ export function SplatWorldView({
   children?: ReactNode;
 }) {
   const [status, setStatus] = useState<WorldStatus>("loading");
+  const [progress, setProgress] = useState<WorldProgress>({ splats: 0, backdrop: 0 });
+  const report = useCallback((p: Partial<WorldProgress>) => setProgress((prev) => ({ ...prev, ...p })), []);
+  // The cards have painted their images: the poster (which shows them) can hand over without a dip.
+  const [portalsReady, setPortalsReady] = useState(false);
+  const portals = useCallback(() => setPortalsReady(true), []);
   const [moved, setMoved] = useState(false);
   const markMoved = useCallback(() => {
     setMoved(true);
@@ -74,21 +80,26 @@ export function SplatWorldView({
       <SplatWorldScene
         world={world}
         onStatus={setStatus}
+        onProgress={report}
+        onPortalsReady={portals}
         selected={selected}
         onSelect={select}
         onArrive={arrive}
         resetSignal={resetSignal}
         onMoved={markMoved}
       />
-      {world.poster && <WorldPoster poster={world.poster} hidden={status === "ready"} />}
+      {world.poster && <WorldPoster poster={world.poster} hidden={status === "ready" && portalsReady} />}
       {intro && (
         <div
           aria-hidden={!showIntro}
-          className={`pointer-events-none absolute inset-x-0 top-[16svh] flex tablet:top-[12svh] justify-center px-6 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none ${
+          className={`pointer-events-none absolute inset-x-0 top-[16svh] flex flex-col items-center gap-7 tablet:top-[12svh] px-6 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none ${
             showIntro ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
           }`}
         >
           {intro}
+          {/* Under the headline so it's the first thing read (Eric, Dec 14); only over a poster, which shows from the
+              first byte. Worlds without one keep the centred message below. */}
+          {world.poster && <WorldLoadStatus status={status} progress={progress} portalsReady={portalsReady} />}
         </div>
       )}
       {message && (

@@ -30,15 +30,26 @@ import type { SplatRes, SplatWorld } from "./worlds";
 
 export type WorldStatus = "loading" | "ready" | "error";
 
+/** How far the world's first load has come, 0 to 1 for each part (`ready` follows once both are 1). */
+export interface WorldProgress {
+  splats: number;
+  backdrop: number;
+}
+
 interface SceneProps {
   world: SplatWorld;
   res: SplatRes;
   onStatus: (status: WorldStatus) => void;
+  onProgress?: (progress: Partial<WorldProgress>) => void;
 }
 
 export interface SplatWorldSceneProps {
   world: SplatWorld;
   onStatus: (status: WorldStatus) => void;
+  /** Download progress of the first splats and the backdrop, for the loading status under the headline. */
+  onProgress?: (progress: Partial<WorldProgress>) => void;
+  /** Every card has painted its image (or PORTALS_FALLBACK_MS after ready): the poster can fade into the live world. */
+  onPortalsReady?: () => void;
   /** The card the camera is flying to, or null to walk. */
   selected: string | null;
   onSelect: (slug: string) => void;
@@ -62,8 +73,12 @@ function pickRes(): { first: SplatRes; final: SplatRes } {
   return { first: "500k", final: window.matchMedia("(max-width: 767px)").matches ? "500k" : "full_res" };
 }
 
-function makeMesh(url: string, world: SplatWorld) {
-  const m = new SplatMesh({ url, fileType: SplatFileType.SPZ });
+function makeMesh(url: string, world: SplatWorld, onProgress?: (fraction: number) => void) {
+  const m = new SplatMesh({
+    url,
+    fileType: SplatFileType.SPZ,
+    onProgress: onProgress && ((e: ProgressEvent) => e.lengthComputable && onProgress(e.loaded / e.total)),
+  });
   m.quaternion.set(1, 0, 0, 0);
   m.scale.setScalar(world.metricScale);
   m.position.set(0, world.groundOffset, 0);
@@ -149,6 +164,38 @@ function backdropUrl(world: SplatWorld) {
   return process.env.NODE_ENV === "development" ? `/spikes/splats/${world.id}/${world.backdrop}` : null;
 }
 
+/**
+ * Loads the backdrop like TextureLoader, but streams it first so its progress can be shown. The bytes become a blob URL
+ * that TextureLoader decodes exactly as before; if streaming fails, TextureLoader fetches the URL itself.
+ */
+async function loadBackdrop(src: string, onProgress?: (fraction: number) => void) {
+  try {
+    const res = await fetch(src);
+    const total = Number(res.headers.get("content-length")) || 0;
+    if (!res.ok || !res.body) throw new Error(`backdrop ${res.status}`);
+    const reader = res.body.getReader();
+    const parts: Uint8Array[] = [];
+    let loaded = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value);
+      loaded += value.length;
+      if (total) onProgress?.(Math.min(1, loaded / total));
+    }
+    const blobUrl = URL.createObjectURL(new Blob(parts as BlobPart[], { type: res.headers.get("content-type") ?? "" }));
+    try {
+      return await new TextureLoader().loadAsync(blobUrl);
+    } finally {
+      URL.revokeObjectURL(blobUrl);
+    }
+  } catch {
+    return new TextureLoader().loadAsync(src).catch(() => null);
+  } finally {
+    onProgress?.(1);
+  }
+}
+
 const nextFrames = (n: number) =>
   new Promise<void>((resolve) => {
     const tick = (left: number) => (left <= 0 ? resolve() : requestAnimationFrame(() => tick(left - 1)));
@@ -168,7 +215,7 @@ function cardCentroid(world: SplatWorld) {
  * Once loaded, the splats are rendered into an environment map so the glass cards reflect the valley.
  * The cards mount only after that, so they never appear in their own reflections.
  */
-function Splats({ world, res, upgrade, look, onStatus }: SceneProps & { upgrade: SplatRes; look: Look }) {
+function Splats({ world, res, upgrade, look, onStatus, onProgress }: SceneProps & { upgrade: SplatRes; look: Look }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const invalidate = useThree((s) => s.invalidate);
@@ -183,7 +230,19 @@ function Splats({ world, res, upgrade, look, onStatus }: SceneProps & { upgrade:
     [gl, invalidate, look],
   );
   const url = splatUrl(world, res);
-  const mesh = useMemo(() => (url ? makeMesh(url, world) : null), [url, world]);
+  // Progress travels on its own channel, so a new callback never rebuilds the mesh (and reloads the world).
+  const progressBus = useMemo(() => new EventTarget(), []);
+  const emit = useCallback(
+    (p: Partial<WorldProgress>) => progressBus.dispatchEvent(new CustomEvent<Partial<WorldProgress>>("progress", { detail: p })),
+    [progressBus],
+  );
+  useEffect(() => {
+    if (!onProgress) return;
+    const listen = (e: Event) => onProgress((e as CustomEvent<Partial<WorldProgress>>).detail);
+    progressBus.addEventListener("progress", listen);
+    return () => progressBus.removeEventListener("progress", listen);
+  }, [progressBus, onProgress]);
+  const mesh = useMemo(() => (url ? makeMesh(url, world, (splats) => emit({ splats })) : null), [url, world, emit]);
   const [shown, setShown] = useState(false);
 
   // Once the first resolution is on screen, load the final one hidden beside it and swap in a single frame.
@@ -244,7 +303,7 @@ function Splats({ world, res, upgrade, look, onStatus }: SceneProps & { upgrade:
         const backdrop = look.backdrop && backdropUrl(world);
         if (backdrop) {
           // The sharp panorama at infinity replaces the far splats: mountains barely move within a few metres.
-          const texture = await new TextureLoader().loadAsync(backdrop).catch(() => null);
+          const texture = await loadBackdrop(backdrop, (b) => emit({ backdrop: b }));
           if (cancelled) return;
           if (texture) {
             texture.mapping = EquirectangularReflectionMapping;
@@ -254,6 +313,7 @@ function Splats({ world, res, upgrade, look, onStatus }: SceneProps & { upgrade:
             markLoad("photo");
           }
         }
+        emit({ splats: 1, backdrop: 1 });
         onStatus("ready");
         markLoad("ready");
         if (!upgradeUrl) markLoad("full");
@@ -264,7 +324,7 @@ function Splats({ world, res, upgrade, look, onStatus }: SceneProps & { upgrade:
       cancelled = true;
       mesh.dispose();
     };
-  }, [mesh, spark, scene, world, look, onStatus, upgradeUrl]);
+  }, [mesh, spark, scene, world, look, onStatus, upgradeUrl, emit]);
 
   // Fade out splats beyond `look.cull` metres so the backdrop shows through where the splats would smear.
   const cull = useMemo(() => {
@@ -542,9 +602,14 @@ function CameraRig({
   );
 }
 
+/** Don't let a slow card image hold the poster and the loading status for long. */
+const PORTALS_FALLBACK_MS = 4000;
+
 export default function SplatWorldScene({
   world,
   onStatus,
+  onProgress,
+  onPortalsReady,
   selected,
   onSelect,
   onArrive,
@@ -560,6 +625,26 @@ export default function SplatWorldScene({
     },
     [onStatus],
   );
+  // Which cards have painted their faces; once all have, the portals are ready.
+  const paintedCards = useRef(new Set<string>());
+  const portalsReported = useRef(false);
+  const reportPortals = useCallback(() => {
+    if (portalsReported.current) return;
+    portalsReported.current = true;
+    onPortalsReady?.();
+  }, [onPortalsReady]);
+  const cardPainted = useCallback(
+    (slug: string) => {
+      paintedCards.current.add(slug);
+      if (world.cards.every((c) => !projectBySlug[c.slug] || paintedCards.current.has(c.slug))) reportPortals();
+    },
+    [world.cards, reportPortals],
+  );
+  useEffect(() => {
+    if (!ready) return;
+    const t = window.setTimeout(reportPortals, PORTALS_FALLBACK_MS);
+    return () => window.clearTimeout(t);
+  }, [ready, reportPortals]);
   const [look] = useState(pickLook);
   const [camera] = useState(() => pickView(world, look));
   const [lite] = useState(() => window.matchMedia("(max-width: 767px)").matches);
@@ -574,7 +659,7 @@ export default function SplatWorldScene({
       {/* No scene background until the world loads: the transparent canvas shows the gallery white behind it. */}
       <ambientLight intensity={0.4} />
 
-      <Splats world={world} res={res.first} upgrade={res.final} look={look} onStatus={report} />
+      <Splats world={world} res={res.first} upgrade={res.final} look={look} onStatus={report} onProgress={onProgress} />
 
       {ready &&
         world.cards.map((o, i) => {
@@ -589,6 +674,7 @@ export default function SplatWorldScene({
               lite={lite}
               phase={i * 1.7}
               onSelect={onSelect}
+              onPainted={cardPainted}
             />
           );
         })}
