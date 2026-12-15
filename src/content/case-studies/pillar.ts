@@ -87,7 +87,7 @@ export const pillar: CaseStudy = {
       kind: "text",
       heading: "The solution",
       paragraphs: [
-        "Pillar turns the photos on a homeowner's phone and the architectural drawings they already have into proof an insurer can read. AI checks the home against the standards insurers trust, the Insurance Institute for Business & Home Safety (IBHS) Wildfire Prepared Home for fire and FORTIFIED for wind, then says what already meets the standard, what's left to do, what it costs, and how to pay for it.",
+        "Homeowners upload engineering drawings or photos to evaluate which components of their home are built fire-safe, then share the results with insurers. AI recommends engineering adjustments connected to their location on the home, and says what already meets the standard, what it costs and the financing to pay for it.",
       ],
     },
     {
@@ -132,7 +132,7 @@ export const pillar: CaseStudy = {
         {
           title: "Designed the AI plan review",
           items: [
-            "It reads a home's drawings against the IBHS standard, requirement by requirement, and returns a punch list: what already meets the standard, and the recommended steps, as a report a homeowner can download.",
+            "It reads a home's drawings against the Insurance Institute for Business & Home Safety standard, requirement by requirement, and returns a punch list: what already meets the standard, and the recommended steps, as a report a homeowner can download.",
           ],
         },
         {
