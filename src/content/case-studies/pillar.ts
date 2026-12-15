@@ -15,6 +15,8 @@ import type { CaseStudy } from "@/content/case-study";
  *
  * The design challenge is Eric's own (Dec 15, 2026), replacing the four drafted from product docs.
  *
+ * Hero: Pillar's walkthrough screen, from Eric's own screenshot (Dec 15, 2026), cropped to the app.
+ *
  * To confirm with Eric: "My role" wording (and the team line), and the three takeaways, which read his documented
  * decisions as lessons.
  */
@@ -43,14 +45,16 @@ export const pillar: CaseStudy = {
       "'s spatial AI software helps homeowners build disaster-safe and insurable homes in high risk areas like California and Florida. Pillar AI evaluates components against fire safe and hurricane physical engineering standards.",
     ],
   },
+  heroWidth: "media",
   hero: {
     media: {
       kind: "image",
-      src: "/projects/pillar/cover.webp",
-      alt: "A white stucco home with a clay tile roof and fire-resistant planting below the mountains",
-      width: 1600,
-      height: 900,
+      src: "/work/pillar/walkthrough.webp",
+      alt: "Pillar's walkthrough of a fire-safe home: hotspots on the house, an ember-resistant vent opened up close, and the first of four steps",
+      width: 2160,
+      height: 1244,
     },
+    fit: "fit",
   },
   facts: [
     { label: "Role", value: "Founding Product Builder" },
