@@ -20,7 +20,7 @@ Write for the skim first. Then make every paragraph earn the read.
 ## The structure
 
 Sections in this order. **Required** ones appear on every page. **Optional** ones appear when the project has the
-material. Headings are plain and literal ("The problem", not "Setting the stage"); a section may use a more specific
+material. Headings are plain and literal ("User problem", not "Setting the stage"); a section may use a more specific
 heading when it says more (World Lens's chapter is "Down to the building").
 
 | # | Section | Required | Block (`case-study.ts`) | Answers |
@@ -28,7 +28,7 @@ heading when it says more (World Lens's chapter is "Down to the building").
 | 1 | Opening | Yes | `tagline`, `facts`, `hero` | What is this, and what was my part? |
 | 2 | Highlights | Optional | `highlights` | What did I do, and what did it change, in a few lines? |
 | 3 | About <company> | Optional | `about` | Who was this for, and why does their scale matter? |
-| 4 | The problem | Yes | `text` | Who was stuck, on what, and what did it cost them? |
+| 4 | User problem | Yes | `text` | Who was stuck, on what, and what did it cost them? |
 | 5 | The solution | Yes | `text` + `figure` | What did we make, in one breath, and what does it look like? |
 | 6 | My role | Yes | `points` or `list` | What did I own, decide and ship? |
 | 7 | The design challenge | Yes | `points` | What was hard, and how did I resolve it? |
@@ -80,7 +80,7 @@ heading when it says more (World Lens's chapter is "Down to the building").
 - Example: LangChain, "LangChain is an agent development platform with 350 million downloads a month, was on the
   Forbes AI 50 list and is backed by Sequoia and Google's CapitalG."
 
-### 4. The problem
+### 4. User problem
 
 - One or two short paragraphs. Name who was stuck, on what, and the stakes in money, time or risk.
 - **One bold sentence** carries the problem on its own for the skim reader.
@@ -194,7 +194,7 @@ export const project: CaseStudy = {
     { label: "<Scale | Client | Team | …>", value: "<…>" },
   ],
   blocks: [
-    { kind: "text", heading: "The problem", paragraphs: [/* who, what, stakes; one bold sentence */] },
+    { kind: "text", heading: "User problem", paragraphs: [/* who, what, stakes; one bold sentence */] },
     { kind: "text", heading: "The solution", paragraphs: [/* one paragraph */] },
     { kind: "figure", figure: { media: { /* product in action */ }, caption: "<What to notice>" } },
     { kind: "points", heading: "My role", points: [/* 3 to 5, verb first */] },

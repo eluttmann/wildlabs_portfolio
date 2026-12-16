@@ -27,7 +27,7 @@ export const worldLens: CaseStudy = {
   blocks: [
     {
       kind: "text",
-      heading: "The problem",
+      heading: "User problem",
       paragraphs: [
         [
           "Real estate, supply chain and construction teams react to complex risks after they happen, ",

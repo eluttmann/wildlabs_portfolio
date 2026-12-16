@@ -28,7 +28,7 @@ export const marble: CaseStudy = {
   blocks: [
     {
       kind: "text",
-      heading: "The problem",
+      heading: "User problem",
       paragraphs: [
         [
           "The people who run campuses and public land invest ",
