@@ -10,7 +10,7 @@ import type { CaseStudy } from "@/content/case-study";
  */
 export const langchain: CaseStudy = {
   path: "langchain",
-  tagline: "A studio where developers watch AI agents reason through loops and workflows.",
+  tagline: "Visualize and debug complex AI agent loops.",
   role: "Product design for LangGraph Studio",
   about: {
     company: "LangChain",
