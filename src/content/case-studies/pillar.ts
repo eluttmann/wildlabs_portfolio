@@ -181,19 +181,6 @@ export const pillar: CaseStudy = {
       },
     },
     {
-      kind: "figure",
-      figure: {
-        media: {
-          kind: "image",
-          src: "/work/pillar/features.webp",
-          alt: "A stucco home with labels on its roof, vents, wall base and the defensible space around it",
-          width: 1572,
-          height: 819,
-        },
-        caption: "Every feature an insurer asks about, found on the home and explained in a line.",
-      },
-    },
-    {
       kind: "points",
       heading: "The design challenge",
       points: [
