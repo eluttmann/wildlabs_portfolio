@@ -125,9 +125,9 @@ heading when it says more (World Lens's chapter is "Down to the building").
 - A second act: a shift in scale (city to building, one home to a neighborhood), a second product, or a later version.
 - Opens with `chapter` (a hairline and a large title), then one paragraph saying **why this act matters to the
   problem**, then its figures. Tie it back to the problem in the first sentence.
-- When the chapter is related work rather than the same story, give it a `subtitle` under the title (Pillar's
-  "Other Pillar work") and place it after Impact, so its figures aren't read as this project's results. The subtitle
-  goes under the title, never above it as an eyebrow.
+- When the chapter is related work rather than the same story, give it an `eyebrow` above the title (Pillar's
+  "Other Pillar work") and place it after Impact, so its figures aren't read as this project's results. This is the
+  only eyebrow the template allows.
 
 ### 10. Proof (optional)
 
@@ -157,7 +157,8 @@ heading when it says more (World Lens's chapter is "Down to the building").
   exempt.
 - **US spelling**, as across the site: "color", "neighborhood", "organizing".
 - **Numbers in words around them**: no `+`, `−` or `≈` on figures, in body copy or impact.
-- **No eyebrows** (small labels above a heading). Lead with the heading.
+- **No eyebrows** (small labels above a heading). Lead with the heading. One exception: a related-work chapter's
+  `eyebrow` (section 9).
 - **First person for Eric's part** ("I designed …") and "we" for the team's.
 - **Permissions:** partner names, logos and partner-made media appear only with permission. Show nobody's private
   address, permit set or personal data. Blur or omit baked-in third-party credits Eric hasn't cleared.
@@ -175,7 +176,7 @@ heading when it says more (World Lens's chapter is "Down to the building").
 - [ ] Each design challenge names a tension and a decision.
 - [ ] Every caption says what to notice.
 - [ ] Every fact and figure has a source in the header comment; impact figures are cleared.
-- [ ] Acronyms expanded, US spelling, no `+`/`−`/`≈`, no eyebrows.
+- [ ] Acronyms expanded, US spelling, no `+`/`−`/`≈`, no eyebrows (except a related-work chapter's).
 - [ ] No partner branding, private addresses or personal data without permission.
 - [ ] Media follows `design-system.md` (WebP/MP4 sizes; places crop, interfaces fit).
 - [ ] `pnpm check` passes, and the page reads well at 1440×900 and on a phone.

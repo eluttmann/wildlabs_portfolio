@@ -20,7 +20,8 @@ widths and breakpoints are DOM-only.
 4. **Quiet colour.** Black, two greys, white. The one accent is link blue, and only on inline links.
 5. **Say it in words.** No `+`, `−` or `≈` on figures ("more than 250 interviews"), and spell out domain
    acronyms on first use.
-6. **No eyebrows.** Lead with the headline. Labels on links and figures ("Next project", captions) are fine.
+6. **No eyebrows.** Lead with the headline. Labels on links and figures ("Next project", captions) are fine. One
+   exception: a case-study chapter about related work may carry one, in the fact-label style ("Other Pillar work").
 7. **One 24px frame.** The home's first screen sits in an even 24px frame on every edge, at every size: the full
    nav's row is pinned 24px from the top with the painting, toggle and ABOUT hanging from that one top line, and
    the hero's bottom row (ワイルド, ERIC LUTTMANN, © 2026) sits 24px from the bottom on the same side edges (Dec 13).
