@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BIO_LINES, HEADLINE_LINES } from "@/content/site";
+import { Headline } from "@/components/shell/Headline";
+import { BIO_LINES } from "@/content/site";
 import type { WorldProgress } from "./SplatWorldScene";
 
 /** The headline alone, then the bio if the world is still loading (Eric, Dec 15). */
@@ -59,23 +60,19 @@ export function WorldOpening({
         gone ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      <div className="grid h-full place-items-center px-6">
+      {/* The copy is centred between the top bar and the loading bar, and sized by the screen's height as well as its
+          width, so the bio's three paragraphs always fit, down to an iPhone with Safari's toolbars up (Eric, Dec 16). */}
+      <div className="grid h-full place-items-center px-6 pt-[15svh] pb-[20svh] tablet:pt-[12svh]">
         {/* The headline is the page's sr-only h1 already, so it's hidden from screen readers here. */}
-        <p
+        <Headline
           aria-hidden
-          className={`[grid-area:1/1] w-[344px] max-w-full -translate-y-[4svh] text-center text-[28px] leading-[1.2] font-bold tracking-[0.02em] uppercase transition-opacity duration-500 motion-reduce:transition-none tablet:w-[640px] tablet:text-[40px] ${
+          className={`[grid-area:1/1] transition-opacity duration-500 motion-reduce:transition-none ${
             bioShown ? "opacity-0" : "opacity-100"
           }`}
-        >
-          {HEADLINE_LINES.map((line) => (
-            <span key={line} className="tablet:block">
-              {line}{" "}
-            </span>
-          ))}
-        </p>
+        />
         <p
           aria-hidden={!bioShown}
-          className={`[grid-area:1/1] w-[80%] -translate-y-[4svh] space-y-[1.1em] text-[28px] leading-[1.1] font-medium transition-opacity delay-300 duration-700 motion-reduce:transition-none tablet:w-[73%] tablet:text-[48px] ${
+          className={`[grid-area:1/1] w-[86%] space-y-[0.9em] text-[clamp(18px,min(5.4vw,3.1svh),28px)] leading-[1.15] font-medium transition-opacity delay-300 duration-700 motion-reduce:transition-none tablet:w-[73%] tablet:space-y-[1.1em] tablet:text-[clamp(28px,min(4.2vw,5.2svh),48px)] tablet:leading-[1.1] ${
             bioShown && !bioRead ? "opacity-100" : "opacity-0"
           }`}
         >
