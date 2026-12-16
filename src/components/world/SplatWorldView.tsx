@@ -24,11 +24,24 @@ const STATUS_COPY: Record<WorldStatus, string | null> = {
  * card flies the camera up to it, then opens the project's window; closing it flies the camera back. Children overlay
  * the world.
  */
-export function SplatWorldView({ world, children }: { world: SplatWorld; children?: ReactNode }) {
+export function SplatWorldView({
+  world,
+  intro,
+  children,
+}: {
+  world: SplatWorld;
+  /** Shown over the world from the starting viewpoint once it's drawn; fades for good at the visitor's first move. */
+  intro?: ReactNode;
+  children?: ReactNode;
+}) {
   const [status, setStatus] = useState<WorldStatus>("loading");
   const [progress, setProgress] = useState<WorldProgress>({ splats: 0, backdrop: 0 });
   const report = useCallback((p: Partial<WorldProgress>) => setProgress((prev) => ({ ...prev, ...p })), []);
-  const markMoved = useCallback(() => markLoad("moved"), []);
+  const [moved, setMoved] = useState(false);
+  const markMoved = useCallback(() => {
+    setMoved(true);
+    markLoad("moved");
+  }, []);
   const [selected, setSelected] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   // With the opening on screen, loading needs no words of its own.
@@ -36,6 +49,8 @@ export function SplatWorldView({ world, children }: { world: SplatWorld; childre
   // The world shows as soon as it's drawn; the cards fade in as their images arrive.
   const loaded = status === "ready";
   const openingUp = !!world.opening && !loaded && status !== "error";
+  // The headline over the sky once the world is drawn, as before the opening (Eric, Dec 16).
+  const showIntro = !moved && status === "ready";
   const project = open ? projectBySlug[open] : null;
 
   const select = useCallback((slug: string) => setSelected((s) => s ?? slug), []);
@@ -72,6 +87,16 @@ export function SplatWorldView({ world, children }: { world: SplatWorld; childre
         resetSignal={resetSignal}
         onMoved={markMoved}
       />
+      {intro && (
+        <div
+          aria-hidden={!showIntro}
+          className={`pointer-events-none absolute inset-x-0 top-[16svh] flex justify-center px-6 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none tablet:top-[12svh] ${
+            showIntro ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
+          }`}
+        >
+          {intro}
+        </div>
+      )}
       {message && (
         <div className="pointer-events-none absolute inset-0 grid place-items-center text-[11px] uppercase tracking-[0.16em] text-ink-3">
           {message}
