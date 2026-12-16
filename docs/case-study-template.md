@@ -25,7 +25,7 @@ heading when it says more (World Lens's chapter is "Down to the building").
 
 | # | Section | Required | Block (`case-study.ts`) | Answers |
 |---|---|---|---|---|
-| 1 | Opening | Yes | `tagline`, `hero`, `facts` | What is this, and what was my part? |
+| 1 | Opening | Yes | `tagline`, `facts`, `hero` | What is this, and what was my part? |
 | 2 | Highlights | Optional | `highlights` | What did I do, and what did it change, in a few lines? |
 | 3 | About <company> | Optional | `about` | Who was this for, and why does their scale matter? |
 | 4 | The problem | Yes | `text` | Who was stuck, on what, and what did it cost them? |
@@ -47,11 +47,11 @@ heading when it says more (World Lens's chapter is "Down to the building").
 - **Tagline:** the outcome for the user, in one sentence of under about 12 words. Say what someone can now do, not
   what the product is. Yes: "Simulate a disaster before it happens, then see what it costs." No: "An AI-powered
   geospatial risk platform."
-- **Hero:** the place, or the product in motion, before any words. A place (a home, a city) crops to fill the width;
+- **Facts:** four short label and value pairs under the tagline (under About, when a page has it) and above the
+  hero, always starting with **Role**, then **Craft** (the disciplines, e.g. "Product, design & engineering"), then
+  **Years** (or **Year**), then the one fact that frames the work best (**Scale**, **Client**, **Team**, **Risks**).
+- **Hero:** the place, or the product in motion, after the facts. A place (a home, a city) crops to fill the width;
   an interface (a screen recording) uses `fit: "fit"` and is never cropped. See `design-system.md`, rule 5.
-- **Facts:** four short label and value pairs, always starting with **Role**, then **Craft** (the disciplines, e.g.
-  "Product, design & engineering"), then **Years** (or **Year**), then the one fact that frames the work best
-  (**Scale**, **Client**, **Team**, **Risks**).
 
 ### 2. Highlights (optional)
 

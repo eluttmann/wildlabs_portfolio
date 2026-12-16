@@ -40,18 +40,9 @@ export function CaseStudyPage({ path }: { path: string }) {
           </div>
         )}
 
-        {/* The place or the product in motion, before the story starts. */}
-        {caseStudy.hero &&
-          (caseStudy.heroWidth === "wide" ? (
-            <FigureView figure={caseStudy.hero} className="mx-auto mb-12 w-[94vw] max-w-wide wide:mb-16" wide eager />
-          ) : caseStudy.heroWidth === "media" ? (
-            <FigureView figure={caseStudy.hero} className="mx-auto mb-12 w-[87vw] max-w-media wide:mb-16" eager />
-          ) : (
-            <FigureView figure={caseStudy.hero} className="mb-12 w-full wide:mb-16" full screen="opening" eager />
-          ))}
-
+        {/* Role, craft, years: what Eric did, read with the opening and before the hero. */}
         {caseStudy.facts && (
-          <dl className="mx-auto mb-16 grid w-[87vw] max-w-measure grid-cols-2 gap-x-8 gap-y-6 tablet:grid-cols-4 wide:mb-24">
+          <dl className="mx-auto mb-12 grid w-[87vw] max-w-measure grid-cols-2 gap-x-8 gap-y-6 tablet:grid-cols-4 wide:mb-16">
             {caseStudy.facts.map((fact) => (
               <div key={fact.label}>
                 <dt className="text-caption-sm text-ink-muted wide:text-caption">{fact.label}</dt>
@@ -60,6 +51,16 @@ export function CaseStudyPage({ path }: { path: string }) {
             ))}
           </dl>
         )}
+
+        {/* The place or the product in motion, before the story starts. */}
+        {caseStudy.hero &&
+          (caseStudy.heroWidth === "wide" ? (
+            <FigureView figure={caseStudy.hero} className="mx-auto mb-16 w-[94vw] max-w-wide wide:mb-24" wide eager />
+          ) : caseStudy.heroWidth === "media" ? (
+            <FigureView figure={caseStudy.hero} className="mx-auto mb-16 w-[87vw] max-w-media wide:mb-24" eager />
+          ) : (
+            <FigureView figure={caseStudy.hero} className="mb-16 w-full wide:mb-24" full screen="opening" eager />
+          ))}
 
         <div className="flex flex-col items-center gap-16 wide:gap-24">
           {caseStudy.blocks.map((block, i) => (
