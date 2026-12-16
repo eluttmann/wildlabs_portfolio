@@ -11,7 +11,7 @@ export function WorldCredit({ provider: id }: { provider: WorldModelProviderId }
   return (
     // Baseline alignment: a logo's wordmark sits on the bottom of its file, so it lands on the text's baseline.
     <p className="flex items-baseline gap-1.5 text-[12px] leading-none text-paper/90">
-      <span>World model rendered via</span>
+      <span>World model rendered with</span>
       {logo ? (
         <Image
           src={logo.src}
