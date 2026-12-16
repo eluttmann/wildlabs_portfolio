@@ -29,8 +29,11 @@ export interface Figure {
 export type CaseStudyBlock =
   | { kind: "text"; heading?: string; paragraphs: Rich[] }
   | { kind: "list"; heading?: string; ordered?: boolean; items: ListItem[] }
-  /** Titled sub-points under one heading (Key design elements, Takeaways). */
-  | { kind: "points"; heading?: string; points: { title: string; ordered?: boolean; items: Rich[] }[] }
+  /**
+   * Titled sub-points under one heading (Key design elements, Takeaways). `intro` sets a paragraph above a point's
+   * items, e.g. a design challenge stated before the decisions that resolved it.
+   */
+  | { kind: "points"; heading?: string; points: { title: string; intro?: Rich; ordered?: boolean; items: Rich[] }[] }
   | { kind: "quotes"; heading?: string; quotes: { text: string; by: string }[] }
   /**
    * `measure` keeps tall media (phones) in the reading column; default spans the media width; `full` runs edge to
@@ -60,7 +63,7 @@ export interface CaseStudy {
   tagline: string;
   role: string;
   /**
-   * "Highlights": three or four bullets for the skim reader, each what Eric did and what it changed, with the figure
+   * "Highlights": two to four bullets for the skim reader, each what Eric did and what it changed, with the figure
    * in bold. Set under the tagline, above "About <company>" and the hero (see docs/case-study-template.md, section 2).
    */
   highlights?: Rich[];
@@ -73,9 +76,10 @@ export interface CaseStudy {
   hero?: Figure;
   /**
    * `full` (default) runs a place edge to edge; `media` keeps a screen recording in the media band, where its
-   * interface reads at a natural size instead of as a giant screenshot.
+   * interface reads at a natural size instead of as a giant screenshot; `wide` gives a product still more room
+   * (up to 1400px), shown whole and never cropped.
    */
-  heroWidth?: "full" | "media";
+  heroWidth?: "full" | "media" | "wide";
   facts?: CaseStudyFact[];
   blocks: CaseStudyBlock[];
 }

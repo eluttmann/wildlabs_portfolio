@@ -42,7 +42,12 @@ export function CaseStudyBlockView({ block }: { block: CaseStudyBlock }) {
             {block.points.map((point) => (
               <div key={point.title}>
                 <h3 className="mb-2 text-body-sm font-bold text-ink wide:text-body">{point.title}</h3>
-                {point.items.length === 1 && !point.ordered ? (
+                {point.intro && (
+                  <p className={`mb-3 ${body}`}>
+                    <RichText value={point.intro} />
+                  </p>
+                )}
+                {point.items.length === 1 && !point.ordered && !point.intro ? (
                   <p className={body}>
                     <RichText value={point.items[0]} />
                   </p>
@@ -145,6 +150,7 @@ export function FigureView({
   capped = false,
   half = false,
   full = false,
+  wide = false,
   eager = false,
   screen = "page",
 }: {
@@ -153,6 +159,8 @@ export function FigureView({
   capped?: boolean;
   half?: boolean;
   full?: boolean;
+  /** Wider than the media band (a product still as a hero), shown whole. */
+  wide?: boolean;
   eager?: boolean;
   /** For `full` figures: the page's opening, or a figure further down. Sets the room left for words. */
   screen?: keyof typeof RESERVE;
@@ -165,9 +173,11 @@ export function FigureView({
       ? "(min-width: 810px) 1080px, 100vw"
       : full
         ? "100vw"
-        : half
-          ? "(min-width: 1200px) 540px, (min-width: 810px) 44vw, 87vw"
-          : "(min-width: 1200px) 1080px, 87vw";
+        : wide
+          ? "(min-width: 1490px) 1400px, 94vw"
+          : half
+            ? "(min-width: 1200px) 540px, (min-width: 810px) 44vw, 87vw"
+            : "(min-width: 1200px) 1080px, 87vw";
   const vars = full
     ? ({ "--reserve": RESERVE[screen], "--ratio": `${media.width} / ${media.height}` } as CSSProperties)
     : undefined;

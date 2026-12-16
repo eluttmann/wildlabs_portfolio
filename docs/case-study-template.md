@@ -20,15 +20,15 @@ Write for the skim first. Then make every paragraph earn the read.
 ## The structure
 
 Sections in this order. **Required** ones appear on every page. **Optional** ones appear when the project has the
-material. Headings are plain and literal ("The problem", not "Setting the stage"); a section may use a more specific
+material. Headings are plain and literal ("User problem", not "Setting the stage"); a section may use a more specific
 heading when it says more (World Lens's chapter is "Down to the building").
 
 | # | Section | Required | Block (`case-study.ts`) | Answers |
 |---|---|---|---|---|
-| 1 | Opening | Yes | `tagline`, `hero`, `facts` | What is this, and what was my part? |
-| 2 | Highlights | Optional | `highlights` | What did I do, and what did it change, in four lines? |
+| 1 | Opening | Yes | `tagline`, `facts`, `hero` | What is this, and what was my part? |
+| 2 | Highlights | Optional | `highlights` | What did I do, and what did it change, in a few lines? |
 | 3 | About <company> | Optional | `about` | Who was this for, and why does their scale matter? |
-| 4 | The problem | Yes | `text` | Who was stuck, on what, and what did it cost them? |
+| 4 | User problem | Yes | `text` | Who was stuck, on what, and what did it cost them? |
 | 5 | The solution | Yes | `text` + `figure` | What did we make, in one breath, and what does it look like? |
 | 6 | My role | Yes | `points` or `list` | What did I own, decide and ship? |
 | 7 | The design challenge | Yes | `points` | What was hard, and how did I resolve it? |
@@ -47,16 +47,16 @@ heading when it says more (World Lens's chapter is "Down to the building").
 - **Tagline:** the outcome for the user, in one sentence of under about 12 words. Say what someone can now do, not
   what the product is. Yes: "Simulate a disaster before it happens, then see what it costs." No: "An AI-powered
   geospatial risk platform."
-- **Hero:** the place, or the product in motion, before any words. A place (a home, a city) crops to fill the width;
+- **Facts:** four short label and value pairs under the tagline (under About, when a page has it) and above the
+  hero, always starting with **Role**, then **Craft** (the disciplines, e.g. "Product, design & engineering"), then
+  **Years** (or **Year**), then the one fact that frames the work best (**Scale**, **Client**, **Team**, **Risks**).
+- **Hero:** the place, or the product in motion, after the facts. A place (a home, a city) crops to fill the width;
   an interface (a screen recording) uses `fit: "fit"` and is never cropped. See `design-system.md`, rule 5.
-- **Facts:** four short label and value pairs, always starting with **Role**, then **Craft** (the disciplines, e.g.
-  "Product, design & engineering"), then **Years** (or **Year**), then the one fact that frames the work best
-  (**Scale**, **Client**, **Team**, **Risks**).
 
 ### 2. Highlights (optional)
 
-- The page's short version, for a reader who stops after the first screen: three or four bullets, each what Eric did
-  and what it changed. Heading: "Highlights".
+- The page's short version, for a reader who stops after the first screen: two to four bullets, each what Eric did
+  and what it changed, as prose rather than fragments. Heading: "Highlights".
 - Set it with the `highlights` field (a list of `Rich` items), not a block: the page renders it under the tagline,
   above "About <company>" and the hero.
 - Start each bullet with a verb ("Designed", "Went from", "Helped"), since the page is about Eric; no "Eric" or "I".
@@ -65,9 +65,9 @@ heading when it says more (World Lens's chapter is "Down to the building").
   full account.
 - Use it when the page's results would otherwise first appear far down; skip it when the tagline and facts already
   carry the outcome.
-- Example: Pillar, "Designed a 0-to-1 AI tool that reviews engineering drawings." /
-  "**200,000 square feet** of California homes evaluated for fire safety." / "Went from concept to revenue in **four
-  months**." / "Helped clients save **25% on insurance**, on projects featured in Dezeen and the Los Angeles Times."
+- Example: Pillar, "Designed and built a 0-to-1 AI tool that reviews engineering drawings, used to evaluate
+  **200,000 square feet** of California homes for fire safety." / "Went from concept to revenue in **four months**,
+  and helped clients save **25% on insurance** on projects featured in Dezeen and the Los Angeles Times."
 
 ### 3. About <company> (optional)
 
@@ -80,7 +80,7 @@ heading when it says more (World Lens's chapter is "Down to the building").
 - Example: LangChain, "LangChain is an agent development platform with 350 million downloads a month, was on the
   Forbes AI 50 list and is backed by Sequoia and Google's CapitalG."
 
-### 4. The problem
+### 4. User problem
 
 - One or two short paragraphs. Name who was stuck, on what, and the stakes in money, time or risk.
 - **One bold sentence** carries the problem on its own for the skim reader.
@@ -194,7 +194,7 @@ export const project: CaseStudy = {
     { label: "<Scale | Client | Team | …>", value: "<…>" },
   ],
   blocks: [
-    { kind: "text", heading: "The problem", paragraphs: [/* who, what, stakes; one bold sentence */] },
+    { kind: "text", heading: "User problem", paragraphs: [/* who, what, stakes; one bold sentence */] },
     { kind: "text", heading: "The solution", paragraphs: [/* one paragraph */] },
     { kind: "figure", figure: { media: { /* product in action */ }, caption: "<What to notice>" } },
     { kind: "points", heading: "My role", points: [/* 3 to 5, verb first */] },

@@ -75,6 +75,7 @@ the same size, so pair an 11px uppercase label with 12px sentence case to match 
 |---|---|---|
 | `max-w-measure` | 680px | Reading column for text (about 70 characters) |
 | `max-w-media` | 1080px | Media, figure grids, chapter rules, page footer |
+| `max-w-wide` | 1400px | A product still as a case study hero (`heroWidth: "wide"`), shown whole |
 | `tablet:` | 810px | Larger type steps, nav size |
 | `wide:` | 1200px | Two-column exhibits, desktop type scale |
 
@@ -90,7 +91,7 @@ spaced `gap-16` (64px), `gap-24` (96px) from `wide` up.
 | `WorldCredit` | `src/components/world/WorldCredit.tsx` | "World model rendered via" and the provider's logo, in the 3D home's footer |
 | `GalleryExhibit` | `src/components/gallery/GalleryExhibit.tsx` | One project per screen; links to its page or outside site |
 | `Media` | `src/components/gallery/Media.tsx` | Image or silent looping video at the media's aspect ratio |
-| `CaseStudyPage` | `src/components/case-study/CaseStudyPage.tsx` | Compact nav, left-aligned title and tagline, optional "Highlights" and "About <company>", hero, facts, blocks, next project |
+| `CaseStudyPage` | `src/components/case-study/CaseStudyPage.tsx` | Compact nav, left-aligned title and tagline, optional "Highlights" and "About <company>", facts, hero, blocks, next project |
 | `CaseStudyBlockView` | `src/components/case-study/CaseStudyBlocks.tsx` | Renders text, list, points, quotes, figure(s), chapter, impact, embed |
 | `ProjectCard` | `src/components/world/ProjectCard.tsx` | A project's glass card in the 3D world: its `cover` and `cardTitle` (else `title`) and role |
 | `ProjectWindow` | `src/components/world/ProjectWindow.tsx` | The window a card opens: cover, `title`, the exhibit's credits and description (with its link), and the case study link |
@@ -118,7 +119,7 @@ What a page says, and in what order, is in [`case-study-template.md`](./case-stu
 1. Write `src/content/case-studies/<project>.ts` as a `CaseStudy` (types in `src/content/case-study.ts`). Optional
    fields: `highlights` (bullets shown as "Highlights" under the tagline, above "About <company>"), `about`
    (`{ company, text }`, shown as "About <company>" under the tagline and above the hero),
-   `hero`, `heroWidth` and `facts`.
+   `hero`, `heroWidth` (`full` for a place, `media` for a screen recording, `wide` for a product still) and `facts`.
 2. Attach it to the project in `src/content/projects.ts` as `caseStudy`.
 3. Add `src/app/(2d)/<path>/page.tsx` (copy an existing one). The gallery exhibit links there automatically.
 4. Put media in `public/work/<path>/`: WebP at up to 2× display width, MP4 muted with `+faststart`.

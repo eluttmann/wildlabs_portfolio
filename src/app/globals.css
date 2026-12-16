@@ -87,6 +87,7 @@
 
   --container-measure: 680px;
   --container-media: 1080px;
+  --container-wide: 1400px;
 
   --breakpoint-tablet: 50.625rem; /* 810px */
   --breakpoint-wide: 75rem; /* 1200px */

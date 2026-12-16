@@ -13,21 +13,33 @@ import type { CaseStudy } from "@/content/case-study";
  * Highlights are Eric's own paragraph, set as bullets (Dec 15, 2026): 200,000 square feet, four months from concept to
  * revenue, 25% insurance savings, and the Dezeen and Los Angeles Times coverage.
  *
- * To confirm with Eric: "My role" wording (and the team line), and the three takeaways, which read his documented
- * decisions as lessons.
+ * The design challenge is Eric's own (Dec 15, 2026), replacing the four drafted from product docs.
+ *
+ * Hero and card cover: Pillar's walkthrough screen, from Eric's own screenshot (walkthrough_1_fresh, Dec 15, 2026),
+ * cropped to the app.
+ *
+ * The user problem is Eric's own wording (Dec 15, 2026).
+ *
+ * Takeaways removed at Eric's request (Dec 15, 2026).
+ *
+ * My role is Eric's own wording (Dec 15, 2026).
  */
 export const pillar: CaseStudy = {
   path: "pillar",
-  tagline: "Prove a home is built to survive a disaster, and get it insured.",
+  tagline: "AI drawing and photo review for fire-safe & insurable homes.",
   role: "Founding Product Builder",
   highlights: [
-    "Designed a 0-to-1 AI tool that reviews engineering drawings.",
-    [{ text: "200,000 square feet", strong: true }, " of California homes evaluated for fire safety."],
-    ["Went from concept to revenue in ", { text: "four months", strong: true }, "."],
     [
-      "Helped clients save ",
+      "Designed and built a 0-to-1 AI tool that reviews engineering drawings, used to evaluate ",
+      { text: "200,000 square feet", strong: true },
+      " of California homes for fire safety.",
+    ],
+    [
+      "Went from concept to revenue in ",
+      { text: "four months", strong: true },
+      ", and helped clients save ",
       { text: "25% on insurance", strong: true },
-      ", on projects featured in Dezeen and the Los Angeles Times.",
+      " on projects featured in Dezeen and the Los Angeles Times.",
     ],
   ],
   about: {
@@ -37,14 +49,16 @@ export const pillar: CaseStudy = {
       "'s spatial AI software helps homeowners build disaster-safe and insurable homes in high risk areas like California and Florida. Pillar AI evaluates components against fire safe and hurricane physical engineering standards.",
     ],
   },
+  heroWidth: "wide",
   hero: {
     media: {
       kind: "image",
-      src: "/projects/pillar/cover.webp",
-      alt: "A white stucco home with a clay tile roof and fire-resistant planting below the mountains",
-      width: 1600,
-      height: 900,
+      src: "/work/pillar/walkthrough-step1.webp",
+      alt: "Pillar's walkthrough of a fire-safe home: hotspots on the house and the first of four steps, fire-safe materials",
+      width: 2800,
+      height: 1613,
     },
+    fit: "fit",
   },
   facts: [
     { label: "Role", value: "Founding Product Builder" },
@@ -55,13 +69,9 @@ export const pillar: CaseStudy = {
   blocks: [
     {
       kind: "text",
-      heading: "The problem",
+      heading: "User problem",
       paragraphs: [
-        [
-          "In the places most exposed to disaster, like the wildfire country of California and the hurricane coast around Miami, insurers are pulling back. ",
-          { text: "Homeowners can't get insurance, even when their home is built to survive.", strong: true },
-        ],
-        "An insurer has no simple way to see that a roof, a vent or a strip of gravel along the walls is the thing that keeps a fire or a storm out, and a homeowner has no simple way to show it.",
+        "Homeowners, fire chief engineers and insurers don't know if components are engineered to keep a fire from damaging the structure of a home.",
       ],
     },
     {
@@ -81,7 +91,7 @@ export const pillar: CaseStudy = {
       kind: "text",
       heading: "The solution",
       paragraphs: [
-        "Pillar turns the photos on a homeowner's phone and the architectural drawings they already have into proof an insurer can read. AI checks the home against the standards insurers trust, the Insurance Institute for Business & Home Safety (IBHS) Wildfire Prepared Home for fire and FORTIFIED for wind, then says what already meets the standard, what's left to do, what it costs, and how to pay for it.",
+        "Homeowners upload engineering drawings or photos to evaluate which components of their home are built fire-safe, then share the results with insurers. AI recommends engineering adjustments connected to their location on the home, and says what already meets the standard, what it costs and the financing to pay for it.",
       ],
     },
     {
@@ -102,27 +112,13 @@ export const pillar: CaseStudy = {
       heading: "The design challenge",
       points: [
         {
-          title: "A building standard, made for a homeowner",
+          title: "Understanding for the everyman",
+          intro:
+            "Fire-safe requirements are written for architects, engineers and inspectors, not for the homeowners who have to meet them.",
+          ordered: true,
           items: [
-            "The standards are written for inspectors, with dozens of requirements. I turned them into a short walk around the house that anyone can finish on a phone, and a list that starts with what's already done.",
-          ],
-        },
-        {
-          title: "One proof, many readers",
-          items: [
-            "A homeowner, an agent and an insurer each need something different from the same review. Pillar checks every result before an agent sees it, and the agent and the homeowner each get their own journey instead of sharing one set of screens.",
-          ],
-        },
-        {
-          title: "Persuasive, but honest about money",
-          items: [
-            "Savings get a homeowner to act; a promise they can't keep loses them. Every estimate says it's a range, not a quote, money is said in words and color rather than signs, and no grant is counted unless it's guaranteed.",
-          ],
-        },
-        {
-          title: "Fire today, wind tomorrow",
-          items: [
-            "Built for wildfire first, the product had to stretch to hurricanes without starting over. A new risk changes the configuration, not the screens.",
+            "Show each requirement and recommendation on the home itself, tied to its drawing or photo, with an example rendering of the fix. A homeowner works through a punch list, and each item opens the drawing or photo it came from.",
+            "Lead with what's already done, so the list builds momentum toward finishing.",
           ],
         },
       ],
@@ -132,27 +128,9 @@ export const pillar: CaseStudy = {
       heading: "My role",
       points: [
         {
-          title: "Built the product, end to end",
+          title: "Designed and built the product",
           items: [
-            "As the founding product builder I led product, design and engineering, and wrote most of the code, from the first commit to the last release.",
-          ],
-        },
-        {
-          title: "Designed the AI plan review",
-          items: [
-            "It reads a home's drawings against the IBHS standard, requirement by requirement, and returns a punch list: what already meets the standard, and the recommended steps, as a report a homeowner can download.",
-          ],
-        },
-        {
-          title: "Designed the photo inspection",
-          items: [
-            "A homeowner photographs their home; the review turns the photos into findings, a scope of work and a cost range that leads straight into financing.",
-          ],
-        },
-        {
-          title: "Built the way in, through brokers",
-          items: [
-            "An insurance agent adds one home, or a whole book of them, and each homeowner gets their own link that opens on what they could save on insurance.",
+            "As the founding product builder I led product, design and engineering, writing much of the production code for the web app and AI harness infrastructure.",
           ],
         },
       ],
@@ -182,7 +160,7 @@ export const pillar: CaseStudy = {
         },
       ],
     },
-    { kind: "chapter", title: "Pacific Palisades" },
+    { kind: "chapter", title: "Pacific Palisades Wildfire Simulation" },
     {
       kind: "text",
       paragraphs: [
@@ -210,30 +188,6 @@ export const pillar: CaseStudy = {
       items: [
         { figure: "$20M", label: "of homes processed" },
         { figure: "200,000", label: "square feet of homes processed" },
-      ],
-    },
-    {
-      kind: "points",
-      heading: "Takeaways",
-      points: [
-        {
-          title: "Meet homeowners through people they already trust",
-          items: [
-            "Homeowners rarely came to us on their own, so we stopped asking them to. The product was rebuilt to reach them through their insurer, their agent or their contractor.",
-          ],
-        },
-        {
-          title: "Build for the next risk from the start",
-          items: [
-            "Moving from wildfire to wind showed which parts were really about fire. Keeping the risk in configuration, not in the screens, is what let one product serve both.",
-          ],
-        },
-        {
-          title: "Trust is the product",
-          items: [
-            "In insurance and financing, an honest range beats a confident number. Every estimate now says what it doesn't know.",
-          ],
-        },
       ],
     },
   ],

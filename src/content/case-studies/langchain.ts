@@ -39,7 +39,7 @@ export const langchain: CaseStudy = {
   blocks: [
     {
       kind: "text",
-      heading: "The problem",
+      heading: "User problem",
       paragraphs: [
         [
           "An AI agent is a loop of model calls, tools and decisions that's hard to see from the code. LangGraph Studio, now LangSmith Studio, lets a team ",

@@ -28,7 +28,7 @@ export const autoresearcher: CaseStudy = {
   blocks: [
     {
       kind: "text",
-      heading: "The problem",
+      heading: "User problem",
       paragraphs: [
         [
           "Sales teams spend days researching the companies and people they want to reach, one browser tab at a time. AutoResearcher ",
