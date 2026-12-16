@@ -23,7 +23,7 @@ export const marble: CaseStudy = {
     { label: "Role", value: "Product manager & designer" },
     { label: "Client", value: "MKThink" },
     { label: "Years", value: "2023 to 2024" },
-    { label: "Team", value: "3 engineers" },
+    { label: "Type", value: "0-1 AI for physical engineering" },
   ],
   blocks: [
     {
