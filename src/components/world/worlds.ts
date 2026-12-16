@@ -78,8 +78,9 @@ const meadowCards: SplatWorld["cards"] = [
   { slug: "marble", position: around(MEADOW_HEADING, 18, 7.8, 1.35) },
   { slug: "world-lens", position: around(MEADOW_HEADING, 6, 6, 1.3) },
   { slug: "pillar", position: around(MEADOW_HEADING, -9, 4.6, 1.25) },
-  { slug: "ombi", position: around(MEADOW_HEADING, -22, 7.2, 1.3) },
-  { slug: "langgraph-studio", position: around(MEADOW_HEADING, -32, 8, 1.3) },
+  // LangChain beside Pillar, Ombi on the right edge of the front row (Eric, Dec 16).
+  { slug: "langgraph-studio", position: around(MEADOW_HEADING, -27, 7.6, 1.3) },
+  { slug: "ombi", position: around(MEADOW_HEADING, -39, 8, 1.3) },
   { slug: "autoresearcher", position: around(MEADOW_HEADING, -75, 6.4, 1.3) },
   { slug: "immersive-workspaces", position: around(MEADOW_HEADING, 162, 6.5, 1.3) },
   { slug: "vr-design-reviews", position: around(MEADOW_HEADING, -162, 6.5, 1.3) },
