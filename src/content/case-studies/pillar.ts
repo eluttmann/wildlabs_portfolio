@@ -216,7 +216,7 @@ export const pillar: CaseStudy = {
         { figure: "200,000", label: "square feet of homes processed" },
       ],
     },
-    { kind: "chapter", title: "Palisades wildfire simulation", subtitle: "Other Pillar work" },
+    { kind: "chapter", title: "Palisades wildfire simulation", eyebrow: "Other Pillar work" },
     {
       kind: "text",
       paragraphs: [

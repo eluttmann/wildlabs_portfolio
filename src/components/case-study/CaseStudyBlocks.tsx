@@ -136,8 +136,8 @@ export function CaseStudyBlockView({ block, className = column }: { block: CaseS
     case "chapter":
       return (
         <header className={`${band} flex flex-col items-start gap-2 border-t border-line pt-16 wide:pt-24`}>
+          {block.eyebrow && <p className="text-caption-sm text-ink-muted wide:text-caption">{block.eyebrow}</p>}
           <h2 className="text-display-sm font-bold wide:text-display">{block.title}</h2>
-          {block.subtitle && <p className="text-lede-sm text-ink-soft wide:text-lede">{block.subtitle}</p>}
         </header>
       );
   }

@@ -46,10 +46,11 @@ export type CaseStudyBlock =
    */
   | { kind: "figures"; figures: Figure[]; width?: "measure"; caption?: string }
   /**
-   * A new chapter of the page (DBC's Order and Manage), set off by a hairline. `subtitle` sits under the title, in the
-   * tagline's style, when the chapter steps outside the main story (Pillar's "Other Pillar work"). Never above it.
+   * A new chapter of the page (DBC's Order and Manage), set off by a hairline. `eyebrow` is a small label above the
+   * title, in the fact labels' style, for a chapter outside the main story (Pillar's "Other Pillar work"). The one
+   * place an eyebrow is allowed (Eric, Dec 16, 2026).
    */
-  | { kind: "chapter"; title: string; subtitle?: string }
+  | { kind: "chapter"; title: string; eyebrow?: string }
   /**
    * Results, said in words: a large figure with what it means beneath (e.g. "80,000" / "monthly active users").
    * Never a +, − or ≈ on a figure; direction and approximation belong in the label.
