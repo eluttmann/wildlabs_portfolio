@@ -73,7 +73,7 @@ export const pillar: CaseStudy = {
     { label: "Role", value: "Founding Product Builder" },
     { label: "Craft", value: "Product, design & engineering" },
     { label: "Years", value: "2025 to 2026" },
-    { label: "Risks", value: "Wildfire and wind" },
+    { label: "Location", value: "SF & LA" },
   ],
   blocks: [
     {

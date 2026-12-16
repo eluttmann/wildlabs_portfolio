@@ -12,11 +12,12 @@ const body = "text-body-sm text-ink-soft wide:text-body";
 const heading = "mb-4 text-heading font-bold text-ink";
 const caption = "mt-3 text-caption-sm text-ink-muted wide:text-caption";
 
-export function CaseStudyBlockView({ block }: { block: CaseStudyBlock }) {
+/** `className` sets the width of a text, list or points section (default: the reading column). */
+export function CaseStudyBlockView({ block, className = column }: { block: CaseStudyBlock; className?: string }) {
   switch (block.kind) {
     case "text":
       return (
-        <section className={column}>
+        <section className={className}>
           {block.heading && <h2 className={heading}>{block.heading}</h2>}
           <div className="space-y-5">
             {block.paragraphs.map((p, i) => (
@@ -29,14 +30,14 @@ export function CaseStudyBlockView({ block }: { block: CaseStudyBlock }) {
       );
     case "list":
       return (
-        <section className={column}>
+        <section className={className}>
           {block.heading && <h2 className={heading}>{block.heading}</h2>}
           <List items={block.items} ordered={block.ordered} />
         </section>
       );
     case "points":
       return (
-        <section className={column}>
+        <section className={className}>
           {block.heading && <h2 className={heading}>{block.heading}</h2>}
           <div className="space-y-8">
             {block.points.map((point) => (
@@ -232,7 +233,7 @@ function List({ items, ordered = false }: { items: ListItem[]; ordered?: boolean
   );
 }
 
-function RichText({ value }: { value: Rich }) {
+export function RichText({ value }: { value: Rich }) {
   if (typeof value === "string") return value;
   return value.map((run, i) => {
     if (typeof run === "string") return <Fragment key={i}>{run}</Fragment>;

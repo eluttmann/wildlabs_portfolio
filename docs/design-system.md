@@ -91,7 +91,7 @@ spaced `gap-16` (64px), `gap-24` (96px) from `wide` up.
 | `WorldCredit` | `src/components/world/WorldCredit.tsx` | "World model rendered via" and the provider's logo, in the 3D home's footer |
 | `GalleryExhibit` | `src/components/gallery/GalleryExhibit.tsx` | One project per screen; links to its page or outside site |
 | `Media` | `src/components/gallery/Media.tsx` | Image or silent looping video at the media's aspect ratio |
-| `CaseStudyPage` | `src/components/case-study/CaseStudyPage.tsx` | Compact nav, left-aligned title and tagline, optional "Highlights" and "About <company>", facts, hero, blocks, next project |
+| `CaseStudyPage` | `src/components/case-study/CaseStudyPage.tsx` | Compact nav; on a page with facts, an opening spread from `wide` up (title, tagline and Highlights left; facts as a spec sheet, then "About <company>", right; as wide as the hero), stacked below `wide`; then hero, blocks, next project |
 | `CaseStudyBlockView` | `src/components/case-study/CaseStudyBlocks.tsx` | Renders text, list, points, quotes, figure(s), chapter, impact, embed |
 | `ProjectCard` | `src/components/world/ProjectCard.tsx` | A project's glass card in the 3D world: its `cover` and `cardTitle` (else `title`) and role |
 | `ProjectWindow` | `src/components/world/ProjectWindow.tsx` | The window a card opens: cover, `title`, the exhibit's credits and description (with its link), and the case study link |
