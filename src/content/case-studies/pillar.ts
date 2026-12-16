@@ -132,7 +132,7 @@ export const pillar: CaseStudy = {
     {
       kind: "figures",
       width: "measure",
-      caption: "A homeowner opens their link and photographs each fire-safety feature, from the roof to the yard.",
+      caption: "A homeowner opens their link and photographs each fire-safety feature, roof to yard.",
       figures: [
         {
           media: {
