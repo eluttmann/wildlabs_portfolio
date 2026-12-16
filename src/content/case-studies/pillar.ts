@@ -130,7 +130,7 @@ export const pillar: CaseStudy = {
         {
           title: "Designed and built the product",
           items: [
-            "As the founding product builder I led product, design and engineering, and wrote most of the code, from the first commit to the last release.",
+            "As the founding product builder I led product, design and engineering, writing much of the production code for the web app and AI harness infrastructure.",
           ],
         },
         {
