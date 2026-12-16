@@ -52,13 +52,14 @@ export const worldLens: CaseStudy = {
       figure: {
         media: {
           kind: "video",
-          src: "/work/world-lens/hero.mp4",
-          poster: "/work/world-lens/hero.webp",
-          alt: "A digital twin of San Francisco: the camera passes under the Bay Bridge towards the downtown skyline",
-          width: 1920,
-          height: 824,
+          src: "/work/world-lens/analysis.mp4",
+          poster: "/work/world-lens/analysis.webp",
+          alt: "The camera drops through cloud onto San Francisco's waterfront while a risk matrix and analysis fill the panel",
+          width: 1600,
+          height: 900,
         },
-        caption: "Every simulation runs in a digital twin of a real place: here, San Francisco from under the Bay Bridge.",
+        caption: "A generated risk matrix and PDF report turn the simulation into a takeaway a team can act on.",
+        fit: "fit",
       },
     },
     {
@@ -106,31 +107,18 @@ export const worldLens: CaseStudy = {
       ],
     },
     {
-      kind: "figures",
-      figures: [
-        {
-          media: {
-            kind: "video",
-            src: "/work/world-lens/agents.mp4",
-            poster: "/work/world-lens/agents.webp",
-            alt: "A 7.0 San Francisco earthquake simulation: a list of agents beside the map, then the affected area in red",
-            width: 1354,
-            height: 988,
-          },
-          caption: "Version 1: agents play out a 7.0 earthquake in San Francisco to weigh emergency response investment.",
+      kind: "figure",
+      figure: {
+        media: {
+          kind: "video",
+          src: "/work/world-lens/agents.mp4",
+          poster: "/work/world-lens/agents.webp",
+          alt: "A 7.0 San Francisco earthquake simulation: a list of agents beside the map, then the affected area in red",
+          width: 1354,
+          height: 988,
         },
-        {
-          media: {
-            kind: "video",
-            src: "/work/world-lens/analysis.mp4",
-            poster: "/work/world-lens/analysis.webp",
-            alt: "The camera drops through cloud onto San Francisco's waterfront while a risk matrix and analysis fill the panel",
-            width: 1600,
-            height: 900,
-          },
-          caption: "A generated risk matrix and PDF report turn the simulation into a takeaway a team can act on.",
-        },
-      ],
+        caption: "Version 1: agents play out a 7.0 earthquake in San Francisco to weigh emergency response investment.",
+      },
     },
     {
       kind: "text",
@@ -140,37 +128,24 @@ export const worldLens: CaseStudy = {
       ],
     },
     {
-      kind: "figures",
-      figures: [
-        {
-          media: {
-            kind: "video",
-            src: "/work/world-lens/building.mp4",
-            poster: "/work/world-lens/building.webp",
-            alt: "A construction site in a city block with a risk heat map spreading across it in red, yellow and blue",
-            width: 1076,
-            height: 604,
-          },
-          caption: "Version 2: risk as a heat map across a live construction site.",
+      kind: "figure",
+      figure: {
+        media: {
+          kind: "image",
+          src: "/work/world-lens/building-laptop.webp",
+          alt: "World Lens on a laptop: a building's systems in 3D with an issue list and costs beside it",
+          width: 2400,
+          height: 1350,
         },
-        {
-          media: {
-            kind: "image",
-            src: "/work/world-lens/building-laptop.webp",
-            alt: "World Lens on a laptop: a building's systems in 3D with an issue list and costs beside it",
-            width: 2400,
-            height: 1350,
-          },
-          caption: "Each issue on the building comes with its cost and time to fix.",
-        },
-      ],
+        caption: "Each issue on the building comes with its cost and time to fix.",
+      },
     },
     {
       kind: "impact",
       heading: "Impact",
       items: [
         { figure: "80,000", label: "monthly active users" },
-        { figure: "650", label: "simulations run every week" },
+        { figure: "650", label: "simulations a week" },
         { figure: "$1.3M", label: "investment offer" },
       ],
     },
