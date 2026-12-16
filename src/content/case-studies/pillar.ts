@@ -20,8 +20,9 @@ import type { CaseStudy } from "@/content/case-study";
  *
  * The user problem is Eric's own wording (Dec 15, 2026).
  *
- * To confirm with Eric: "My role" wording (and the team line), and the three takeaways, which read his documented
- * decisions as lessons.
+ * Takeaways removed at Eric's request (Dec 15, 2026).
+ *
+ * To confirm with Eric: "My role" wording (and the team line).
  */
 export const pillar: CaseStudy = {
   path: "pillar",
@@ -205,30 +206,6 @@ export const pillar: CaseStudy = {
       items: [
         { figure: "$20M", label: "of homes processed" },
         { figure: "200,000", label: "square feet of homes processed" },
-      ],
-    },
-    {
-      kind: "points",
-      heading: "Takeaways",
-      points: [
-        {
-          title: "Meet homeowners through people they already trust",
-          items: [
-            "Homeowners rarely came to us on their own, so we stopped asking them to. The product was rebuilt to reach them through their insurer, their agent or their contractor.",
-          ],
-        },
-        {
-          title: "Build for the next risk from the start",
-          items: [
-            "Moving from wildfire to wind showed which parts were really about fire. Keeping the risk in configuration, not in the screens, is what let one product serve both.",
-          ],
-        },
-        {
-          title: "Trust is the product",
-          items: [
-            "In insurance and financing, an honest range beats a confident number. Every estimate now says what it doesn't know.",
-          ],
-        },
       ],
     },
   ],
