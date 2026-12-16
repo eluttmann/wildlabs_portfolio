@@ -208,31 +208,6 @@ export const pillar: CaseStudy = {
         },
       ],
     },
-    {
-      kind: "figures",
-      figures: [
-        {
-          media: {
-            kind: "image",
-            src: "/work/pillar/floorplan.webp",
-            alt: "The floor plan of a three-bedroom home",
-            width: 1200,
-            height: 1200,
-          },
-          caption: "Drawings show what a photo can't, inside the walls and under the roof.",
-        },
-        {
-          media: {
-            kind: "image",
-            src: "/work/pillar/vent.webp",
-            alt: "A close-up of a fine-mesh vent under a clay tile roof",
-            width: 1200,
-            height: 1200,
-          },
-          caption: "Photos prove the details, like a vent fine enough to stop an ember.",
-        },
-      ],
-    },
     { kind: "chapter", title: "Pacific Palisades Wildfire Simulation" },
     {
       kind: "text",
