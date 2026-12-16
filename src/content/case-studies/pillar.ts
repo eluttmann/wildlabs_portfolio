@@ -20,13 +20,22 @@ import type { CaseStudy } from "@/content/case-study";
  *
  * The user problem is Eric's own wording (Dec 15, 2026).
  *
+ * Plan review screens: Eric's own screenshots (Dec 15, 2026). The owners' names, street address, the architect's title
+ * block, the fire department approval stamp and the street name on the site plan are replaced or removed; the residence
+ * name and address shown are made up.
+ * Offer screens: Eric's own screenshots (Dec 15, 2026), cropped below the browser so the homeowner's share link
+ * doesn't show; the real address is replaced with a made-up Santa Barbara one, the same as the photo capture map. Insurer and lender
+ * names (Mercury Insurance, Clean Energy Credit Union) are shown as captured: to confirm they're cleared.
+ * Photo capture screens: Eric's own phone screenshots (Dec 15, 2026); the address is a made-up Santa Barbara one
+ * (2200 Coastline Ridge Rd), shared with the offer screens.
+ *
  * Takeaways removed at Eric's request (Dec 15, 2026).
  *
  * My role is Eric's own wording (Dec 15, 2026).
  */
 export const pillar: CaseStudy = {
   path: "pillar",
-  tagline: "AI drawing and photo review for fire-safe & insurable homes.",
+  tagline: "AI engineering drawing review for fire-safe, insurable homes.",
   role: "Founding Product Builder",
   highlights: [
     [
@@ -99,12 +108,76 @@ export const pillar: CaseStudy = {
       figure: {
         media: {
           kind: "image",
-          src: "/work/pillar/features.webp",
-          alt: "A stucco home with labels on its roof, vents, wall base and the defensible space around it",
-          width: 1572,
-          height: 819,
+          src: "/work/pillar/plan-review.webp",
+          alt: "Pillar's plan review of a home: 32 items that already meet the standard, each tied to a drawing sheet, beside a model of the house",
+          width: 2160,
+          height: 1220,
         },
-        caption: "Every feature an insurer asks about, found on the home and explained in a line.",
+        caption: "The plan review leads with what already meets the standard, and ties every finding to the drawing sheet it came from.",
+      },
+    },
+    {
+      kind: "figure",
+      figure: {
+        media: {
+          kind: "image",
+          src: "/work/pillar/plan-review-finding.webp",
+          alt: "An open finding in Pillar's plan review: the requirement, a non-compliant status, the action to take and the reasoning, beside the site plan it cites",
+          width: 2160,
+          height: 1212,
+        },
+        caption: "Open a finding to see the requirement, the action to take and the reasoning, beside the drawing it cites.",
+      },
+    },
+    {
+      kind: "figures",
+      width: "measure",
+      caption: "A homeowner opens their link and photographs each fire-safety feature, roof to yard.",
+      figures: [
+        {
+          media: {
+            kind: "image",
+            src: "/work/pillar/photo-capture-map.webp",
+            alt: "Pillar on a phone: a drawing of the home with ten features to photograph, five already checked off",
+            width: 720,
+            height: 1566,
+          },
+        },
+        {
+          media: {
+            kind: "image",
+            src: "/work/pillar/photo-capture-yard.webp",
+            alt: "Pillar on a phone: capturing the third of ten photos of the trees and yard, a slope of ornamental grasses",
+            width: 720,
+            height: 1566,
+          },
+        },
+      ],
+    },
+    {
+      kind: "figure",
+      figure: {
+        media: {
+          kind: "image",
+          src: "/work/pillar/offer-savings.webp",
+          alt: "Pillar's offer: save $237 a year by moving from the California FAIR Plan to a standard policy, with four steps left to meet the insurer's standards",
+          width: 2160,
+          height: 1246,
+        },
+        caption: "The offer: what the homeowner saves on insurance, and the few steps left to earn it.",
+      },
+    },
+    {
+      kind: "figure",
+      figure: {
+        media: {
+          kind: "image",
+          src: "/work/pillar/offer-monthly.webp",
+          alt: "Pillar's estimate: the four remaining upgrades cost $10,900, about $215 a month over five years",
+          width: 2160,
+          height: 1246,
+        },
+        caption: "Then what the work costs, and a monthly payment that keeps it within reach.",
       },
     },
     {
@@ -132,31 +205,6 @@ export const pillar: CaseStudy = {
           items: [
             "As the founding product builder I led product, design and engineering, writing much of the production code for the web app and AI harness infrastructure.",
           ],
-        },
-      ],
-    },
-    {
-      kind: "figures",
-      figures: [
-        {
-          media: {
-            kind: "image",
-            src: "/work/pillar/floorplan.webp",
-            alt: "The floor plan of a three-bedroom home",
-            width: 1200,
-            height: 1200,
-          },
-          caption: "Drawings show what a photo can't, inside the walls and under the roof.",
-        },
-        {
-          media: {
-            kind: "image",
-            src: "/work/pillar/vent.webp",
-            alt: "A close-up of a fine-mesh vent under a clay tile roof",
-            width: 1200,
-            height: 1200,
-          },
-          caption: "Photos prove the details, like a vent fine enough to stop an ember.",
         },
       ],
     },

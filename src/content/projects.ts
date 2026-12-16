@@ -399,7 +399,7 @@ export const projects: Project[] = [
     },
     exhibit: {
       title: "Pillar",
-      description: "AI drawing and photo review for fire-safe & insurable homes",
+      description: "AI engineering drawing review for fire-safe, insurable homes",
       credits: "Founding Product Builder",
       href: "https://buildwithpillar.com/",
       media: {

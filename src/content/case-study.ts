@@ -40,7 +40,11 @@ export type CaseStudyBlock =
    * edge for the moments the page is built around (a place, a product in motion).
    */
   | { kind: "figure"; figure: Figure; width?: "measure" | "media" | "full" }
-  | { kind: "figures"; figures: Figure[] }
+  /**
+   * Figures side by side. `width: "measure"` keeps a pair of phone screens in the reading column; `caption` sits
+   * under the whole group, for figures that tell one moment together.
+   */
+  | { kind: "figures"; figures: Figure[]; width?: "measure"; caption?: string }
   /** A new chapter of the page (DBC's Order and Manage), set off by a hairline. */
   | { kind: "chapter"; title: string }
   /**
