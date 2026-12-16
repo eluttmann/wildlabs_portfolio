@@ -87,7 +87,7 @@ spaced `gap-16` (64px), `gap-24` (96px) from `wide` up.
 |---|---|---|
 | `GalleryNav` | `src/components/gallery/GalleryNav.tsx` | Painting (home), view toggle, ABOUT. Full bar on both homes, items top-aligned 24px down; `compact` (slim, centred) on reading pages. Shared by 2D and 3D so nothing moves when the view toggles |
 | `GalleryHero` | `src/components/gallery/GalleryHero.tsx` | Gallery first screen: headline, then the ワイルド / ERIC LUTTMANN / © 2026 row |
-| `WorldCredit` | `src/components/world/WorldCredit.tsx` | "World model rendered via" and the provider's logo, in the 3D home's footer |
+| `WorldCredit` | `src/components/world/WorldCredit.tsx` | "World model rendered with" and the provider's logo, in the 3D home's footer |
 | `GalleryExhibit` | `src/components/gallery/GalleryExhibit.tsx` | One project per screen; links to its page or outside site |
 | `Media` | `src/components/gallery/Media.tsx` | Image or silent looping video at the media's aspect ratio |
 | `CaseStudyPage` | `src/components/case-study/CaseStudyPage.tsx` | Compact nav, left-aligned title and tagline, optional "Highlights" and "About <company>", hero, facts, blocks, next project |
