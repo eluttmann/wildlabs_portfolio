@@ -31,11 +31,11 @@ export const marble: CaseStudy = {
       heading: "User problem",
       paragraphs: [
         [
-          "The people who run campuses and public land invest ",
+          "The engineers & operators who run campuses and facilities manage ",
           { text: "$100M budgets", strong: true },
           " across buildings, environment and people, using data scattered across decades of reports, drawings and spreadsheets.",
         ],
-        "With MKThink's CEO, I turned 25 years of architectural consulting into a repeatable software product: a geospatial AI app for institutions like Stanford University and the State of Hawaii.",
+        "With MKThink's CEO, I turned 25 years of consulting into a repeatable AI software product for institutions like Stanford University and the State of Hawaii.",
       ],
     },
     {
