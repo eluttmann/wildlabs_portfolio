@@ -395,7 +395,7 @@ export const projects: Project[] = [
     keywords: ["spatial", "ai", "home", "insurance", "wildfire", "hurricane", "wind", "founder", "geospatial", "property"],
     cover: {
       src: "/projects/pillar/cover.webp",
-      alt: "A white stucco home with a tile roof and fire-resistant planting, from Pillar's walkthrough",
+      alt: "Pillar's walkthrough of a fire-safe home: hotspots on the house and the first of four steps, fire-safe materials",
     },
     exhibit: {
       title: "Pillar",
