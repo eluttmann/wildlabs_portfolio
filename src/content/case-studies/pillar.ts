@@ -128,7 +128,7 @@ export const pillar: CaseStudy = {
       heading: "My role",
       points: [
         {
-          title: "Built the product, end to end",
+          title: "Designed and built the product",
           items: [
             "As the founding product builder I led product, design and engineering, and wrote most of the code, from the first commit to the last release.",
           ],
