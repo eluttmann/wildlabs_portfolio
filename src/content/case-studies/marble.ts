@@ -117,6 +117,7 @@ export const marble: CaseStudy = {
       heading: "The product",
       paragraphs: [
         "The product integrates spatial views and a generative AI chat that answers from both structured data and unstructured documents, including PDF drawings. It works at site scale and building scale.",
+        "This allowed facility engineers to access data across scales in 10 seconds, which previously used to take 24 hours or more to aggregate, freeing up to 8% of weekly billable hours for higher-value work.",
       ],
     },
     {
