@@ -399,7 +399,7 @@ export const projects: Project[] = [
     },
     exhibit: {
       title: "Pillar",
-      description: "Spatial AI to help homeowners get insurance in disaster risk areas",
+      description: "AI drawing and photo review for fire-safe & insurable homes",
       credits: "Founding Product Builder",
       href: "https://buildwithpillar.com/",
       media: {
