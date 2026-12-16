@@ -9,6 +9,10 @@ import type { CaseStudy } from "@/content/case-study";
  * Media: Pillar's own (Mariposa sample home, feature render, self-rendered Palisades scenario video). Partner names
  * other than the public IBHS standards are left out until cleared.
  *
+ * The About Pillar overview is Eric's own wording (Dec 15, 2026).
+ * Highlights are Eric's own paragraph, set as bullets (Dec 15, 2026): 200,000 square feet, four months from concept to
+ * revenue, 25% insurance savings, and the Dezeen and Los Angeles Times coverage.
+ *
  * To confirm with Eric: "My role" wording (and the team line), and the three takeaways, which read his documented
  * decisions as lessons.
  */
@@ -16,6 +20,23 @@ export const pillar: CaseStudy = {
   path: "pillar",
   tagline: "Prove a home is built to survive a disaster, and get it insured.",
   role: "Founding Product Builder",
+  highlights: [
+    "Designed a 0-to-1 AI tool that reviews engineering drawings.",
+    [{ text: "200,000 square feet", strong: true }, " of California homes evaluated for fire safety."],
+    ["Went from concept to revenue in ", { text: "four months", strong: true }, "."],
+    [
+      "Helped clients save ",
+      { text: "25% on insurance", strong: true },
+      ", on projects featured in Dezeen and the Los Angeles Times.",
+    ],
+  ],
+  about: {
+    company: "Pillar",
+    text: [
+      { text: "Pillar", href: "https://buildwithpillar.com/" },
+      "'s spatial AI software helps homeowners build disaster-safe and insurable homes in high risk areas like California and Florida. Pillar AI evaluates components against fire safe and hurricane physical engineering standards.",
+    ],
+  },
   hero: {
     media: {
       kind: "image",

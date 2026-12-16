@@ -26,12 +26,17 @@ export function CaseStudyPage({ path }: { path: string }) {
           {!caseStudy.facts && <p className="text-caption-sm text-ink-muted wide:text-caption">{caseStudy.role}</p>}
         </header>
 
-        {/* Who the work was for, read before the hero so the product lands in context. */}
-        {caseStudy.about && (
-          <div className="mb-12 flex flex-col items-center wide:mb-16">
-            <CaseStudyBlockView
-              block={{ kind: "text", heading: `About ${caseStudy.about.company}`, paragraphs: [caseStudy.about.text] }}
-            />
+        {/* The skim first (what Eric did and what it changed), then who the work was for, before the hero. */}
+        {(caseStudy.highlights || caseStudy.about) && (
+          <div className="mb-12 flex flex-col items-center gap-12 wide:mb-16 wide:gap-16">
+            {caseStudy.highlights && (
+              <CaseStudyBlockView block={{ kind: "list", heading: "Highlights", items: caseStudy.highlights }} />
+            )}
+            {caseStudy.about && (
+              <CaseStudyBlockView
+                block={{ kind: "text", heading: `About ${caseStudy.about.company}`, paragraphs: [caseStudy.about.text] }}
+              />
+            )}
           </div>
         )}
 
