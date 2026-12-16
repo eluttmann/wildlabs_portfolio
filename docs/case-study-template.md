@@ -52,6 +52,9 @@ heading when it says more (World Lens's chapter is "Down to the building").
   **Years** (or **Year**), then the one fact that frames the work best (**Scale**, **Client**, **Team**, **Risks**).
 - **Hero:** the place, or the product in motion, after the facts. A place (a home, a city) crops to fill the width;
   an interface (a screen recording) uses `fit: "fit"` and is never cropped. See `design-system.md`, rule 5.
+- **On desktop** (from 1200px wide), a page with facts opens as a two-column spread so a visitor can skim before the
+  visuals: the title, tagline and Highlights on the left; the facts as a spec sheet, then "About <company>" in smaller
+  type, on the right. Keep Highlights to two or three bullets so the two sides stay close in height.
 
 ### 2. Highlights (optional)
 
