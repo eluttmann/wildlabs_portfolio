@@ -116,7 +116,7 @@ export const marble: CaseStudy = {
       kind: "text",
       heading: "The product",
       paragraphs: [
-        "We tested the MVP with spatial views and a generative AI chat that answers from both structured data and unstructured documents, including PDF drawings. It works at site scale and building scale.",
+        "The product integrates spatial views and a generative AI chat that answers from both structured data and unstructured documents, including PDF drawings. It works at site scale and building scale.",
       ],
     },
     {
