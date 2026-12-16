@@ -3,7 +3,7 @@ import { GalleryNav } from "@/components/gallery/GalleryNav";
 import { ViewToggle } from "@/components/shell/ViewToggle";
 import { SplatWorldView } from "@/components/world/SplatWorldView";
 import { homeWorld } from "@/components/world/worlds";
-import { HEADLINE } from "@/content/site";
+import { HEADLINE, HEADLINE_LINES } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Wild Labs",
@@ -19,6 +19,16 @@ export default function WorldPage() {
   return (
     <SplatWorldView
       world={homeWorld}
+      intro={
+        // The thesis over the sky on arrival, set like the 2D hero; it fades once the visitor turns or walks.
+        <p className="w-[344px] max-w-full text-center text-[28px] leading-[1.2] font-bold tracking-[0.02em] text-paper uppercase text-shadow-md tablet:w-[640px] tablet:text-[40px]">
+          {HEADLINE_LINES.map((line) => (
+            <span key={line} className="tablet:block">
+              {line}{" "}
+            </span>
+          ))}
+        </p>
+      }
     >
       <h1 className="sr-only">{`Wild Labs: ${HEADLINE}`}</h1>
       {/* The bar spans the world, so only the toggle and ABOUT catch the pointer; the rest, including the inert logo,

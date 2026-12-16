@@ -12,7 +12,7 @@ const BIO_READ_MS = 4500;
 const WEIGHTS = { splats: 0.62, backdrop: 0.33 };
 
 /**
- * The 3D home's opening: a white page in ink, like the 2D gallery, from the first HTML byte while the world downloads
+ * The 3D home's opening: a stark white page (paper, as the 2D gallery) in ink, from the first HTML byte while the world downloads
  * behind it. The headline first; if loading takes over 1.5 s, the bio (as under the 2D hero); if it's still loading
  * once the bio has been read, just the loader, "Loading world…". It fades into the world the moment the world is drawn,
  * whatever it's showing, so it never adds time; the cards fade in as their images arrive. A fast load only shows the
@@ -55,7 +55,7 @@ export function WorldOpening({
   return (
     <div
       aria-hidden={gone}
-      className={`absolute inset-0 bg-gallery text-ink transition-opacity duration-400 ease-out motion-reduce:transition-none ${
+      className={`absolute inset-0 bg-paper text-ink transition-opacity duration-400 ease-out motion-reduce:transition-none ${
         gone ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
