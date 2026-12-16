@@ -28,17 +28,14 @@ export function SplatWorldView({ world, children }: { world: SplatWorld; childre
   const [status, setStatus] = useState<WorldStatus>("loading");
   const [progress, setProgress] = useState<WorldProgress>({ splats: 0, backdrop: 0 });
   const report = useCallback((p: Partial<WorldProgress>) => setProgress((prev) => ({ ...prev, ...p })), []);
-  // The cards have painted their images: the opening can fade into a world that's complete.
-  const [portalsReady, setPortalsReady] = useState(false);
-  const portals = useCallback(() => setPortalsReady(true), []);
   const markMoved = useCallback(() => markLoad("moved"), []);
   const [selected, setSelected] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   // With the opening on screen, loading needs no words of its own.
   const message = status === "loading" && world.opening ? null : STATUS_COPY[status];
-  const loaded = status === "ready" && portalsReady;
-  const [openingUp, setOpeningUp] = useState(!!world.opening);
-  const openingGone = useCallback(() => setOpeningUp(false), []);
+  // The world shows as soon as it's drawn; the cards fade in as their images arrive.
+  const loaded = status === "ready";
+  const openingUp = !!world.opening && !loaded && status !== "error";
   const project = open ? projectBySlug[open] : null;
 
   const select = useCallback((slug: string) => setSelected((s) => s ?? slug), []);
@@ -69,7 +66,6 @@ export function SplatWorldView({ world, children }: { world: SplatWorld; childre
         world={world}
         onStatus={setStatus}
         onProgress={report}
-        onPortalsReady={portals}
         selected={selected}
         onSelect={select}
         onArrive={arrive}
@@ -104,7 +100,7 @@ export function SplatWorldView({ world, children }: { world: SplatWorld; childre
       </nav>
       {/* Over the footer, under the top bar (children), which turns ink while the opening is up. */}
       {world.opening && (
-        <WorldOpening loaded={loaded} worldReady={status === "ready"} failed={status === "error"} progress={progress} onGone={openingGone} />
+        <WorldOpening loaded={loaded} failed={status === "error"} progress={progress} />
       )}
       {children}
       {project && <ProjectWindow key={project.slug} project={project} onClose={close} />}

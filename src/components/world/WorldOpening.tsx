@@ -6,8 +6,7 @@ import type { WorldProgress } from "./SplatWorldScene";
 
 /** The headline alone, then the bio if the world is still loading (Eric, Dec 15). */
 const HEADLINE_MS = 1500;
-/** Once shown, the bio stays long enough to read its three lines, even if the world is ready sooner; if the world is
- * still loading after that, the bio gives way to the loader alone (Eric, Dec 15). */
+/** If the world is still loading this long after the bio appears, the bio gives way to the loader alone (Eric, Dec 15). */
 const BIO_READ_MS = 4500;
 /** Splats are about 8 MB and the backdrop about 4 MB; the last sliver is the cards painting. */
 const WEIGHTS = { splats: 0.62, backdrop: 0.33 };
@@ -15,27 +14,22 @@ const WEIGHTS = { splats: 0.62, backdrop: 0.33 };
 /**
  * The 3D home's opening: a white page in ink, like the 2D gallery, from the first HTML byte while the world downloads
  * behind it. The headline first; if loading takes over 1.5 s, the bio (as under the 2D hero); if it's still loading
- * once the bio has been read, just the loader, "Loading world…" then "Loading projects…" while the cards paint. Then it
- * fades into the world. A fast load only ever shows the headline, for as long as loading takes.
+ * once the bio has been read, just the loader, "Loading world…". It fades into the world the moment the world is drawn,
+ * whatever it's showing, so it never adds time; the cards fade in as their images arrive. A fast load only shows the
+ * headline.
  *
  * The bar fills from the real download (splats, then backdrop), never on a timer. `world:photo` (the benchmark's first
  * meaningful paint) is marked by an inline script, as the page is painted before React hydrates.
  */
 export function WorldOpening({
   loaded,
-  worldReady,
   failed,
   progress,
-  onGone,
 }: {
-  /** The world and its cards are drawn. */
+  /** The world is drawn. */
   loaded: boolean;
-  /** The world is drawn; its cards may still be painting. */
-  worldReady: boolean;
   failed: boolean;
   progress: WorldProgress;
-  /** The opening has started fading out: the top bar goes back to white over the world. */
-  onGone?: () => void;
 }) {
   const [bioShown, setBioShown] = useState(false);
   const [bioRead, setBioRead] = useState(false);
@@ -52,19 +46,16 @@ export function WorldOpening({
     return () => window.clearTimeout(t);
   }, [bioShown]);
 
-  const gone = failed || (loaded && (!bioShown || bioRead));
+  // The world shows the moment it's drawn: the opening only fills time loading takes anyway (Eric, Dec 16).
+  const gone = failed || loaded;
   // After the bio, only the loader: the copy clears and the bar rises to the middle with its label.
   const loaderOnly = bioRead && !gone;
-  useEffect(() => {
-    if (gone) onGone?.();
-  }, [gone, onGone]);
-
   const fraction = loaded ? 1 : Math.min(0.97, WEIGHTS.splats * progress.splats + WEIGHTS.backdrop * progress.backdrop);
 
   return (
     <div
       aria-hidden={gone}
-      className={`absolute inset-0 bg-gallery text-ink transition-opacity duration-700 ease-out motion-reduce:transition-none ${
+      className={`absolute inset-0 bg-gallery text-ink transition-opacity duration-400 ease-out motion-reduce:transition-none ${
         gone ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
@@ -106,7 +97,7 @@ export function WorldOpening({
             loaderOnly ? "opacity-100" : "opacity-0"
           }`}
         >
-          {worldReady ? "Loading projects…" : "Loading world…"}
+          Loading world…
         </p>
         <div
           role="progressbar"
