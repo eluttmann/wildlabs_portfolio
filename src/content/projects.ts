@@ -435,7 +435,7 @@ export const projects: Project[] = [
     },
     exhibit: {
       title: "World Lens",
-      description: "Geospatial AI that simulates disasters to price the risk before it happens",
+      description: "Multi-agent simulation of natural disasters",
       credits: "Co-founder | Product, Design & Eng",
       media: {
         kind: "image",
