@@ -22,7 +22,7 @@ import type { CaseStudy } from "@/content/case-study";
  *
  * Takeaways removed at Eric's request (Dec 15, 2026).
  *
- * To confirm with Eric: "My role" wording (and the team line).
+ * My role is Eric's own wording (Dec 15, 2026).
  */
 export const pillar: CaseStudy = {
   path: "pillar",
@@ -131,24 +131,6 @@ export const pillar: CaseStudy = {
           title: "Designed and built the product",
           items: [
             "As the founding product builder I led product, design and engineering, writing much of the production code for the web app and AI harness infrastructure.",
-          ],
-        },
-        {
-          title: "Designed the AI plan review",
-          items: [
-            "It reads a home's drawings against the Insurance Institute for Business & Home Safety standard, requirement by requirement, and returns a punch list: what already meets the standard, and the recommended steps, as a report a homeowner can download.",
-          ],
-        },
-        {
-          title: "Designed the photo inspection",
-          items: [
-            "A homeowner photographs their home; the review turns the photos into findings, a scope of work and a cost range that leads straight into financing.",
-          ],
-        },
-        {
-          title: "Built the way in, through brokers",
-          items: [
-            "An insurance agent adds one home, or a whole book of them, and each homeowner gets their own link that opens on what they could save on insurance.",
           ],
         },
       ],
