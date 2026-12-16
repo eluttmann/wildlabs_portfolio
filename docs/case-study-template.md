@@ -125,6 +125,9 @@ heading when it says more (World Lens's chapter is "Down to the building").
 - A second act: a shift in scale (city to building, one home to a neighborhood), a second product, or a later version.
 - Opens with `chapter` (a hairline and a large title), then one paragraph saying **why this act matters to the
   problem**, then its figures. Tie it back to the problem in the first sentence.
+- When the chapter is related work rather than the same story, give it a `subtitle` under the title (Pillar's
+  "Other Pillar work") and place it after Impact, so its figures aren't read as this project's results. The subtitle
+  goes under the title, never above it as an eyebrow.
 
 ### 10. Proof (optional)
 
