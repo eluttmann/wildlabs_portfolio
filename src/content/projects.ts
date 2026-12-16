@@ -365,8 +365,8 @@ export const projects: Project[] = [
     },
     exhibit: {
       title: "Marble",
-      description: "Geospatial AI web-app that lets institutions access decades of spatial data to improve place performance.",
-      credits: "Product Design & Mgmt",
+      description: "3D AI to access decades of data about a place in seconds",
+      credits: "Product & Design",
       media: {
         kind: "image",
         src: "/exhibits/marble.webp",
