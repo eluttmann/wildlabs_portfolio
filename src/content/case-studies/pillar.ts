@@ -35,7 +35,7 @@ import type { CaseStudy } from "@/content/case-study";
  */
 export const pillar: CaseStudy = {
   path: "pillar",
-  tagline: "AI drawing and photo review for fire-safe & insurable homes.",
+  tagline: "AI engineering drawing review for fire-safe, insurable homes.",
   role: "Founding Product Builder",
   highlights: [
     [
