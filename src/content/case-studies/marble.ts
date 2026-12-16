@@ -20,10 +20,10 @@ export const marble: CaseStudy = {
   },
   heroWidth: "wide",
   facts: [
-    { label: "Role", value: "Product manager & designer" },
+    { label: "Role", value: "Product and Design" },
     { label: "Client", value: "MKThink" },
     { label: "Years", value: "2023 to 2024" },
-    { label: "Team", value: "3 engineers" },
+    { label: "Type", value: "0-1 AI for physical engineering" },
   ],
   blocks: [
     {
@@ -31,18 +31,18 @@ export const marble: CaseStudy = {
       heading: "User problem",
       paragraphs: [
         [
-          "The people who run campuses and public land invest ",
+          "The engineers & operators who run campuses and facilities manage ",
           { text: "$100M budgets", strong: true },
           " across buildings, environment and people, using data scattered across decades of reports, drawings and spreadsheets.",
         ],
-        "With MKThink's CEO, I turned 25 years of architectural consulting into a repeatable software product: a geospatial AI app for institutions like Stanford University and the State of Hawaii.",
+        "With MKThink's CEO, I turned 25 years of consulting into a repeatable AI software product for institutions like Stanford University and the State of Hawaii.",
       ],
     },
     {
       kind: "text",
       heading: "Organizing a place",
       paragraphs: [
-        "The challenge was organizing system data that never sat together: buildings, environment, finances and organizations. I indexed it by location and by scale, from a room to a country, so any question starts from where it is.",
+        "The challenge was organizing system data that typically was fragmented and was not stored or accessed together. I indexed it by location and by scale, from a room to a country, so any question starts from where it is.",
       ],
     },
     {
@@ -116,7 +116,8 @@ export const marble: CaseStudy = {
       kind: "text",
       heading: "The product",
       paragraphs: [
-        "We tested the MVP with spatial views and a generative AI chat that answers from both structured data and unstructured documents, including PDF drawings. It works at site scale and building scale.",
+        "The product integrates spatial views and a generative AI chat that answers from both structured data and unstructured documents, including PDF drawings. It works at site scale and building scale.",
+        "This allowed facility engineers to access data across scales in 10 seconds, which previously used to take 24 hours or more to aggregate, freeing up to 8% of weekly billable hours for higher-value work.",
       ],
     },
     {
