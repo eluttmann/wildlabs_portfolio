@@ -42,7 +42,7 @@ export const marble: CaseStudy = {
       kind: "text",
       heading: "Organizing a place",
       paragraphs: [
-        "The challenge was organizing system data that never sat together: buildings, environment, finances and organizations. I indexed it by location and by scale, from a room to a country, so any question starts from where it is.",
+        "The challenge was organizing system data that typically was fragmented and was not stored or accessed together. I indexed it by location and by scale, from a room to a country, so any question starts from where it is.",
       ],
     },
     {
