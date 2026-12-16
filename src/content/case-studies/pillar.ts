@@ -221,7 +221,7 @@ export const pillar: CaseStudy = {
           ],
         },
         {
-          title: "Owned discovery through metrics",
+          title: "Product management",
           items: ["Owned customer discovery, the product roadmap, prototyping and metrics analysis, and led 2 engineers."],
         },
       ],
@@ -232,6 +232,7 @@ export const pillar: CaseStudy = {
       items: [
         { figure: "$40M", label: "of homes processed" },
         { figure: "200,000", label: "square feet of homes processed" },
+        { figure: "25%", label: "saved on insurance costs" },
       ],
     },
     { kind: "chapter", title: "Palisades wildfire simulation", eyebrow: "Other Pillar work" },
