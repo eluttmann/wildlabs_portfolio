@@ -17,7 +17,7 @@ export const worldLens: CaseStudy = {
       width: 1600,
       height: 900,
     },
-    // Shown again under User problem for now. hero.mp4 (the Bay Bridge pass) is unused while this leads.
+    // Its prompt bar and scenario chips sit along the bottom, so a crop only trims sky.
     focus: "50% 100%",
   },
   facts: [
@@ -34,9 +34,15 @@ export const worldLens: CaseStudy = {
         [
           "Real estate, supply chain and construction teams react to complex risks after they happen, ",
           { text: "leaving millions of dollars of assets exposed.", strong: true },
-          " World Lens is a geospatial AI product that simulates a disaster in a real place, so a team can see the risk and price the response before it's needed.",
         ],
         "Design partners: U.S. Special Operations Command, U.S. Navy, Wilson Construction and DPR Construction.",
+      ],
+    },
+    {
+      kind: "text",
+      heading: "The solution",
+      paragraphs: [
+        "World Lens is a geospatial AI product that simulates a disaster in a real place, so a team can see the risk and price the response before it's needed. Start from a prompt or a suggested scenario, and the world sets up the simulation.",
       ],
     },
     {
@@ -45,15 +51,13 @@ export const worldLens: CaseStudy = {
       figure: {
         media: {
           kind: "video",
-          src: "/work/world-lens/prompt.mp4",
-          poster: "/work/world-lens/prompt.webp",
-          alt: "World Lens over the Bay Area under cloud: a prompt box, suggested scenarios, then a simulation starting",
-          width: 1600,
-          height: 900,
+          src: "/work/world-lens/hero.mp4",
+          poster: "/work/world-lens/hero.webp",
+          alt: "A digital twin of San Francisco: the camera passes under the Bay Bridge towards the downtown skyline",
+          width: 1920,
+          height: 824,
         },
-        caption: "Start from a prompt or a suggested scenario, and the world sets up the simulation.",
-        // Its prompt bar and scenario chips sit along the bottom, so a crop only trims sky.
-        focus: "50% 100%",
+        caption: "Every simulation runs in a digital twin of a real place: here, San Francisco from under the Bay Bridge.",
       },
     },
     {
