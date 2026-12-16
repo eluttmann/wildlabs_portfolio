@@ -45,8 +45,11 @@ export type CaseStudyBlock =
    * under the whole group, for figures that tell one moment together.
    */
   | { kind: "figures"; figures: Figure[]; width?: "measure"; caption?: string }
-  /** A new chapter of the page (DBC's Order and Manage), set off by a hairline. */
-  | { kind: "chapter"; title: string }
+  /**
+   * A new chapter of the page (DBC's Order and Manage), set off by a hairline. `subtitle` sits under the title, in the
+   * tagline's style, when the chapter steps outside the main story (Pillar's "Other Pillar work"). Never above it.
+   */
+  | { kind: "chapter"; title: string; subtitle?: string }
   /**
    * Results, said in words: a large figure with what it means beneath (e.g. "80,000" / "monthly active users").
    * Never a +, − or ≈ on a figure; direction and approximation belong in the label.
