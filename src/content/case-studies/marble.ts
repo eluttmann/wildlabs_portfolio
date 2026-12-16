@@ -10,15 +10,15 @@ export const marble: CaseStudy = {
   role: "Product management & product design, for MKThink",
   hero: {
     media: {
-      kind: "video",
-      src: "/work/marble/hero.mp4",
-      poster: "/work/marble/hero.webp",
-      alt: "Marble zooming from the Hawaiian islands to Diamond Head State Monument, then its trails and facilities",
-      width: 1600,
-      height: 1034,
+      kind: "image",
+      src: "/work/marble/stanford.webp",
+      alt: "Marble's system view for Stanford University: a data summary above a 3D aerial map of the campus",
+      width: 2400,
+      height: 1552,
     },
     fit: "fit",
   },
+  heroWidth: "wide",
   facts: [
     { label: "Role", value: "Product manager & designer" },
     { label: "Client", value: "MKThink" },
@@ -37,21 +37,6 @@ export const marble: CaseStudy = {
         ],
         "With MKThink's CEO, I turned 25 years of architectural consulting into a repeatable software product: a geospatial AI app for institutions like Stanford University and the State of Hawaii.",
       ],
-    },
-    {
-      kind: "figure",
-      width: "full",
-      figure: {
-        media: {
-          kind: "image",
-          src: "/work/marble/stanford.webp",
-          alt: "Marble's system view for Stanford University: a data summary above a 3D aerial map of the campus",
-          width: 2400,
-          height: 1552,
-        },
-        caption: "Stanford University, as a system: every building, its data and its documents in one place.",
-        fit: "fit",
-      },
     },
     {
       kind: "text",
