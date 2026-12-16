@@ -7,7 +7,7 @@ import type { CaseStudy } from "@/content/case-study";
  */
 export const worldLens: CaseStudy = {
   path: "world-lens",
-  tagline: "Simulate a disaster before it happens, then see what it costs.",
+  tagline: "Simulate a disaster before it happens to analyze risk and costs.",
   role: "Co-founder: product, design & engineering",
   hero: {
     media: {
