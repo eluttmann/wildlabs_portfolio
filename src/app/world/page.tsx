@@ -3,12 +3,13 @@ import { GalleryNav } from "@/components/gallery/GalleryNav";
 import { ViewToggle } from "@/components/shell/ViewToggle";
 import { SplatWorldView } from "@/components/world/SplatWorldView";
 import { homeWorld } from "@/components/world/worlds";
-import { HEADLINE } from "@/content/site";
+import { BIO_LINES, HEADLINE } from "@/content/site";
 import { Headline } from "@/components/shell/Headline";
 
 export const metadata: Metadata = {
   title: "Wild Labs",
-  description: "Eric Luttmann's work as glass cards in El Capitan Meadow: 3D and AI products that open access to understanding and action.",
+  // The search preview reads as the bio on the page (Eric, Dec 16, 2026).
+  description: BIO_LINES.join(" "),
 };
 
 /**
