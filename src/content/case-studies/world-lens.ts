@@ -2,7 +2,8 @@ import type { CaseStudy } from "@/content/case-study";
 
 /**
  * Facts from Eric's 2025 portfolio deck (World Lens section), the Mach9 resume and Eric (Dec 6, 2026): co-founder,
- * and the impact figures are cleared to publish.
+ * and the impact figures are cleared to publish. My role is from Eric's 2026 resume (World Lens, Apr to Sep 2025),
+ * added at his request (Dec 16, 2026).
  */
 export const worldLens: CaseStudy = {
   path: "world-lens",
@@ -59,6 +60,30 @@ export const worldLens: CaseStudy = {
         },
         caption: "Every simulation runs in a digital twin of a real place: here, San Francisco from under the Bay Bridge.",
       },
+    },
+    {
+      kind: "points",
+      heading: "My role",
+      points: [
+        {
+          title: "Designed the simulation",
+          items: [
+            "Designed a physical AI simulation: a digital twin that assesses the cost and impact of emergency response in cities and supply chains.",
+          ],
+        },
+        {
+          title: "Crafted the run",
+          items: [
+            "Crafted the run experience for a four-stage agent, from input through simulation and visualization to analysis, with real-world visuals and a risk matrix.",
+          ],
+        },
+        {
+          title: "Built the 3D and AI interaction",
+          items: [
+            "Built it with Three.js, React Three Fiber, Vercel and the OpenAI API, so a person can chat with language models and geospatial models.",
+          ],
+        },
+      ],
     },
     {
       kind: "points",
