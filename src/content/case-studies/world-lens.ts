@@ -11,12 +11,14 @@ export const worldLens: CaseStudy = {
   hero: {
     media: {
       kind: "video",
-      src: "/work/world-lens/hero.mp4",
-      poster: "/work/world-lens/hero.webp",
-      alt: "A digital twin of San Francisco: the camera passes under the Bay Bridge towards the downtown skyline",
-      width: 1920,
-      height: 824,
+      src: "/work/world-lens/prompt.mp4",
+      poster: "/work/world-lens/prompt.webp",
+      alt: "World Lens over the Bay Area under cloud: a prompt box, suggested scenarios, then a simulation starting",
+      width: 1600,
+      height: 900,
     },
+    // Shown again under User problem for now. hero.mp4 (the Bay Bridge pass) is unused while this leads.
+    focus: "50% 100%",
   },
   facts: [
     { label: "Role", value: "Co-founder" },
