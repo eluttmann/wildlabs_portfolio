@@ -14,7 +14,7 @@ import type { CaseStudy } from "@/content/case-study";
  * revenue, 25% insurance savings, and the press coverage (Architectural Digest, per Eric, Dec 16, 2026).
  *
  * From Eric's 2026 resume, at his request (Dec 16, 2026): $40M of homes processed (replacing $20M), the Architectural
- * Digest feature (replacing Dezeen and the Los Angeles Times), the "Engineers guide accuracy" design challenge (fire
+ * Digest feature (replacing Dezeen and the Los Angeles Times), the "Fire engineers guide accuracy" design challenge (fire
  * chief engineers annotate AI recommendations, building a labeled benchmark for model evals; heading is Eric's) and the
  * second My role point (customer discovery, roadmap, prototyping, metrics, led 2 engineers).
  *
@@ -200,7 +200,7 @@ export const pillar: CaseStudy = {
           ],
         },
         {
-          title: "Engineers guide accuracy",
+          title: "Fire engineers guide accuracy",
           intro:
             "An AI review is only worth sharing with an insurer if it's right, and the people who can tell are fire chief engineers.",
           items: [
