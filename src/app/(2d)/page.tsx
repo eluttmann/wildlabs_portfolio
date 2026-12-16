@@ -6,6 +6,7 @@ import { GalleryNav } from "@/components/gallery/GalleryNav";
 import { ASK_ENABLED } from "@/components/shell/askFlag";
 import { ViewToggle } from "@/components/shell/ViewToggle";
 import { GALLERY_ORDER, projectBySlug } from "@/content/projects";
+import { BIO_LINES } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Wild Labs",
@@ -35,9 +36,11 @@ export default function HomePage() {
         <GalleryHero />
       <section className="flex min-h-svh items-center justify-center pt-[59px] tablet:min-h-[600px] tablet:px-10 tablet:pt-[216px]">
         <h2 className="w-[80%] space-y-[1.1em] text-[28px] leading-[1.1] font-medium tablet:w-[73%] tablet:text-[48px]">
-          <span className="block">Eric creates 3D & AI software products that enable access to understanding & action.</span>
-          <span className="block">He’s worked with startups backed by Sequoia to enterprises such as Nvidia.</span>
-          <span className="block">His products have been presented at an Autodesk Keynote and Stanford University.</span>
+          {BIO_LINES.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
         </h2>
       </section>
         {exhibits.map(({ slug, exhibit }) => (
