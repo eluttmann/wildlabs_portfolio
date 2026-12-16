@@ -177,7 +177,7 @@ export const pillar: CaseStudy = {
         },
       ],
     },
-    { kind: "chapter", title: "Pacific Palisades" },
+    { kind: "chapter", title: "Pacific Palisades Wildfire Simulation" },
     {
       kind: "text",
       paragraphs: [
