@@ -2,7 +2,8 @@ import type { CaseStudy } from "@/content/case-study";
 
 /**
  * AutoResearcher at Omni Labs (Jan to Sep 2023), formerly shown here as AutoProspector; Eric renamed it (Dec 6, 2026).
- * Facts from the old 2D site, Eric's 2025 portfolio deck, LinkedIn export and Mach9 resume.
+ * Facts from the old 2D site, Eric's 2025 portfolio deck, LinkedIn export and Mach9 resume. The design vision,
+ * prototype testing, onboarding and design system role line is from Eric's 2026 resume (Dec 16, 2026).
  */
 export const autoresearcher: CaseStudy = {
   path: "autoresearcher",
@@ -132,6 +133,7 @@ export const autoresearcher: CaseStudy = {
       heading: "Role: Founding Product Designer",
       items: [
         "Designed the information architecture, UX and product design, and the customer success experience",
+        "Owned the design vision, prototype user testing, onboarding and the design system",
         "Brought the prompting workflow into a single page: queue AI prompts, run automations, see the data",
         "Designed the prompt input and settings for researching company and contact data at scale",
         "Managed the product roadmap and backlog, wrote product specs, and brought Scrum into product development",

@@ -1,9 +1,19 @@
 import type { CaseStudy } from "@/content/case-study";
 
+/**
+ * Copy from Eric's Figma portfolio. Years, team and impact figures from Eric's 2026 resume (Ombi, Apr 2020 to Aug
+ * 2022); Eric cleared the figures to publish (Dec 16, 2026).
+ */
 export const ombi: CaseStudy = {
   path: "ombi",
   tagline: "Preview experiences through video",
   role: "Founder & CEO",
+  facts: [
+    { label: "Role", value: "Founder & CEO" },
+    { label: "Craft", value: "Product, design & engineering" },
+    { label: "Years", value: "2020 to 2022" },
+    { label: "Team", value: "2 engineers, 1 product designer" },
+  ],
   blocks: [
     {
       kind: "text",
@@ -87,6 +97,15 @@ export const ombi: CaseStudy = {
         { text: "Ombi shows the in-between factor", by: "Jason Chavenson, Michelin Star Chef, Bar Spero" },
         { text: "Berber is a full experience – I’m going to post on Ombi", by: "Charles S, Ombi video creator" },
         { text: "Ombi is presence for spaces", by: "Cedric I, ex-HoloLens designer" },
+      ],
+    },
+    {
+      kind: "impact",
+      heading: "Impact",
+      items: [
+        { figure: "15%", label: "of viewers made a reservation or opened directions" },
+        { figure: "50%", label: "of monthly users came back every week" },
+        { figure: "1,200", label: "videos from more than 100 creator partners" },
       ],
     },
     {

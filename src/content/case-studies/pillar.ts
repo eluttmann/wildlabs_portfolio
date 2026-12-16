@@ -11,7 +11,12 @@ import type { CaseStudy } from "@/content/case-study";
  *
  * The About Pillar overview is Eric's own wording (Dec 15, 2026).
  * Highlights are Eric's own paragraph, set as bullets (Dec 15, 2026): 200,000 square feet, four months from concept to
- * revenue, 25% insurance savings, and the Dezeen and Los Angeles Times coverage.
+ * revenue, 25% insurance savings, and the press coverage (Architectural Digest, per Eric, Dec 16, 2026).
+ *
+ * From Eric's 2026 resume, at his request (Dec 16, 2026): $40M of homes processed (replacing $20M), the Architectural
+ * Digest feature (replacing Dezeen and the Los Angeles Times), the "Fire engineers guide accuracy" design challenge (fire
+ * chief engineers annotate AI recommendations, building a labeled benchmark for model evals; heading is Eric's) and the
+ * second My role point (customer discovery, roadmap, prototyping, metrics, led 2 engineers).
  *
  * The design challenge is Eric's own (Dec 15, 2026), replacing the four drafted from product docs.
  *
@@ -48,7 +53,7 @@ export const pillar: CaseStudy = {
       { text: "four months", strong: true },
       ", and helped clients save ",
       { text: "25% on insurance", strong: true },
-      " on projects featured in Dezeen and the Los Angeles Times.",
+      " on projects featured in Architectural Digest.",
     ],
   ],
   about: {
@@ -194,6 +199,15 @@ export const pillar: CaseStudy = {
             "Lead with what's already done, so the list builds momentum toward finishing.",
           ],
         },
+        {
+          title: "Fire engineers guide accuracy",
+          intro:
+            "An AI review is only worth sharing with an insurer if it's right, and the people who can tell are fire chief engineers.",
+          items: [
+            "I designed a way for fire chief engineers to annotate the AI's recommendations inside the review itself.",
+            "Each annotation becomes a labeled example in a benchmark we use to evaluate the model.",
+          ],
+        },
       ],
     },
     {
@@ -206,14 +220,19 @@ export const pillar: CaseStudy = {
             "As the founding product builder I led product, design and engineering, writing much of the production code for the web app and AI harness infrastructure.",
           ],
         },
+        {
+          title: "Product management",
+          items: ["Owned customer discovery, the product roadmap, prototyping and metrics analysis, and led 2 engineers."],
+        },
       ],
     },
     {
       kind: "impact",
       heading: "Impact",
       items: [
-        { figure: "$20M", label: "of homes processed" },
+        { figure: "$40M", label: "of homes processed" },
         { figure: "200,000", label: "square feet of homes processed" },
+        { figure: "25%", label: "saved on insurance costs" },
       ],
     },
     { kind: "chapter", title: "Palisades wildfire simulation", eyebrow: "Other Pillar work" },

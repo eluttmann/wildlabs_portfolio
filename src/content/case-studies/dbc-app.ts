@@ -5,10 +5,21 @@ const step = (src: string, caption: string, alt: string) => ({
   caption,
 });
 
+/**
+ * Copy from Eric's Figma portfolio. Years, team, the Kaiser Permanente and Crusoe / OpenAI data center clients, and
+ * the 22% rework figure from Eric's 2026 resume (Digital Building Components, Aug 2017 to Mar 2020); Eric cleared them
+ * to publish (Dec 16, 2026).
+ */
 export const dbcApp: CaseStudy = {
   path: "dbc",
   tagline: "Order buildings from 3D models",
   role: "Product Manager",
+  facts: [
+    { label: "Role", value: "Product Manager" },
+    { label: "Craft", value: "Product management & UX design" },
+    { label: "Years", value: "2017 to 2020" },
+    { label: "Team", value: "3 engineers, 2 3D modelers" },
+  ],
   blocks: [
     {
       kind: "text",
@@ -25,7 +36,7 @@ export const dbcApp: CaseStudy = {
       paragraphs: [
         "The DBC App lets teams order buildings from 3D models off an iPad.",
         "It’s been used on capital projects (up to $300M) across the US – the 3D model data initiates robotic fabrication of each building at the factory.",
-        "Clients have included University of California, Merck, AC Hotels, etc.",
+        "Clients have included University of California, Merck, AC Hotels, Kaiser Permanente, and Crusoe / OpenAI data centers.",
         "The app was part of the 2019 Keynote for Autodesk University – Forge Developer’s Conference.",
       ],
     },
@@ -91,6 +102,11 @@ export const dbcApp: CaseStudy = {
       paragraphs: [
         "“E-commerce for Buildings” – creating a building should feel more like ordering from Amazon or calling an Uber rather than “construction”.",
       ],
+    },
+    {
+      kind: "impact",
+      heading: "Impact",
+      items: [{ figure: "22%", label: "less spent on rework" }],
     },
     {
       kind: "points",
