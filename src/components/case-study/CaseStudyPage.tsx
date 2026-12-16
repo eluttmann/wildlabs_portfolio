@@ -42,7 +42,9 @@ export function CaseStudyPage({ path }: { path: string }) {
 
         {/* The place or the product in motion, before the story starts. */}
         {caseStudy.hero &&
-          (caseStudy.heroWidth === "media" ? (
+          (caseStudy.heroWidth === "wide" ? (
+            <FigureView figure={caseStudy.hero} className="mx-auto mb-12 w-[94vw] max-w-wide wide:mb-16" wide eager />
+          ) : caseStudy.heroWidth === "media" ? (
             <FigureView figure={caseStudy.hero} className="mx-auto mb-12 w-[87vw] max-w-media wide:mb-16" eager />
           ) : (
             <FigureView figure={caseStudy.hero} className="mb-12 w-full wide:mb-16" full screen="opening" eager />

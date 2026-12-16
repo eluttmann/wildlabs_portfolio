@@ -76,9 +76,10 @@ export interface CaseStudy {
   hero?: Figure;
   /**
    * `full` (default) runs a place edge to edge; `media` keeps a screen recording in the media band, where its
-   * interface reads at a natural size instead of as a giant screenshot.
+   * interface reads at a natural size instead of as a giant screenshot; `wide` gives a product still more room
+   * (up to 1400px), shown whole and never cropped.
    */
-  heroWidth?: "full" | "media";
+  heroWidth?: "full" | "media" | "wide";
   facts?: CaseStudyFact[];
   blocks: CaseStudyBlock[];
 }

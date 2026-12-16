@@ -75,6 +75,7 @@ the same size, so pair an 11px uppercase label with 12px sentence case to match 
 |---|---|---|
 | `max-w-measure` | 680px | Reading column for text (about 70 characters) |
 | `max-w-media` | 1080px | Media, figure grids, chapter rules, page footer |
+| `max-w-wide` | 1400px | A product still as a case study hero (`heroWidth: "wide"`), shown whole |
 | `tablet:` | 810px | Larger type steps, nav size |
 | `wide:` | 1200px | Two-column exhibits, desktop type scale |
 
@@ -118,7 +119,7 @@ What a page says, and in what order, is in [`case-study-template.md`](./case-stu
 1. Write `src/content/case-studies/<project>.ts` as a `CaseStudy` (types in `src/content/case-study.ts`). Optional
    fields: `highlights` (bullets shown as "Highlights" under the tagline, above "About <company>"), `about`
    (`{ company, text }`, shown as "About <company>" under the tagline and above the hero),
-   `hero`, `heroWidth` and `facts`.
+   `hero`, `heroWidth` (`full` for a place, `media` for a screen recording, `wide` for a product still) and `facts`.
 2. Attach it to the project in `src/content/projects.ts` as `caseStudy`.
 3. Add `src/app/(2d)/<path>/page.tsx` (copy an existing one). The gallery exhibit links there automatically.
 4. Put media in `public/work/<path>/`: WebP at up to 2× display width, MP4 muted with `+faststart`.
