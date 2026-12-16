@@ -110,8 +110,8 @@ export function CaseStudyBlockView({ block }: { block: CaseStudyBlock }) {
       );
     case "figures": {
       const odd = block.figures.length % 2 === 1;
-      return (
-        <div className={`${band} grid gap-x-8 gap-y-12 tablet:grid-cols-2`}>
+      const grid = (
+        <div className={`${block.caption ? "" : block.width === "measure" ? column : band} grid gap-x-8 gap-y-12 tablet:grid-cols-2`}>
           {block.figures.map((figure, i) => (
             <FigureView
               key={figure.media.src}
@@ -122,6 +122,14 @@ export function CaseStudyBlockView({ block }: { block: CaseStudyBlock }) {
             />
           ))}
         </div>
+      );
+      return block.caption ? (
+        <figure className={block.width === "measure" ? column : band}>
+          {grid}
+          <figcaption className={caption}>{block.caption}</figcaption>
+        </figure>
+      ) : (
+        grid
       );
     }
     case "chapter":

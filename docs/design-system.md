@@ -127,6 +127,8 @@ What a page says, and in what order, is in [`case-study-template.md`](./case-stu
    stay in view: the screen height less 460px at the opening (title and facts) or 240px further down (text before,
    caption after). Places crop to fill the width, around `focus` (a CSS object-position). Interfaces set `fit: "fit"`:
    they shrink inside the margins and are never cropped. Phones show media whole.
+6. Phone screens go in pairs: a `figures` block with `width: "measure"` sets two side by side in the reading column
+   (about 330px each), and `caption` sits once under the pair when they show one moment together.
 
 ### A project's names and images
 
