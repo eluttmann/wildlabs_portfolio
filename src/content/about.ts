@@ -32,6 +32,7 @@ export const about = {
   // Shown as icons under the name, LinkedIn first (Eric, Nov 12); `label` is what screen readers announce.
   links: [
     { kind: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/luttmann/" },
+    { kind: "github", label: "GitHub", href: "https://github.com/eluttmann" },
     { kind: "email", label: "Email", href: "mailto:ericluttmann3@gmail.com" },
     { kind: "instagram", label: "Instagram", href: "https://www.instagram.com/eric_luttmann" },
     { kind: "x", label: "X (Twitter)", href: "https://twitter.com/ericluttmann" },
