@@ -20,6 +20,15 @@ import type { CaseStudy } from "@/content/case-study";
  *
  * The user problem is Eric's own wording (Dec 15, 2026).
  *
+ * Plan review screens: Eric's own screenshots (Dec 15, 2026). The owners' names, street address, the architect's title
+ * block, the fire department approval stamp and the street name on the site plan are replaced or removed; the residence
+ * name and address shown are made up.
+ * Offer screens: Eric's own screenshots (Dec 15, 2026), cropped below the browser so the homeowner's share link
+ * doesn't show; the real address is replaced with a made-up Santa Barbara one, the same as the photo capture map. Insurer and lender
+ * names (Mercury Insurance, Clean Energy Credit Union) are shown as captured: to confirm they're cleared.
+ * Photo capture screens: Eric's own phone screenshots (Dec 15, 2026); the address is a made-up Santa Barbara one
+ * (2200 Coastline Ridge Rd), shared with the offer screens.
+ *
  * Takeaways removed at Eric's request (Dec 15, 2026).
  *
  * My role is Eric's own wording (Dec 15, 2026).
@@ -93,6 +102,83 @@ export const pillar: CaseStudy = {
       paragraphs: [
         "Homeowners upload engineering drawings or photos to evaluate which components of their home are built fire-safe, then share the results with insurers. AI recommends engineering adjustments connected to their location on the home, and says what already meets the standard, what it costs and the financing to pay for it.",
       ],
+    },
+    {
+      kind: "figure",
+      figure: {
+        media: {
+          kind: "image",
+          src: "/work/pillar/plan-review.webp",
+          alt: "Pillar's plan review of a home: 32 items that already meet the standard, each tied to a drawing sheet, beside a model of the house",
+          width: 2160,
+          height: 1220,
+        },
+        caption: "The plan review leads with what already meets the standard, and ties every finding to the drawing sheet it came from.",
+      },
+    },
+    {
+      kind: "figure",
+      figure: {
+        media: {
+          kind: "image",
+          src: "/work/pillar/plan-review-finding.webp",
+          alt: "An open finding in Pillar's plan review: the requirement, a non-compliant status, the action to take and the reasoning, beside the site plan it cites",
+          width: 2160,
+          height: 1212,
+        },
+        caption: "Open a finding to see the requirement, the action to take and the reasoning, beside the drawing it cites.",
+      },
+    },
+    {
+      kind: "figures",
+      width: "measure",
+      caption: "A homeowner opens their link and photographs each fire-safety feature, from the roof to the yard.",
+      figures: [
+        {
+          media: {
+            kind: "image",
+            src: "/work/pillar/photo-capture-map.webp",
+            alt: "Pillar on a phone: a drawing of the home with ten features to photograph, five already checked off",
+            width: 720,
+            height: 1566,
+          },
+        },
+        {
+          media: {
+            kind: "image",
+            src: "/work/pillar/photo-capture-yard.webp",
+            alt: "Pillar on a phone: capturing the third of ten photos of the trees and yard, a slope of ornamental grasses",
+            width: 720,
+            height: 1566,
+          },
+        },
+      ],
+    },
+    {
+      kind: "figure",
+      figure: {
+        media: {
+          kind: "image",
+          src: "/work/pillar/offer-savings.webp",
+          alt: "Pillar's offer: save $237 a year by moving from the California FAIR Plan to a standard policy, with four steps left to meet the insurer's standards",
+          width: 2160,
+          height: 1246,
+        },
+        caption: "The offer: what the homeowner saves on insurance, and the few steps left to earn it.",
+      },
+    },
+    {
+      kind: "figure",
+      figure: {
+        media: {
+          kind: "image",
+          src: "/work/pillar/offer-monthly.webp",
+          alt: "Pillar's estimate: the four remaining upgrades cost $10,900, about $215 a month over five years",
+          width: 2160,
+          height: 1246,
+        },
+        caption: "Then what the work costs, and a monthly payment that keeps it within reach.",
+      },
     },
     {
       kind: "figure",
