@@ -202,7 +202,12 @@ export function FigureView({
         className={full ? (fits ? screenFit : screenCap) : ""}
       />
       {figure.caption && (
-        <figcaption className={full ? `mx-auto w-[87vw] max-w-media ${caption}` : caption}>{figure.caption}</figcaption>
+        <figcaption
+          // A fitted figure sits narrower than the band and centred, so its caption centres under it from tablet up.
+          className={full ? `mx-auto w-[87vw] max-w-media ${caption}${fits ? " tablet:text-center" : ""}` : caption}
+        >
+          {figure.caption}
+        </figcaption>
       )}
     </figure>
   );
