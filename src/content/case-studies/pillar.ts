@@ -18,6 +18,8 @@ import type { CaseStudy } from "@/content/case-study";
  * Hero and card cover: Pillar's walkthrough screen, from Eric's own screenshot (walkthrough_1_fresh, Dec 15, 2026),
  * cropped to the app.
  *
+ * The user problem is Eric's own wording (Dec 15, 2026).
+ *
  * To confirm with Eric: "My role" wording (and the team line), and the three takeaways, which read his documented
  * decisions as lessons.
  */
@@ -66,13 +68,9 @@ export const pillar: CaseStudy = {
   blocks: [
     {
       kind: "text",
-      heading: "The problem",
+      heading: "User problem",
       paragraphs: [
-        [
-          "In the places most exposed to disaster, like the wildfire country of California and the hurricane coast around Miami, insurers are pulling back. ",
-          { text: "Homeowners can't get insurance, even when their home is built to survive.", strong: true },
-        ],
-        "An insurer has no simple way to see that a roof, a vent or a strip of gravel along the walls is the thing that keeps a fire or a storm out, and a homeowner has no simple way to show it.",
+        "Homeowners, fire chief engineers and insurers don't know if components are engineered to keep a fire from damaging the structure of a home.",
       ],
     },
     {
