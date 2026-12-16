@@ -70,7 +70,7 @@ heading when it says more (World Lens's chapter is "Down to the building").
   carry the outcome.
 - Example: Pillar, "Designed and built a 0-to-1 AI tool that reviews engineering drawings, used to evaluate
   **200,000 square feet** of California homes for fire safety." / "Went from concept to revenue in **four months**,
-  and helped clients save **25% on insurance** on projects featured in Dezeen and the Los Angeles Times."
+  and helped clients save **25% on insurance** on projects featured in Architectural Digest."
 
 ### 3. About <company> (optional)
 
